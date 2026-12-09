@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!-- FS25 placeable: single stationary ADS fluid dispenser (Hydraulic Oil) with a steel pad shown only while placing it.
+     The dispenser itself is the vehicle dispensers/dispenser_hydraulicOil.xml, spawned at linkNode on the ground
+     by scripts/PlaceableFluidChangeStation.lua and locked in place (kinematic, no reset, no pick-up). -->
+<placeable type="fluidChangeStation">
+    <storeData>
+        <name>Fluid Dispensing Station (Hydraulic Oil)</name>
+        <functions>
+            <function>Fixed Hydraulic Oil dispenser with its own ADS oil gun. Bring a 200 l drum over on an ADS oil dispenser trolley.</function>
+        </functions>
+        <image>store/store_fluidDispenser_hydraulicOil.dds</image>
+        <price>12500</price>
+        <dailyUpkeep>2</dailyUpkeep>
+        <lifetime>1000</lifetime>
+        <rotation>0</rotation>
+        <brand>NONE</brand>
+        <species>PLACEABLE</species>
+        <category>placeableMisc</category>
+        <brush>
+            <type>placeable</type>
+            <category>buildings</category>
+            <tab>tools</tab>
+        </brush>
+    </storeData>
+
+    <base>
+        <filename>dispensers/fluidDispenserPad.i3d</filename>
+        <canBeRenamed>false</canBeRenamed>
+    </base>
+
+    <placement useRandomYRotation="false" useManualYRotation="true">
+        <testAreas>
+            <testArea startNode="testArea1Start" endNode="testArea1End"/>
+        </testAreas>
+    </placement>
+
+    <clearAreas>
+        <clearArea startNode="clearArea1" widthNode="clearArea1Width" heightNode="clearArea1Height"/>
+    </clearAreas>
+
+    <leveling requireLeveling="true" maxSmoothDistance="2" maxSlope="75" maxEdgeAngle="30">
+        <levelAreas>
+            <levelArea startNode="levelArea1" widthNode="levelArea1Width" heightNode="levelArea1Height" groundType="gravel"/>
+        </levelAreas>
+    </leveling>
+
+    <indoorAreas/>
+
+    <ai>
+        <updateAreas/>
+    </ai>
+
+    <tipOcclusionUpdateAreas>
+        <tipOcclusionUpdateArea startNode="tipOcclusionUpdateArea" endNode="tipOcclusionUpdateAreaEnd"/>
+    </tipOcclusionUpdateAreas>
+
+    <fluidChangeStationVehicles>
+        <!-- the pad is only a placement guide: hidden once placed, the dispenser stands on the ground -->
+        <hideOnPlacement node="padDeck"/>
+        <vehicle xmlFilename="dispensers/dispenser_hydraulicOil.xml" linkNode="linkNode"/>
+    </fluidChangeStationVehicles>
+
+    <i3dMappings>
+        <i3dMapping id="fluidDispenserPad"         node="0>"/>
+        <i3dMapping id="clearArea1"                node="0>0|0"/>
+        <i3dMapping id="clearArea1Height"          node="0>0|0|0"/>
+        <i3dMapping id="clearArea1Width"           node="0>0|0|1"/>
+        <i3dMapping id="levelArea1"                node="0>2|0"/>
+        <i3dMapping id="levelArea1Height"          node="0>2|0|0"/>
+        <i3dMapping id="levelArea1Width"           node="0>2|0|1"/>
+        <i3dMapping id="linkNode"                  node="0>3"/>
+        <i3dMapping id="testArea1Start"            node="0>4|0"/>
+        <i3dMapping id="testArea1End"              node="0>4|0|0"/>
+        <i3dMapping id="tipOcclusionUpdateArea"    node="0>5"/>
+        <i3dMapping id="tipOcclusionUpdateAreaEnd" node="0>5|0"/>
+        <i3dMapping id="padDeck"                   node="0>6|0"/>
+    </i3dMappings>
+</placeable>

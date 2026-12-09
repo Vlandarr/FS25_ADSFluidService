@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!-- FS25 placeable: Fluid Service Station, drive-over drain pan (9 m x 4 m x 0.5 m, grate top, ramps on short sides),
+     with four stationary ADS fluid dispensers along the back.
+     Static pan, grate and ramps live here. The ADS sump unit and the dispensers are vehicles
+     spawned by scripts/PlaceableFluidChangeStation.lua. -->
+<placeable type="fluidChangeStation">
+    <storeData>
+        <name>Fluid Service Station</name>
+        <functions>
+            <function>Drive-over pan that catches ADS drained oil and coolant. Empty it into a waste drum with the oil gun.</function>
+            <function>Four fixed fluid dispensers (motor oil, UTTO, hydraulic oil, coolant). Bring a 200 l drum over on an ADS oil dispenser trolley.</function>
+        </functions>
+        <image>store/store_fluidServiceStation.dds</image>
+        <price>90000</price>
+        <dailyUpkeep>5</dailyUpkeep>
+        <lifetime>1000</lifetime>
+        <rotation>0</rotation>
+        <brand>NONE</brand>
+        <species>PLACEABLE</species>
+        <category>placeableMisc</category>
+        <brush>
+            <type>placeable</type>
+            <category>buildings</category>
+            <tab>tools</tab>
+        </brush>
+    </storeData>
+
+    <base>
+        <filename>fluidChangeStation.i3d</filename>
+        <canBeRenamed>false</canBeRenamed>
+    </base>
+
+    <placement useRandomYRotation="false" useManualYRotation="true">
+        <testAreas>
+            <testArea startNode="testArea1Start" endNode="testArea1End"/>
+        </testAreas>
+    </placement>
+
+    <clearAreas>
+        <clearArea startNode="clearArea1" widthNode="clearArea1Width" heightNode="clearArea1Height"/>
+    </clearAreas>
+
+    <leveling requireLeveling="true" maxSmoothDistance="3" maxSlope="75" maxEdgeAngle="30">
+        <levelAreas>
+            <levelArea startNode="levelArea1" widthNode="levelArea1Width" heightNode="levelArea1Height" groundType="gravel"/>
+        </levelAreas>
+    </leveling>
+
+    <indoorAreas/>
+
+    <tipOcclusionUpdateAreas>
+        <tipOcclusionUpdateArea startNode="tipOcclusionUpdateArea" endNode="tipOcclusionUpdateAreaEnd"/>
+    </tipOcclusionUpdateAreas>
+
+    <ai>
+        <updateAreas/>
+    </ai>
+
+    <!-- Vehicles spawned with the station (PlaceableFluidChangeStation.lua). Sump beside the drain (+Z side);
+         the four stationary dispensers stand on the back platform (-Z side, deck at 0.5 m,
+         1 m walkway in front), front facing the pan. -->
+    <fluidChangeStationVehicles>
+        <vehicle xmlFilename="fluidChangeStationSump.xml" linkNode="linkNode"/>
+        <vehicle xmlFilename="dispensers/dispenser_motorOil.xml"     translation="-3.15 0.5 -3.5" rotation="0 0 0"/>
+        <vehicle xmlFilename="dispensers/dispenser_uttoOil.xml"      translation="-1.05 0.5 -3.5" rotation="0 0 0"/>
+        <vehicle xmlFilename="dispensers/dispenser_hydraulicOil.xml" translation="1.05 0.5 -3.5"  rotation="0 0 0"/>
+        <vehicle xmlFilename="dispensers/dispenser_coolant.xml"      translation="3.15 0.5 -3.5"  rotation="0 0 0"/>
+    </fluidChangeStationVehicles>
+
+    <!-- Exporter writes children in alphabetical order. Re-check in Giants Editor after export. -->
+    <i3dMappings>
+        <i3dMapping id="fluidChangeStation"             node="0>"/>
+        <i3dMapping id="clearArea1"                node="0>0|0"/>
+        <i3dMapping id="clearArea1Height"          node="0>0|0|0"/>
+        <i3dMapping id="clearArea1Width"           node="0>0|0|1"/>
+        <i3dMapping id="levelArea1"                node="0>2|0"/>
+        <i3dMapping id="levelArea1Height"          node="0>2|0|0"/>
+        <i3dMapping id="levelArea1Width"           node="0>2|0|1"/>
+        <i3dMapping id="linkNode"                  node="0>3"/>
+        <i3dMapping id="testArea1Start"            node="0>4|0"/>
+        <i3dMapping id="testArea1End"              node="0>4|0|0"/>
+        <i3dMapping id="tipOcclusionUpdateArea"    node="0>5"/>
+        <i3dMapping id="tipOcclusionUpdateAreaEnd" node="0>5|0"/>
+    </i3dMappings>
+</placeable>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<i3D name="fluidChangeStation" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="i3dConverter" version="1.0"/>
+  </Asset>
+
+  <Files>
+    <File fileId="4" filename="$data/shaders/vehicleShader.xml"/>
+    <File fileId="15" filename="$data/shared/detailLibrary/flat_normal.png"/>
+    <File fileId="7" filename="$data/shared/detailLibrary/metallic/metalGalvanized_diffuse.png"/>
+    <File fileId="6" filename="$data/shared/detailLibrary/metallic/metalGalvanized_normal.png"/>
+    <File fileId="5" filename="$data/shared/detailLibrary/metallic/metalGalvanized_specular.png"/>
+    <File fileId="23" filename="$data/shared/detailLibrary/metallic/steelTreadPlate_diffuse.png"/>
+    <File fileId="22" filename="$data/shared/detailLibrary/metallic/steelTreadPlate_normal.png"/>
+    <File fileId="21" filename="$data/shared/detailLibrary/metallic/steelTreadPlate_specular.png"/>
+    <File fileId="16" filename="$data/shared/detailLibrary/nonMetallic/metal/metalPainted_diffuse.png"/>
+    <File fileId="14" filename="$data/shared/detailLibrary/nonMetallic/metal/metalPainted_specular.png"/>
+    <File fileId="27" filename="$data/shared/detailLibrary/nonMetallic/plastic/plasticPainted_diffuse.png"/>
+    <File fileId="26" filename="$data/shared/detailLibrary/nonMetallic/plastic/plasticPainted_specular.png"/>
+  </Files>
+
+
+  <Materials>
+    <Material name="default" materialId="1" diffuseColor="0.501961 0.501961 0.501961 1">
+    </Material>
+    <Material name="pan_mat" materialId="4" diffuseColor="0.0352941 0.0862745 0.168627 1" specularColor="0.501961 1 0.4" customShaderId="4">
+      <Custommap name="detailSpecular" fileId="14"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="16"/>
+      <CustomParameter name="colorScale" value="0.035 0.085 0.17"/>
+      <CustomParameter name="smoothnessScale" value="0.55"/>
+    </Material>
+    <Material name="platform_line_mat" materialId="6" diffuseColor="0.901961 0.54902 0 1" specularColor="0.4 1 0" customShaderId="4">
+      <Custommap name="detailSpecular" fileId="26"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="27"/>
+      <CustomParameter name="colorScale" value="0.9 0.55 0"/>
+    </Material>
+    <Material name="ramp_mat" materialId="5" diffuseColor="0.45098 0.458824 0.470588 1" specularColor="0.45098 1 0.901961" customShaderId="4">
+      <Custommap name="detailSpecular" fileId="21"/>
+      <Custommap name="detailNormal" fileId="22"/>
+      <Custommap name="detailDiffuse" fileId="23"/>
+    </Material>
+    <Material name="sump_steel_mat" materialId="2" diffuseColor="0.619608 0.631373 0.639216 1" specularColor="0.54902 1 1" customShaderId="4">
+      <Custommap name="detailSpecular" fileId="5"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="7"/>
+    </Material>
+    <Material name="valve_mat" materialId="3" diffuseColor="0.501961 0.0117647 0.0117647 1" specularColor="0.501961 1 0.2" customShaderId="4">
+      <Custommap name="detailSpecular" fileId="14"/>
+      <Custommap name="detailNormal" fileId="15"/>
+      <Custommap name="detailDiffuse" fileId="16"/>
+      <CustomParameter name="colorScale" value="0.5 0.01 0.01"/>
+      <CustomParameter name="smoothnessScale" value="0.6"/>
+    </Material>
+  </Materials>
+
+
+  <Shapes externalShapesFile="fluidChangeStation.i3d.shapes">
+  </Shapes>
+
+  <Scene>
+    <TransformGroup name="fluidChangeStation" nodeId="23">
+      <TransformGroup name="clearAreas" nodeId="24">
+        <TransformGroup name="clearArea1" translation="-7 0 -4.2" nodeId="25">
+          <TransformGroup name="clearArea1Height" translation="0 0 8.4" nodeId="26"/>
+          <TransformGroup name="clearArea1Width" translation="14 0 0" nodeId="27"/>
+        </TransformGroup>
+      </TransformGroup>
+      <TransformGroup name="collisions" nodeId="28">
+        <Shape name="grateCollision" shapeId="1" static="true" collisionFilterGroup="0x601c" collisionFilterMask="0xfffffbff" nodeId="29" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+        <Shape name="panCollision" shapeId="2" static="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="30" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+        <Shape name="platformCollision" shapeId="3" static="true" collisionFilterGroup="0x601c" collisionFilterMask="0xfffffbff" nodeId="31" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+        <Shape name="rampLeftCollision" shapeId="4" static="true" collisionFilterGroup="0x601c" collisionFilterMask="0xfffffbff" nodeId="32" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+        <Shape name="rampRightCollision" shapeId="5" static="true" collisionFilterGroup="0x601c" collisionFilterMask="0xfffffbff" nodeId="33" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+      </TransformGroup>
+      <TransformGroup name="levelAreas" nodeId="34">
+        <TransformGroup name="levelArea1" translation="-7 0 -4.2" nodeId="35">
+          <TransformGroup name="levelArea1Height" translation="0 0 8.4" nodeId="36"/>
+          <TransformGroup name="levelArea1Width" translation="14 0 0" nodeId="37"/>
+        </TransformGroup>
+      </TransformGroup>
+      <TransformGroup name="linkNode" translation="3.7 0 2.9" nodeId="38"/>
+      <TransformGroup name="testAreas" nodeId="39">
+        <TransformGroup name="testArea1Start" translation="-7 0 -4.2" nodeId="40">
+          <TransformGroup name="testArea1End" translation="14 2 8.4" nodeId="41"/>
+        </TransformGroup>
+      </TransformGroup>
+      <TransformGroup name="tipOcclusionUpdateArea" translation="-7 0 -4.2" nodeId="42">
+        <TransformGroup name="tipOcclusionUpdateAreaEnd" translation="14 0 8.4" nodeId="43"/>
+      </TransformGroup>
+      <TransformGroup name="visuals" nodeId="44">
+        <Shape name="drain" shapeId="6" nodeId="45" castsShadows="true" receiveShadows="true" materialIds="2"/>
+        <Shape name="drainValve" shapeId="7" nodeId="46" castsShadows="true" receiveShadows="true" materialIds="3"/>
+        <Shape name="grate" shapeId="8" nodeId="47" castsShadows="true" receiveShadows="true" materialIds="2"/>
+        <Shape name="grateSupports" shapeId="9" nodeId="48" castsShadows="true" receiveShadows="true" materialIds="2"/>
+        <Shape name="pan" shapeId="10" nodeId="49" castsShadows="true" receiveShadows="true" materialIds="4"/>
+        <Shape name="platformDeck" shapeId="11" nodeId="50" castsShadows="true" receiveShadows="true" materialIds="5"/>
+        <Shape name="platformEdgeLine" shapeId="12" nodeId="51" castsShadows="true" receiveShadows="true" materialIds="6"/>
+        <Shape name="platformFrame" shapeId="13" nodeId="52" castsShadows="true" receiveShadows="true" materialIds="4"/>
+        <Shape name="rampLeft" shapeId="14" nodeId="53" castsShadows="true" receiveShadows="true" materialIds="5"/>
+        <Shape name="rampRight" shapeId="15" nodeId="54" castsShadows="true" receiveShadows="true" materialIds="5"/>
+      </TransformGroup>
+    </TransformGroup>
+  </Scene>
+
+</i3D>

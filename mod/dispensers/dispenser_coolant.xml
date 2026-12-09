@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!-- Stationary ADS fluid dispenser (Coolant) on the back of the fluid change station.
+     Spawned by the station (PlaceableFluidChangeStation.lua). Holds one 200 l drum of Coolant,
+     brought over on an ADS oil dispenser trolley (FluidChangeStationDispenser.lua); ADS's own
+     adsOilDispenser spec shows the drum, label and litre display and feeds the ADS oil gun. -->
+<vehicle type="fluidChangeStationDispenser">
+    <storeData>
+        <name>Fluid Change Station Dispenser (Coolant)</name>
+        <image>store_fluidChangeStation.dds</image>
+        <price>0</price>
+        <lifetime>1000</lifetime>
+        <dailyUpkeep>0</dailyUpkeep>
+        <rotation>0</rotation>
+        <brand>NONE</brand>
+        <category>misc</category>
+        <showInStore>false</showInStore>
+        <canBeSold>false</canBeSold>
+        <allowLeasing>false</allowLeasing>
+    </storeData>
+
+    <base>
+        <typeDesc>$l10n_typeDesc_tool</typeDesc>
+        <filename>dispensers/fluidChangeStationDispenser.i3d</filename>
+        <size width="1.0" length="0.9" height="1.9"/>
+        <input allowed="false"/>
+        <supportsPickUp>false</supportsPickUp>
+        <canBeReset>false</canBeReset>
+        <components>
+            <component centerOfMass="0 0.3 0" solverIterationCount="10" mass="1200"/>
+        </components>
+    </base>
+
+    <fillUnit>
+        <fillUnitConfigurations>
+            <fillUnitConfiguration>
+                <fillUnits removeVehicleIfEmpty="false">
+                    <fillUnit unitTextOverride="$l10n_unit_literShort" fillTypes="ADS_COOLANT_LIZARD ADS_COOLANT_ORIGINAL ADS_COOLANT_PREMIUM" capacity="200" updateMass="false">
+                        <fillRootNode node="hoseStart"/>
+                    </fillUnit>
+                </fillUnits>
+            </fillUnitConfiguration>
+        </fillUnitConfigurations>
+    </fillUnit>
+
+    <!-- ADS drum logic (same as the push trolley). The drum shows while it holds fluid. -->
+    <adsOilDispenser fillUnitIndex="1" barrelNode="barrel" labels="labels" hoseNode="hoseStart"/>
+
+    <fluidChangeStationDispenser fluid="coolant" signs="signs"/>
+
+    <!-- ADS oil gun. ADS_OIL_GUN_TOKEN is swapped for the ADS gun path by FluidChangeStationSump.lua. -->
+    <handToolHolders>
+        <handToolHolder>
+            <actions takeText="$l10n_action_takeHandTool" storeText="$l10n_action_returnHandTool"/>
+            <holder type="ADSOILGUN" node="gunNode"/>
+            <trigger node="playerTrigger"/>
+            <spawnedHandToolFilename>ADS_OIL_GUN_TOKEN.xml</spawnedHandToolFilename>
+        </handToolHolder>
+    </handToolHolders>
+
+    <!-- Exporter writes children in alphabetical order. Re-check in Giants Editor after export. -->
+    <i3dMappings>
+        <i3dMapping id="dispenserComponent" node="0>"/>
+        <i3dMapping id="barrel"             node="0>0"/>
+        <i3dMapping id="labels"             node="0>0|1"/>
+        <i3dMapping id="gunNode"            node="0>1"/>
+        <i3dMapping id="hoseStart"          node="0>2"/>
+        <i3dMapping id="playerTrigger"      node="0>3"/>
+        <i3dMapping id="signs"              node="0>4"/>
+        <i3dMapping id="visuals"            node="0>5"/>
+    </i3dMappings>
+</vehicle>

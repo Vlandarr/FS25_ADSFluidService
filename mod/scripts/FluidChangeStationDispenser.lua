@@ -1,0 +1,482 @@
+-- ==========================================================
+--  FluidChangeStationDispenser
+--  Stationary ADS oil dispenser on the back of the fluid change station.
+--  One per fluid (motor oil, UTTO, hydraulic oil, coolant).
+--
+--  The vehicle type also carries ADS's own adsOilDispenser and
+--  adsServiceMaterial specializations, so the drum, labels, litre display and
+--  the ADS oil gun behave exactly like on the ADS push trolley. This spec adds:
+--
+--  * Drum transfer with a mobile ADS oil dispenser (push trolley) parked within
+--    3 m: "put drum on station" (trolley -> empty station, matching fluid only)
+--    and "put drum on trolley" (station -> empty trolley). Press R at the
+--    trolley handle while pushing it (no on-foot prompt).
+--  * ADS barrel pallets never pair with a station (James's choice: drums only
+--    come from the trolley). ADS_OilBarrels.getTransferMode is wrapped for that.
+--  * The sign above the drum shows the station's fluid (#fluid in the XML).
+--  * Guns on the station (dispensers and sump) reach 3 m further than on the trolley.
+--  * The drum is ADS's own trolley drum (oilDispenserDrum.i3d, loaded from the
+--    ADS mod), so paint and quality label match the drum on the trolley.
+--
+--  Written against ADS 0.13.0.0. Re-check after ADS updates.
+-- ==========================================================
+
+FluidChangeStationDispenser = {}
+
+local ADS_MOD = "FS25_AdvancedDamageSystem"
+local MOD_NAME = g_currentModName
+local SPEC = "spec_" .. MOD_NAME .. ".fluidChangeStationDispenser"
+local ADS_DISPENSER_SPEC = "spec_" .. ADS_MOD .. ".adsOilDispenser"
+
+local LOAD_RANGE = 3.0          -- station root -> trolley root (horizontal), metres
+local SERVER_MARGIN = 1.5
+local EPSILON = 0.01
+
+FluidChangeStationDispenser.stations = {}
+
+local hooksInstalled = false
+
+local function getAds(name)
+    local env = _G[ADS_MOD]
+    if type(env) == "table" and env[name] ~= nil then
+        return env[name]
+    end
+    return _G[name]
+end
+
+local function isValidVehicle(vehicle)
+    return vehicle ~= nil and type(vehicle) == "table" and not vehicle.isDeleted and not vehicle.isDeleting
+end
+
+function FluidChangeStationDispenser.isStation(vehicle)
+    return isValidVehicle(vehicle) and vehicle[SPEC] ~= nil
+end
+local isStation = FluidChangeStationDispenser.isStation
+
+--- A mobile ADS oil dispenser (has the ADS dispenser spec and is not a station).
+local function isTrolley(vehicle)
+    return isValidVehicle(vehicle) and vehicle[ADS_DISPENSER_SPEC] ~= nil and vehicle[SPEC] == nil
+end
+
+local function getRootPosition(vehicle)
+    local node = vehicle.rootNode or (vehicle.components ~= nil and vehicle.components[1] ~= nil and vehicle.components[1].node)
+    if node == nil or node == 0 then
+        return nil
+    end
+    return getWorldTranslation(node)
+end
+
+local function horizontalDistance(a, b)
+    local ax, _, az = getRootPosition(a)
+    local bx, _, bz = getRootPosition(b)
+    if ax == nil or bx == nil then return math.huge end
+    return MathUtil.vector2Length(ax - bx, az - bz)
+end
+
+local function getDrumUnit(vehicle)
+    local spec = vehicle[ADS_DISPENSER_SPEC]
+    return spec ~= nil and spec.fillUnitIndex or 1
+end
+
+local function getDrum(vehicle)
+    local unit = getDrumUnit(vehicle)
+    return vehicle:getFillUnitFillType(unit), vehicle:getFillUnitFillLevel(unit) or 0, unit
+end
+
+-- ==========================================================
+--                     TRANSFER RULES
+-- ==========================================================
+
+FluidChangeStationDispenser.MODE_TO_STATION = 1
+FluidChangeStationDispenser.MODE_TO_TROLLEY = 2
+local MODE_TO_STATION = FluidChangeStationDispenser.MODE_TO_STATION
+local MODE_TO_TROLLEY = FluidChangeStationDispenser.MODE_TO_TROLLEY
+
+function FluidChangeStationDispenser.getTransferMode(station, trolley)
+    if not isStation(station) or not isTrolley(trolley) then
+        return nil
+    end
+    local sType, sLiters, sUnit = getDrum(station)
+    local tType, tLiters, tUnit = getDrum(trolley)
+    if sLiters < EPSILON and tLiters >= 1 then
+        if station:getFillUnitSupportsFillType(sUnit, tType) then
+            return MODE_TO_STATION
+        end
+    elseif sLiters >= 1 and tLiters < EPSILON then
+        if trolley:getFillUnitSupportsFillType(tUnit, sType) then
+            return MODE_TO_TROLLEY
+        end
+    end
+    return nil
+end
+
+local function isConnectionOwner(connection, vehicle)
+    if connection == nil or g_currentMission.userManager == nil or g_farmManager == nil then
+        return true
+    end
+    local user = g_currentMission.userManager:getUserByConnection(connection)
+    local farm = user ~= nil and g_farmManager:getFarmByUserId(user:getId()) or nil
+    return farm == nil or farm.farmId == vehicle:getOwnerFarmId()
+end
+
+--- Server: moves the whole drum between station and trolley.
+function FluidChangeStationDispenser.transferServer(station, trolley, connection)
+    if not isStation(station) or not isTrolley(trolley) then return false end
+    if station:getOwnerFarmId() ~= trolley:getOwnerFarmId() or not isConnectionOwner(connection, station) then
+        return false
+    end
+    if horizontalDistance(station, trolley) > LOAD_RANGE + SERVER_MARGIN then return false end
+
+    local mode = FluidChangeStationDispenser.getTransferMode(station, trolley)
+    if mode == nil then return false end
+    local source, target = trolley, station
+    if mode == MODE_TO_TROLLEY then
+        source, target = station, trolley
+    end
+    local fillType, liters, sourceUnit = getDrum(source)
+    local targetUnit = getDrumUnit(target)
+    local added = target:addFillUnitFillLevel(target:getOwnerFarmId(), targetUnit, liters, fillType, ToolType.UNDEFINED, nil)
+    if added ~= nil and added > 0 then
+        local serviceMaterial = getAds("ADS_ServiceMaterial")
+        if serviceMaterial ~= nil and serviceMaterial.transferCost ~= nil then
+            serviceMaterial.transferCost(source, target, added, liters)
+        end
+        source:addFillUnitFillLevel(source:getOwnerFarmId(), sourceUnit, -added, fillType, ToolType.UNDEFINED, nil)
+        return true
+    end
+    return false
+end
+
+-- ==========================================================
+--                 CLIENT HELPERS + STATION REGISTRY
+-- ==========================================================
+-- Drum transfer is offered only at the trolley handle (ADS driver mode, see
+-- the hooks below). There is no on-foot prompt (James's choice).
+
+local function canAccess(vehicle)
+    local workshop = getAds("ADS_Workshop")
+    if workshop ~= nil and workshop.canUseServiceTools ~= nil and g_currentMission.accessHandler ~= nil then
+        return workshop.canUseServiceTools(vehicle, g_localPlayer)
+    end
+    return true
+end
+
+local function getText(key, fallback)
+    if g_i18n ~= nil and g_i18n:hasText(key) then
+        return g_i18n:getText(key)
+    end
+    return fallback
+end
+
+local function registerStation(vehicle)
+    FluidChangeStationDispenser.stations[vehicle] = true
+end
+
+local function unregisterStation(vehicle)
+    FluidChangeStationDispenser.stations[vehicle] = nil
+end
+
+-- ==========================================================
+--                       ADS HOOKS
+-- ==========================================================
+
+local function installHooks()
+    if hooksInstalled then return true end
+    local barrels = getAds("ADS_OilBarrels")
+    if barrels == nil or barrels.getTransferMode == nil then return false end
+    hooksInstalled = true
+
+    -- Barrel pallets never load or unload a station (drums come from the trolley only).
+    local origMode = barrels.getTransferMode
+    barrels.getTransferMode = function(pallet, trolley, ...)
+        if isStation(trolley) then return nil end
+        return origMode(pallet, trolley, ...)
+    end
+    local origLoad = barrels.canLoadFromPallet
+    if origLoad ~= nil then
+        barrels.canLoadFromPallet = function(pallet, trolley, ...)
+            if isStation(trolley) then return false end
+            return origLoad(pallet, trolley, ...)
+        end
+    end
+    local origUnload = barrels.canUnloadToPallet
+    if origUnload ~= nil then
+        barrels.canUnloadToPallet = function(pallet, trolley, ...)
+            if isStation(trolley) then return false end
+            return origUnload(pallet, trolley, ...)
+        end
+    end
+
+    -- While the player pushes the trolley, ADS pairs it with the nearest
+    -- barrel pallet and offers R at the handle. Stations join that pairing
+    -- (with their own mode numbers) when no pallet is in range.
+    local DRIVER_MODE_BASE = 100
+    local function isStationMode(mode)
+        return mode ~= nil and mode > DRIVER_MODE_BASE
+    end
+
+    local origFindDriver = barrels.findDriverCandidate
+    if origFindDriver ~= nil then
+        barrels.findDriverCandidate = function(trolley, ...)
+            local pallet, mode = origFindDriver(trolley, ...)
+            if pallet ~= nil or not isTrolley(trolley) then
+                return pallet, mode
+            end
+            local best, bestMode, bestDist = nil, nil, math.huge
+            for station in pairs(FluidChangeStationDispenser.stations) do
+                if isStation(station) and canAccess(station) then
+                    local d = horizontalDistance(station, trolley)
+                    if d <= LOAD_RANGE and d < bestDist then
+                        local m = FluidChangeStationDispenser.getTransferMode(station, trolley)
+                        if m ~= nil then
+                            best, bestMode, bestDist = station, DRIVER_MODE_BASE + m, d
+                        end
+                    end
+                end
+            end
+            return best, bestMode
+        end
+    end
+
+    local origText = barrels.getDriverActionText
+    if origText ~= nil then
+        barrels.getDriverActionText = function(mode, ...)
+            if mode == DRIVER_MODE_BASE + MODE_TO_STATION then
+                return getText("fcs_drum_to_station", "Put drum on dispenser")
+            elseif mode == DRIVER_MODE_BASE + MODE_TO_TROLLEY then
+                return getText("fcs_drum_to_trolley", "Put drum on trolley")
+            end
+            return origText(mode, ...)
+        end
+    end
+
+    local origLiters = barrels.getDriverTransferLiters
+    if origLiters ~= nil then
+        barrels.getDriverTransferLiters = function(pallet, trolley, mode, ...)
+            if isStationMode(mode) then
+                local source = mode == DRIVER_MODE_BASE + MODE_TO_STATION and trolley or pallet
+                local _, liters = getDrum(source)
+                return liters
+            end
+            return origLiters(pallet, trolley, mode, ...)
+        end
+    end
+
+    local origRequest = barrels.requestDriverTransfer
+    if origRequest ~= nil then
+        barrels.requestDriverTransfer = function(trolley, pallet, mode, ...)
+            if not isStationMode(mode) then
+                return origRequest(trolley, pallet, mode, ...)
+            end
+            local station = pallet
+            if FluidChangeStationDispenser.getTransferMode(station, trolley) ~= mode - DRIVER_MODE_BASE then
+                return false
+            end
+            if g_server ~= nil then
+                local ok = FluidChangeStationDispenser.transferServer(station, trolley, nil)
+                print(string.format("FluidChangeStation: drum transfer from the trolley handle: %s", ok and "done" or "rejected"))
+            else
+                g_client:getServerConnection():sendEvent(FluidChangeStationDispenserEvent.new(station, trolley))
+            end
+            return true
+        end
+    end
+    return true
+end
+
+-- ==========================================================
+--              LONGER GUN HOSES ON THE STATION
+-- ==========================================================
+-- The ADS oil gun XML sets <tethered actionRange="6" range="8"/>. Guns hanging
+-- on the station's dispensers or sump get HOSE_EXTRA metres more. FS25's
+-- HandToolTethered keeps these as spec.actionRange / spec.maximumRange.
+local HOSE_EXTRA = 3.0
+local SUMP_SPEC = "spec_" .. MOD_NAME .. ".fluidChangeStationSump"
+
+local function isStationHolder(handTool)
+    local tethered = handTool ~= nil and handTool.spec_tethered or nil
+    local holder = tethered ~= nil and tethered.attachedHolder or nil
+    local parent = holder ~= nil and holder.parent or nil
+    return parent ~= nil and type(parent) == "table" and (parent[SPEC] ~= nil or parent[SUMP_SPEC] ~= nil)
+end
+
+local function extendHose(handTool)
+    local spec = handTool.spec_tethered
+    if spec == nil or spec.fcsHoseExtended or not isStationHolder(handTool) then
+        return
+    end
+    spec.fcsHoseExtended = true
+    if spec.actionRange ~= nil then spec.actionRange = spec.actionRange + HOSE_EXTRA end
+    if spec.maximumRange ~= nil then spec.maximumRange = spec.maximumRange + HOSE_EXTRA end
+end
+
+if HandToolTethered ~= nil and HandToolTethered.onPreUpdate ~= nil then
+    local origPreUpdate = HandToolTethered.onPreUpdate
+    HandToolTethered.onPreUpdate = function(self, ...)
+        extendHose(self)
+        return origPreUpdate(self, ...)
+    end
+else
+    Logging.warning("FluidChangeStationDispenser: HandToolTethered.onPreUpdate not found, gun hoses keep the ADS length")
+end
+
+-- ==========================================================
+--                     SPECIALIZATION
+-- ==========================================================
+
+function FluidChangeStationDispenser.prerequisitesPresent(specializations)
+    return SpecializationUtil.hasSpecialization(FillUnit, specializations)
+end
+
+function FluidChangeStationDispenser.initSpecialization()
+    local schema = Vehicle.xmlSchema
+    schema:setXMLSpecializationType("FluidChangeStationDispenser")
+    schema:register(XMLValueType.STRING, "vehicle.fluidChangeStationDispenser#fluid", "motor_oil | transmission_oil | hydraulic_oil | coolant")
+    schema:register(XMLValueType.NODE_INDEX, "vehicle.fluidChangeStationDispenser#signs", "Parent of sign_<fluid> shapes")
+    schema:setXMLSpecializationType()
+end
+
+function FluidChangeStationDispenser.registerEventListeners(vehicleType)
+    SpecializationUtil.registerEventListener(vehicleType, "onLoad", FluidChangeStationDispenser)
+    SpecializationUtil.registerEventListener(vehicleType, "onLoadFinished", FluidChangeStationDispenser)
+    SpecializationUtil.registerEventListener(vehicleType, "onDelete", FluidChangeStationDispenser)
+end
+
+-- ADS's own trolley drum (body paint + quality labels), placed on the dispenser.
+-- In oilDispenserDrum.i3d the drum stands in trolley space: bottom at y 0.15,
+-- centre at z 0.1015. The offset puts it on the dispenser's drip tray.
+local ADS_DRUM_FILE = "objects/oilDispenser/oilDispenserDrum.i3d"
+local ADS_DRUM_OFFSET = {0, -0.15, -0.1015}
+
+local function findChildByName(node, name)
+    for i = 0, getNumOfChildren(node) - 1 do
+        local child = getChildAt(node, i)
+        if getName(child) == name then
+            return child
+        end
+    end
+    return nil
+end
+
+--- Swaps the dispenser's fallback drum for the ADS trolley drum. ADS then
+--- shows the matching paint and label (fluid + quality) on it.
+local function attachAdsDrum(self, spec)
+    local adsSpec = self[ADS_DISPENSER_SPEC]
+    local adsMod = g_modManager ~= nil and g_modManager:getModByName(ADS_MOD) or nil
+    if adsSpec == nil or adsSpec.barrelNode == nil or adsMod == nil or g_i3DManager == nil then
+        return
+    end
+    local node, requestId = g_i3DManager:loadSharedI3DFile(adsMod.modDir .. ADS_DRUM_FILE, false, false)
+    if node == nil or node == 0 then
+        Logging.xmlWarning(self.xmlFile, "FluidChangeStationDispenser: could not load the ADS drum, using the built-in drum")
+        return
+    end
+    spec.adsDrumRequestId = requestId
+    local drum = getChildAt(node, 0)
+    link(adsSpec.barrelNode, drum)
+    delete(node)
+    setTranslation(drum, ADS_DRUM_OFFSET[1], ADS_DRUM_OFFSET[2], ADS_DRUM_OFFSET[3])
+    setRotation(drum, 0, 0, 0)
+    local hose = findChildByName(drum, "hose")       -- trolley hose, does not fit the dispenser
+    if hose ~= nil then
+        setVisibility(hose, false)
+    end
+    local labels = findChildByName(drum, "labels")
+    if labels ~= nil then
+        if adsSpec.labelsNode ~= nil and adsSpec.labelsNode ~= 0 then
+            setVisibility(adsSpec.labelsNode, false)  -- built-in painted drums
+        end
+        adsSpec.labelsNode = labels
+    end
+    spec.adsDrum = drum
+    local dispenser = getAds("ADS_OilDispenser")
+    if dispenser ~= nil and dispenser.updateBarrel ~= nil then
+        dispenser.updateBarrel(self)
+    end
+end
+
+function FluidChangeStationDispenser:onLoad(savegame)
+    local spec = self[SPEC]
+    -- ADS checks call getIsControlled(), which only drivable vehicles have.
+    if self.getIsControlled == nil then
+        self.getIsControlled = function() return false end
+    end
+    spec.fluid = self.xmlFile:getValue("vehicle.fluidChangeStationDispenser#fluid")
+    spec.signs = self.xmlFile:getValue("vehicle.fluidChangeStationDispenser#signs", nil, self.components, self.i3dMappings)
+    if spec.signs ~= nil then
+        for i = 0, getNumOfChildren(spec.signs) - 1 do
+            local child = getChildAt(spec.signs, i)
+            setVisibility(child, spec.fluid ~= nil and getName(child) == "sign_" .. spec.fluid)
+        end
+    end
+    if not installHooks() then
+        Logging.xmlWarning(self.xmlFile, "FluidChangeStationDispenser: Advanced Damage System not found")
+    end
+    attachAdsDrum(self, spec)
+end
+
+--- The dispensers are fixtures of the station: their bodies are kinematic
+--- (also set in the i3d), so vehicles, players and forklifts cannot move them.
+local function lockInPlace(self)
+    if self.components == nil or RigidBodyType == nil then return end
+    for _, component in ipairs(self.components) do
+        if component.node ~= nil and component.node ~= 0 then
+            if getRigidBodyType(component.node) == RigidBodyType.DYNAMIC then
+                setRigidBodyType(component.node, RigidBodyType.KINEMATIC)
+            end
+            component.isDynamic = false
+        end
+    end
+end
+
+function FluidChangeStationDispenser:onLoadFinished(savegame)
+    lockInPlace(self)
+    if self.propertyState ~= VehiclePropertyState.SHOP_CONFIG then
+        registerStation(self)
+    end
+end
+
+function FluidChangeStationDispenser:onDelete()
+    unregisterStation(self)
+    local spec = self[SPEC]
+    if spec ~= nil and spec.adsDrumRequestId ~= nil and g_i3DManager ~= nil then
+        g_i3DManager:releaseSharedI3DFile(spec.adsDrumRequestId)
+        spec.adsDrumRequestId = nil
+    end
+end
+
+-- ==========================================================
+--               NETWORK EVENT (client -> server)
+-- ==========================================================
+
+FluidChangeStationDispenserEvent = {}
+local FluidChangeStationDispenserEvent_mt = Class(FluidChangeStationDispenserEvent, Event)
+InitEventClass(FluidChangeStationDispenserEvent, "FluidChangeStationDispenserEvent")
+
+function FluidChangeStationDispenserEvent.emptyNew()
+    return Event.new(FluidChangeStationDispenserEvent_mt)
+end
+
+function FluidChangeStationDispenserEvent.new(station, trolley)
+    local self = FluidChangeStationDispenserEvent.emptyNew()
+    self.station = station
+    self.trolley = trolley
+    return self
+end
+
+function FluidChangeStationDispenserEvent:writeStream(streamId, connection)
+    NetworkUtil.writeNodeObject(streamId, self.station)
+    NetworkUtil.writeNodeObject(streamId, self.trolley)
+end
+
+function FluidChangeStationDispenserEvent:readStream(streamId, connection)
+    self.station = NetworkUtil.readNodeObject(streamId)
+    self.trolley = NetworkUtil.readNodeObject(streamId)
+    self:run(connection)
+end
+
+function FluidChangeStationDispenserEvent:run(connection)
+    if not connection:getIsServer() then
+        FluidChangeStationDispenser.transferServer(self.station, self.trolley, connection)
+    end
+end
