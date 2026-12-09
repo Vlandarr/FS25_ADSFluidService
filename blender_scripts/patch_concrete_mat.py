@@ -12,7 +12,9 @@ def patch(path, variant="concrete02"):
     s = open(path, encoding="utf-8").read()
     # The game's terrain diffuse keeps a height map in alpha (about 0), which makes a normal
     # material invisible, so the mod ships an opaque copy (materials/pitConcrete_diffuse.dds).
-    tex = {"diffuse": "materials/pitConcrete_diffuse.png", "normal": BASE + variant + "_normal.png"}
+    # Its normal map keeps something else in blue (mean ~59), which a standard material reads as Z
+    # and shades as dark streaks, so the mod also ships a normal with Z rebuilt from X/Y.
+    tex = {"diffuse": "materials/pitConcrete_diffuse.png", "normal": "materials/pitConcrete_normal.png"}
     ids = [int(x) for x in re.findall(r'fileId="(\d+)"', s)]
     nxt = max(ids + [0]) + 1
     fid, new_files = {}, ""
@@ -31,7 +33,7 @@ def patch(path, variant="concrete02"):
         raise RuntimeError("concrete_mat not found")
     mid = re.search(r'materialId="(\d+)"', mat.group(0)).group(1)
     new_mat = (
-        '<Material name="concrete_mat" materialId="%s" specularColor="0.85 1 0">\n'
+        '<Material name="concrete_mat" materialId="%s" specularColor="0.1 1 0">\n'
         '      <Texture fileId="%s"/>\n'
         '      <Normalmap fileId="%s"/>\n'
         '    </Material>'

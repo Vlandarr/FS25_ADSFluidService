@@ -9,7 +9,7 @@
             <function>Fixed Hydraulic Oil dispenser with its own ADS oil gun. Bring a 200 l drum over on an ADS oil dispenser trolley.</function>
         </functions>
         <image>store/store_fluidDispenser_hydraulicOil.dds</image>
-        <price>12500</price>
+        <price>5000</price>
         <dailyUpkeep>2</dailyUpkeep>
         <lifetime>1000</lifetime>
         <rotation>0</rotation>

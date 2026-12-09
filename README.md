@@ -10,7 +10,7 @@ Advanced Damage System (ADS) mod. Requires `FS25_AdvancedDamageSystem`.
 | Fluid Service Station | 90,000 | Drive-over drain pan (9 x 4 m, steel grate, ramps), sump unit, and a back platform with four fixed fluid dispensers |
 | Fluid Drain Station | 40,000 | Drive-over drain pan with ramps and the sump unit |
 | Fluid Drain Pit | 40,000 | Drain pan sunk into the ground (grate at ground level) with a flush concrete apron and the sump unit |
-| Fluid Dispensing Station (Motor Oil / UTTO / Hydraulic Oil / Coolant) | 12,500 each | One fixed ADS fluid dispenser |
+| Fluid Dispensing Station (Motor Oil / UTTO / Hydraulic Oil / Coolant) | 5,000 each | One fixed ADS fluid dispenser |
 
 - The pans catch oil and coolant drained with ADS. Empty the sump into an ADS waste drum with the oil gun on the sump unit.
 - Fill a dispenser by parking an ADS oil dispenser trolley carrying a 200 l drum next to it and using the trolley handle. Each dispenser has its own ADS oil gun (hoses 3 m longer than stock).
