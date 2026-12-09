@@ -28,4 +28,4 @@ Download the zip from the latest release and drop it into your FS25 `mods` folde
 
 ## Status
 
-0.1.0.0 is an early test release.
+0.1.0.1 is an early test release.
