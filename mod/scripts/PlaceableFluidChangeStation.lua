@@ -27,6 +27,8 @@
 --    store configuration "Ramp Placement" (Both / Left Only / Right Only).
 --    Each option removes ramp nodes with the game's generic objectChange
 --    (deleteActive), applied by the configuration system on load.
+--  XML: placeable.stairsPlacementConfigurations.stairsPlacementConfiguration(?)
+--    same for the platform stairs (Fluid Service Station only).
 -- ==========================================================
 
 PlaceableFluidChangeStation = {}
@@ -60,17 +62,24 @@ function PlaceableFluidChangeStation.prerequisitesPresent(specializations)
 end
 
 PlaceableFluidChangeStation.RAMP_CONFIG = "rampPlacement"
+PlaceableFluidChangeStation.STAIRS_CONFIG = "stairsPlacement"
+
+local function addConfigType(name, l10nKey, fallbackTitle)
+    local manager = g_placeableConfigurationManager
+    if manager == nil or manager:getConfigurationDescByName(name) ~= nil then
+        return
+    end
+    local title = fallbackTitle
+    if g_i18n ~= nil and g_i18n:hasText(l10nKey) then
+        title = g_i18n:getText(l10nKey)
+    end
+    -- xmlKey nil: placeable.<name>Configurations.<name>Configuration(?)
+    manager:addConfigurationType(name, title, nil, PlaceableConfigurationItem)
+end
 
 function PlaceableFluidChangeStation.initSpecialization()
-    local manager = g_placeableConfigurationManager
-    if manager ~= nil and manager:getConfigurationDescByName(PlaceableFluidChangeStation.RAMP_CONFIG) == nil then
-        -- xmlKey nil: placeable.rampPlacementConfigurations.rampPlacementConfiguration(?)
-        local title = "Ramp Placement"
-        if g_i18n ~= nil and g_i18n:hasText("fcs_config_rampPlacement") then
-            title = g_i18n:getText("fcs_config_rampPlacement")
-        end
-        manager:addConfigurationType(PlaceableFluidChangeStation.RAMP_CONFIG, title, nil, PlaceableConfigurationItem)
-    end
+    addConfigType(PlaceableFluidChangeStation.RAMP_CONFIG, "fcs_config_rampPlacement", "Ramp Placement")
+    addConfigType(PlaceableFluidChangeStation.STAIRS_CONFIG, "fcs_config_stairsPlacement", "Stairs Placement")
 end
 
 function PlaceableFluidChangeStation.registerEventListeners(placeableType)

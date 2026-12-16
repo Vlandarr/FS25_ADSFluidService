@@ -34,6 +34,51 @@ local EPSILON = 0.01
 
 FluidChangeStationDispenser.stations = {}
 
+-- ADS's adsOilDispenser / adsServiceMaterial specs are added to the dispenser
+-- vehicle type here instead of in modDesc. Mods load in alphabetical order and
+-- FS25_ADSFluidService loads before FS25_AdvancedDamageSystem, so at modDesc
+-- time the ADS specs don't exist yet. validate/finalizeTypes run after every
+-- mod is loaded. They go in just before our own spec (same order the
+-- type had in modDesc).
+local ADS_TYPE_SPECS = { ADS_MOD .. ".adsOilDispenser", ADS_MOD .. ".adsServiceMaterial" }
+
+local function addAdsSpecsToDispenserType(typeManager)
+    if typeManager == nil or typeManager.typeName ~= "vehicle" or typeManager.types == nil then
+        return
+    end
+    local typeName = MOD_NAME .. ".fluidChangeStationDispenser"
+    local typeEntry = typeManager.types[typeName]
+    if typeEntry == nil then
+        return
+    end
+    local ownSpecName = MOD_NAME .. ".fluidChangeStationDispenser"
+    for _, specName in ipairs(ADS_TYPE_SPECS) do
+        if typeEntry.specializationsByName[specName] == nil then
+            local spec = typeManager.specializationManager:getSpecializationObjectByName(specName)
+            if spec == nil then
+                Logging.error("FluidChangeStationDispenser: ADS specialization '%s' not found. Is FS25_AdvancedDamageSystem active?", specName)
+            else
+                local index = #typeEntry.specializations + 1
+                for i, name in ipairs(typeEntry.specializationNames) do
+                    if name == ownSpecName then
+                        index = i
+                        break
+                    end
+                end
+                table.insert(typeEntry.specializations, index, spec)
+                table.insert(typeEntry.specializationNames, index, specName)
+                typeEntry.specializationsByName[specName] = spec
+            end
+        end
+    end
+end
+
+-- Both hooks: validateTypes when the game calls it, finalizeTypes as a fallback
+-- (ADS itself hooks finalizeTypes to add its specs). The function skips specs
+-- that are already on the type, so running twice is harmless.
+TypeManager.validateTypes = Utils.prependedFunction(TypeManager.validateTypes, addAdsSpecsToDispenserType)
+TypeManager.finalizeTypes = Utils.prependedFunction(TypeManager.finalizeTypes, addAdsSpecsToDispenserType)
+
 local hooksInstalled = false
 
 local function getAds(name)

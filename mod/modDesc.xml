@@ -38,11 +38,11 @@ Requires FS25_AdvancedDamageSystem.]]></en>
             <specialization name="handToolHolders"/>
             <specialization name="fluidChangeStationSump"/>
         </type>
-        <!-- Stationary dispenser: pallet + hand tool holder + ADS's own trolley drum logic -->
+        <!-- Stationary dispenser: pallet + hand tool holder + ADS's own trolley drum logic.
+             ADS adsOilDispenser + adsServiceMaterial are added at map load (FluidChangeStationDispenser.lua):
+             this mod loads before ADS alphabetically, so they can't be listed here. -->
         <type name="fluidChangeStationDispenser" filename="$dataS/scripts/vehicles/Vehicle.lua" parent="pallet">
             <specialization name="handToolHolders"/>
-            <specialization name="FS25_AdvancedDamageSystem.adsOilDispenser"/>
-            <specialization name="FS25_AdvancedDamageSystem.adsServiceMaterial"/>
             <specialization name="fluidChangeStationDispenser"/>
         </type>
     </vehicleTypes>
@@ -62,6 +62,7 @@ Requires FS25_AdvancedDamageSystem.]]></en>
         <text name="fcs_drum_to_station"><en>Put drum on dispenser</en><de>Fass auf Zapfstation stellen</de></text>
         <text name="fcs_drum_to_trolley"><en>Put drum on trolley</en><de>Fass auf Fasswagen stellen</de></text>
         <text name="fcs_config_rampPlacement"><en>Ramp Placement</en><de>Rampenanordnung</de></text>
+        <text name="fcs_config_stairsPlacement"><en>Stairs Placement</en><de>Treppenanordnung</de></text>
         <text name="fcs_ramps_both"><en>Both</en><de>Beide</de></text>
         <text name="fcs_ramps_leftOnly"><en>Left Only</en><de>Nur links</de></text>
         <text name="fcs_ramps_rightOnly"><en>Right Only</en><de>Nur rechts</de></text>

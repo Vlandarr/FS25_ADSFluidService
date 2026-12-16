@@ -70,6 +70,19 @@
         </rampPlacementConfiguration>
     </rampPlacementConfigurations>
 
+    <!-- Store configuration: platform stairs, same left/right convention as the ramps. -->
+    <stairsPlacementConfigurations title="$l10n_fcs_config_stairsPlacement">
+        <stairsPlacementConfiguration name="$l10n_fcs_ramps_both" saveId="both" isDefault="true"/>
+        <stairsPlacementConfiguration name="$l10n_fcs_ramps_leftOnly" saveId="leftOnly">
+            <objectChange node="stairsRight" deleteActive="true"/>
+            <objectChange node="stairsRightCollision" deleteActive="true"/>
+        </stairsPlacementConfiguration>
+        <stairsPlacementConfiguration name="$l10n_fcs_ramps_rightOnly" saveId="rightOnly">
+            <objectChange node="stairsLeft" deleteActive="true"/>
+            <objectChange node="stairsLeftCollision" deleteActive="true"/>
+        </stairsPlacementConfiguration>
+    </stairsPlacementConfigurations>
+
     <!-- Vehicles spawned with the station (PlaceableFluidChangeStation.lua). Sump beside the drain (+Z side);
          the four stationary dispensers stand on the back platform (-Z side, deck at 0.5 m,
          1 m walkway in front), front facing the pan. -->
@@ -99,5 +112,9 @@
         <i3dMapping id="rampRightCollision"        node="0>1|4"/>
         <i3dMapping id="rampLeft"                  node="0>6|8"/>
         <i3dMapping id="rampRight"                 node="0>6|9"/>
+        <i3dMapping id="stairsLeftCollision"       node="0>1|5"/>
+        <i3dMapping id="stairsRightCollision"      node="0>1|6"/>
+        <i3dMapping id="stairsLeft"                node="0>6|10"/>
+        <i3dMapping id="stairsRight"               node="0>6|11"/>
     </i3dMappings>
 </placeable>
