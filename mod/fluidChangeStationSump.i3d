@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<i3D name="fluidChangeStationSump" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="i3dConverter" version="1.0"/>
+  </Asset>
+
+  <Files>
+    <File fileId="4" filename="$data/shaders/vehicleShader.xml"/>
+    <File fileId="6" filename="$data/shared/detailLibrary/flat_normal.png"/>
+    <File fileId="37" filename="$data/shared/detailLibrary/metallic/metalGalvanized_diffuse.png"/>
+    <File fileId="36" filename="$data/shared/detailLibrary/metallic/metalGalvanized_normal.png"/>
+    <File fileId="35" filename="$data/shared/detailLibrary/metallic/metalGalvanized_specular.png"/>
+    <File fileId="19" filename="$data/shared/detailLibrary/nonMetallic/metal/metalPainted_diffuse.png"/>
+    <File fileId="18" filename="$data/shared/detailLibrary/nonMetallic/metal/metalPainted_specular.png"/>
+    <File fileId="7" filename="$data/shared/detailLibrary/nonMetallic/plastic/plasticPainted_diffuse.png"/>
+    <File fileId="5" filename="$data/shared/detailLibrary/nonMetallic/plastic/plasticPainted_specular.png"/>
+    <File fileId="32" filename="$data/shared/detailLibrary/nonMetallic/rubber/rubberBlack_diffuse.png"/>
+    <File fileId="31" filename="$data/shared/detailLibrary/nonMetallic/rubber/rubber_normal.png"/>
+    <File fileId="30" filename="$data/shared/detailLibrary/nonMetallic/rubber/rubber_specular.png"/>
+  </Files>
+
+
+  <Materials>
+    <Material name="cart_powder coated steel" materialId="7" diffuseColor="0.0588235 0.0705882 0.0862745 1" specularColor="0.54902 1 0.65098" customShaderId="4">
+      <Custommap name="detailSpecular" fileId="18"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="19"/>
+      <CustomParameter name="colorScale" value="0.058 0.07 0.087"/>
+    </Material>
+    <Material name="default" materialId="1" diffuseColor="0.501961 0.501961 0.501961 1">
+    </Material>
+    <Material name="sump_button_green_mat" materialId="4" diffuseColor="0 0.301961 0.0313726 1" specularColor="0.6 1 0" customShaderId="4">
+      <Custommap name="detailSpecular" fileId="5"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="7"/>
+      <CustomParameter name="colorScale" value="0 0.3 0.03"/>
+    </Material>
+    <Material name="sump_cabinet_mat" materialId="5" materialSlotName="fluidChangeStationSumpPaint" diffuseColor="0.0352941 0.0862745 0.168627 1" specularColor="0.501961 1 0.4" customShaderId="4">
+      <Custommap name="detailSpecular" fileId="18"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="19"/>
+      <CustomParameter name="colorScale" value="0.035 0.085 0.17"/>
+      <CustomParameter name="smoothnessScale" value="0.55"/>
+    </Material>
+    <Material name="sump_gauge_face_mat" materialId="6" diffuseColor="0.8 0.8 0.8 1" specularColor="0.701961 1 0" customShaderId="4">
+      <Custommap name="detailSpecular" fileId="5"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="7"/>
+      <CustomParameter name="colorScale" value="0.8 0.8 0.8"/>
+    </Material>
+    <Material name="sump_motor_cowl_mat" materialId="9" diffuseColor="0.0313726 0.0352941 0.0352941 1" specularColor="0.501961 1 0.501961" customShaderId="4">
+      <Custommap name="detailSpecular" fileId="18"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="19"/>
+      <CustomParameter name="colorScale" value="0.03 0.034 0.036"/>
+      <CustomParameter name="smoothnessScale" value="0.5"/>
+    </Material>
+    <Material name="sump_motor_mat" materialId="8" diffuseColor="0.45098 0.0313726 0.0117647 1" specularColor="0.501961 1 0.301961" customShaderId="4">
+      <Custommap name="detailSpecular" fileId="18"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="19"/>
+      <CustomParameter name="colorScale" value="0.45 0.03 0.01"/>
+      <CustomParameter name="smoothnessScale" value="0.6"/>
+    </Material>
+    <Material name="sump_rubber_mat" materialId="10" diffuseColor="0.0235294 0.0235294 0.0235294 1" specularColor="0.14902 1 0" customShaderId="4">
+      <Custommap name="detailSpecular" fileId="30"/>
+      <Custommap name="detailNormal" fileId="31"/>
+      <Custommap name="detailDiffuse" fileId="32"/>
+      <CustomParameter name="porosity" value="0.5"/>
+    </Material>
+    <Material name="sump_steel_mat" materialId="11" diffuseColor="0.619608 0.631373 0.639216 1" specularColor="0.54902 1 1" customShaderId="4">
+      <Custommap name="detailSpecular" fileId="35"/>
+      <Custommap name="detailNormal" fileId="36"/>
+      <Custommap name="detailDiffuse" fileId="37"/>
+    </Material>
+    <Material name="waste_coolant_mat" materialId="3" diffuseColor="0.0196078 0.25098 0.0509804 1" specularColor="0.901961 1 0" customShaderId="4">
+      <Custommap name="detailSpecular" fileId="5"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="7"/>
+      <CustomParameter name="colorScale" value="0.02 0.25 0.05"/>
+    </Material>
+    <Material name="waste_oil_mat" materialId="2" diffuseColor="0.0313726 0.0196078 0.00784314 1" specularColor="0.94902 1 0" customShaderId="4">
+      <Custommap name="detailSpecular" fileId="5"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="7"/>
+      <CustomParameter name="colorScale" value="0.03 0.02 0.008"/>
+    </Material>
+  </Materials>
+
+
+  <Shapes externalShapesFile="fluidChangeStationSump.i3d.shapes">
+  </Shapes>
+
+  <Scene>
+    <Shape name="sumpComponent" shapeId="1" kinematic="true" compound="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="25" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1">
+      <Shape name="fluidSurface" translation="-3.7 0.1 -2.9" shapeId="2" nodeId="26" castsShadows="true" receiveShadows="true" materialIds="2">
+        <Shape name="wasteCoolantMaterial" translation="0 -0.02 0" shapeId="3" nodeId="27" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="3"/>
+      </Shape>
+      <TransformGroup name="gunNode" translation="0.513 0.937 -1.88745e-08" rotation="-90 -90 0" nodeId="28"/>
+      <TransformGroup name="hoseStart" translation="0.47 0.55 0" nodeId="29"/>
+      <TransformGroup name="oilCatchArea" translation="-3.7 0.6 -2.9" scale="4.42 1 1.92" nodeId="30"/>
+      <Shape name="playerTrigger" shapeId="4" kinematic="true" trigger="true" collisionFilterGroup="0x20000000" collisionFilterMask="0x100000" nodeId="31" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+      <TransformGroup name="visuals" nodeId="32">
+        <Shape name="button_greenParts" shapeId="5" nodeId="33" castsShadows="true" receiveShadows="true" materialIds="4"/>
+        <Shape name="cabinetParts" shapeId="6" nodeId="34" castsShadows="true" receiveShadows="true" materialIds="5"/>
+        <Shape name="gauge_faceParts" shapeId="7" nodeId="35" castsShadows="true" receiveShadows="true" materialIds="6"/>
+        <Shape name="gunHanger" shapeId="8" nodeId="36" castsShadows="true" receiveShadows="true" materialIds="7"/>
+        <Shape name="motorParts" shapeId="9" nodeId="37" castsShadows="true" receiveShadows="true" materialIds="8"/>
+        <Shape name="motor_cowlParts" shapeId="10" nodeId="38" castsShadows="true" receiveShadows="true" materialIds="9"/>
+        <Shape name="rubberParts" shapeId="11" nodeId="39" castsShadows="true" receiveShadows="true" materialIds="10"/>
+        <Shape name="steelParts" shapeId="12" nodeId="40" castsShadows="true" receiveShadows="true" materialIds="11"/>
+      </TransformGroup>
+    </Shape>
+  </Scene>
+
+</i3D>

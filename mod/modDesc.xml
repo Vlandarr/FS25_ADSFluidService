@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<modDesc descVersion="114">
+    <author>James</author>
+    <version>0.1.0.0</version>
+    <title>
+        <en>Fluid Service Stations (ADS)</en>
+    </title>
+    <description>
+        <en><![CDATA[Fluid service buildings for Advanced Damage System. All of them stay where they are placed: the sump units and dispensers are locked in place.
+
+Fluid Service Station (90,000): drive-over pan, 9 x 4 m with a steel grate and ramps on both ends, a sump unit, and a back platform with four fixed fluid dispensers (motor oil, UTTO, hydraulic oil, coolant).
+
+Fluid Drain Station (40,000): the drive-over pan and sump unit only.
+
+Fluid Drain Pit (40,000): the pan sunk into the ground so the grate sits at ground level, with the sump unit beside it.
+
+Fluid Dispensing Station (12,500 each): one fixed dispenser for motor oil, UTTO, hydraulic oil or coolant.
+
+The pans catch oil and coolant drained with ADS. Empty them into an ADS waste drum with the oil gun on the sump unit. To fill a dispenser, park an ADS oil dispenser trolley carrying a 200 l drum next to it and use the trolley handle. Each dispenser has its own ADS oil gun.
+
+Requires FS25_AdvancedDamageSystem.]]></en>
+    </description>
+    <iconFilename>icon_fluidChangeStation.dds</iconFilename>
+    <multiplayer supported="true"/>
+
+    <dependencies>
+        <dependency>FS25_AdvancedDamageSystem</dependency>
+    </dependencies>
+
+    <specializations>
+        <specialization name="fluidChangeStationSump" className="FluidChangeStationSump" filename="scripts/FluidChangeStationSump.lua"/>
+        <specialization name="fluidChangeStationDispenser" className="FluidChangeStationDispenser" filename="scripts/FluidChangeStationDispenser.lua"/>
+    </specializations>
+
+    <vehicleTypes>
+        <!-- Same base as ADS's own drain pan / service skid: pallet + hand tool holder -->
+        <type name="fluidChangeStationSump" filename="$dataS/scripts/vehicles/Vehicle.lua" parent="pallet">
+            <specialization name="handToolHolders"/>
+            <specialization name="fluidChangeStationSump"/>
+        </type>
+        <!-- Stationary dispenser: pallet + hand tool holder + ADS's own trolley drum logic -->
+        <type name="fluidChangeStationDispenser" filename="$dataS/scripts/vehicles/Vehicle.lua" parent="pallet">
+            <specialization name="handToolHolders"/>
+            <specialization name="FS25_AdvancedDamageSystem.adsOilDispenser"/>
+            <specialization name="FS25_AdvancedDamageSystem.adsServiceMaterial"/>
+            <specialization name="fluidChangeStationDispenser"/>
+        </type>
+    </vehicleTypes>
+
+    <placeableSpecializations>
+        <specialization name="fluidChangeStationSpawner" className="PlaceableFluidChangeStation" filename="scripts/PlaceableFluidChangeStation.lua"/>
+    </placeableSpecializations>
+
+    <!-- Normal placeable that spawns the sump and dispenser vehicles (placeableVehicle would delete the pan) -->
+    <placeableTypes>
+        <type name="fluidChangeStation" parent="simplePlaceable" filename="$dataS/scripts/placeables/Placeable.lua">
+            <specialization name="fluidChangeStationSpawner"/>
+        </type>
+    </placeableTypes>
+
+    <l10n>
+        <text name="fcs_drum_to_station"><en>Put drum on dispenser</en><de>Fass auf Zapfstation stellen</de></text>
+        <text name="fcs_drum_to_trolley"><en>Put drum on trolley</en><de>Fass auf Fasswagen stellen</de></text>
+    </l10n>
+
+    <storeItems>
+        <storeItem xmlFilename="fluidChangeStation.xml"/>
+        <storeItem xmlFilename="fluidDrainStation.xml"/>
+        <storeItem xmlFilename="fluidDrainPit.xml"/>
+        <storeItem xmlFilename="dispensers/fluidDispenser_motorOil.xml"/>
+        <storeItem xmlFilename="dispensers/fluidDispenser_uttoOil.xml"/>
+        <storeItem xmlFilename="dispensers/fluidDispenser_hydraulicOil.xml"/>
+        <storeItem xmlFilename="dispensers/fluidDispenser_coolant.xml"/>
+        <!-- vehicles spawned by the placeables (hidden from the shop) -->
+        <storeItem xmlFilename="fluidChangeStationSump.xml"/>
+        <storeItem xmlFilename="fluidDrainPitSump.xml"/>
+        <storeItem xmlFilename="dispensers/dispenser_motorOil.xml"/>
+        <storeItem xmlFilename="dispensers/dispenser_uttoOil.xml"/>
+        <storeItem xmlFilename="dispensers/dispenser_hydraulicOil.xml"/>
+        <storeItem xmlFilename="dispensers/dispenser_coolant.xml"/>
+    </storeItems>
+</modDesc>

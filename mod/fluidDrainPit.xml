@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!-- FS25 placeable: Fluid Drain Pit. The drain pan sunk into the ground (grate flush with the ground,
+     no ramps or platform) and the ADS sump unit at ground level, its inlet pipe turning down into the ground.
+     Leveling lowers the terrain under the pan to -0.5 m (levelArea1) and keeps a ring around it at 0 (levelArea2-5).
+     realignAfterLeveling is off so the pit is not dropped onto the lowered terrain. -->
+<placeable type="fluidChangeStation">
+    <storeData>
+        <name>Fluid Drain Pit</name>
+        <functions>
+            <function>Ground-level drain pit that catches ADS drained oil and coolant. Empty it into a waste drum with the oil gun.</function>
+        </functions>
+        <image>store/store_fluidDrainPit.dds</image>
+        <price>40000</price>
+        <dailyUpkeep>5</dailyUpkeep>
+        <lifetime>1000</lifetime>
+        <rotation>0</rotation>
+        <brand>NONE</brand>
+        <species>PLACEABLE</species>
+        <category>placeableMisc</category>
+        <brush>
+            <type>placeable</type>
+            <category>buildings</category>
+            <tab>tools</tab>
+        </brush>
+    </storeData>
+
+    <base>
+        <filename>fluidDrainPit.i3d</filename>
+        <canBeRenamed>false</canBeRenamed>
+    </base>
+
+    <placement useRandomYRotation="false" useManualYRotation="true">
+        <testAreas>
+            <testArea startNode="testArea1Start" endNode="testArea1End"/>
+        </testAreas>
+    </placement>
+
+    <clearAreas>
+        <clearArea startNode="clearArea1" widthNode="clearArea1Width" heightNode="clearArea1Height"/>
+    </clearAreas>
+
+    <leveling requireLeveling="true" realignAfterLeveling="false" maxSmoothDistance="3" maxSlope="75" maxEdgeAngle="30">
+        <levelAreas>
+            <!-- pit floor at -0.5 m under the pan -->
+            <levelArea startNode="levelArea1" widthNode="levelArea1Width" heightNode="levelArea1Height" groundType="gravel"/>
+            <!-- ground ring at 0 around the pit -->
+            <levelArea startNode="levelArea2" widthNode="levelArea2Width" heightNode="levelArea2Height" groundType="gravel"/>
+            <levelArea startNode="levelArea3" widthNode="levelArea3Width" heightNode="levelArea3Height" groundType="gravel"/>
+            <levelArea startNode="levelArea4" widthNode="levelArea4Width" heightNode="levelArea4Height" groundType="gravel"/>
+            <levelArea startNode="levelArea5" widthNode="levelArea5Width" heightNode="levelArea5Height" groundType="gravel"/>
+        </levelAreas>
+    </leveling>
+
+    <indoorAreas/>
+
+    <tipOcclusionUpdateAreas>
+        <tipOcclusionUpdateArea startNode="tipOcclusionUpdateArea" endNode="tipOcclusionUpdateAreaEnd"/>
+    </tipOcclusionUpdateAreas>
+
+    <ai>
+        <updateAreas/>
+    </ai>
+
+    <!-- Sump unit beside the drain (+Z side), spawned by PlaceableFluidChangeStation.lua -->
+    <fluidChangeStationVehicles>
+        <vehicle xmlFilename="fluidDrainPitSump.xml" linkNode="linkNode"/>
+    </fluidChangeStationVehicles>
+
+    <!-- Exporter writes children in alphabetical order. Re-check in Giants Editor after export. -->
+    <i3dMappings>
+        <i3dMapping id="fluidDrainPit"                  node="0>"/>
+        <i3dMapping id="clearArea1"                node="0>0|0"/>
+        <i3dMapping id="clearArea1Height"          node="0>0|0|0"/>
+        <i3dMapping id="clearArea1Width"           node="0>0|0|1"/>
+        <i3dMapping id="levelArea1"                node="0>2|0"/>
+        <i3dMapping id="levelArea1Height"          node="0>2|0|0"/>
+        <i3dMapping id="levelArea1Width"           node="0>2|0|1"/>
+        <i3dMapping id="levelArea2"                node="0>2|1"/>
+        <i3dMapping id="levelArea2Height"          node="0>2|1|0"/>
+        <i3dMapping id="levelArea2Width"           node="0>2|1|1"/>
+        <i3dMapping id="levelArea3"                node="0>2|2"/>
+        <i3dMapping id="levelArea3Height"          node="0>2|2|0"/>
+        <i3dMapping id="levelArea3Width"           node="0>2|2|1"/>
+        <i3dMapping id="levelArea4"                node="0>2|3"/>
+        <i3dMapping id="levelArea4Height"          node="0>2|3|0"/>
+        <i3dMapping id="levelArea4Width"           node="0>2|3|1"/>
+        <i3dMapping id="levelArea5"                node="0>2|4"/>
+        <i3dMapping id="levelArea5Height"          node="0>2|4|0"/>
+        <i3dMapping id="levelArea5Width"           node="0>2|4|1"/>
+        <i3dMapping id="linkNode"                  node="0>3"/>
+        <i3dMapping id="testArea1Start"            node="0>4|0"/>
+        <i3dMapping id="testArea1End"              node="0>4|0|0"/>
+        <i3dMapping id="tipOcclusionUpdateArea"    node="0>5"/>
+        <i3dMapping id="tipOcclusionUpdateAreaEnd" node="0>5|0"/>
+    </i3dMappings>
+</placeable>

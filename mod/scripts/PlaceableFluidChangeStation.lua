@@ -1,0 +1,236 @@
+-- ==========================================================
+--  PlaceableFluidChangeStation
+--  Keeps the fluid change station as a normal placeable and spawns its
+--  vehicles next to it: the ADS sump unit and the four stationary fluid
+--  dispensers on the back side.
+--
+--  FS25's own "placeableVehicle" type deletes the placeable as soon as it is
+--  bought and only keeps the spawned vehicle, so it cannot be used for a
+--  pan with static grate and ramps.
+--
+--  * Server only. After the station is placed, each vehicle is loaded at its
+--    #linkNode, or at #translation / #rotation (local to the station root),
+--    owned by the station's farm.
+--  * Each vehicle's unique id is saved with the station (by entry index).
+--    After loading a savegame the saved vehicles are found again instead of
+--    spawning new ones.
+--  * Selling the station removes its vehicles.
+--
+--  XML: placeable.fluidChangeStationVehicles.vehicle(?)
+--    #xmlFilename  vehicle XML, relative to this mod
+--    #linkNode     spawn node (optional)
+--    #translation  spawn position local to the station root (when no linkNode)
+--    #rotation     spawn rotation in degrees, local to the station root
+--  XML: placeable.fluidChangeStationVehicles.hideOnPlacement(?)#node
+--    node shown only while placing (placement guide), hidden once placed
+-- ==========================================================
+
+PlaceableFluidChangeStation = {}
+
+local SPEC = "spec_" .. g_currentModName .. ".fluidChangeStationSpawner"
+local XML_KEY = "placeable.fluidChangeStationVehicles.vehicle"
+
+local function getVehicleByUniqueId(uniqueId)
+    if uniqueId == nil or g_currentMission == nil then
+        return nil
+    end
+    local vehicleSystem = g_currentMission.vehicleSystem
+    if vehicleSystem ~= nil then
+        if vehicleSystem.getVehicleByUniqueId ~= nil then
+            local vehicle = vehicleSystem:getVehicleByUniqueId(uniqueId)
+            if vehicle ~= nil then
+                return vehicle
+            end
+        end
+        for _, vehicle in ipairs(vehicleSystem.vehicles or {}) do
+            if vehicle.getUniqueId ~= nil and vehicle:getUniqueId() == uniqueId then
+                return vehicle
+            end
+        end
+    end
+    return nil
+end
+
+function PlaceableFluidChangeStation.prerequisitesPresent(specializations)
+    return true
+end
+
+function PlaceableFluidChangeStation.registerEventListeners(placeableType)
+    SpecializationUtil.registerEventListener(placeableType, "onLoad", PlaceableFluidChangeStation)
+    SpecializationUtil.registerEventListener(placeableType, "onFinalizePlacement", PlaceableFluidChangeStation)
+    SpecializationUtil.registerEventListener(placeableType, "onSell", PlaceableFluidChangeStation)
+    SpecializationUtil.registerEventListener(placeableType, "onDelete", PlaceableFluidChangeStation)
+end
+
+function PlaceableFluidChangeStation.registerXMLPaths(schema, basePath)
+    schema:setXMLSpecializationType("FluidChangeStationSpawner")
+    local key = basePath .. ".fluidChangeStationVehicles.vehicle(?)"
+    schema:register(XMLValueType.STRING, key .. "#xmlFilename", "Vehicle XML")
+    schema:register(XMLValueType.NODE_INDEX, key .. "#linkNode", "Spawn node")
+    schema:register(XMLValueType.VECTOR_TRANS, key .. "#translation", "Spawn position local to the root", "0 0 0")
+    schema:register(XMLValueType.VECTOR_ROT, key .. "#rotation", "Spawn rotation local to the root", "0 0 0")
+    schema:register(XMLValueType.NODE_INDEX, basePath .. ".fluidChangeStationVehicles.hideOnPlacement(?)#node", "Placement guide node, hidden once placed")
+    schema:setXMLSpecializationType()
+end
+
+function PlaceableFluidChangeStation.registerSavegameXMLPaths(schema, basePath)
+    schema:setXMLSpecializationType("FluidChangeStationSpawner")
+    schema:register(XMLValueType.INT, basePath .. ".vehicle(?)#index", "Entry index in the station XML")
+    schema:register(XMLValueType.STRING, basePath .. ".vehicle(?)#uniqueId", "Unique id of the spawned vehicle")
+    schema:setXMLSpecializationType()
+end
+
+function PlaceableFluidChangeStation:onLoad(savegame)
+    local spec = self[SPEC]
+    local xmlFile = self.xmlFile
+    spec.entries = {}
+    spec.loadedFromSave = false
+    spec.hideNodes = {}
+    xmlFile:iterate("placeable.fluidChangeStationVehicles.hideOnPlacement", function(_, key)
+        local node = xmlFile:getValue(key .. "#node", nil, self.components, self.i3dMappings)
+        if node ~= nil then
+            table.insert(spec.hideNodes, node)
+        end
+    end)
+    xmlFile:iterate(XML_KEY, function(_, key)
+        local filename = xmlFile:getValue(key .. "#xmlFilename")
+        if filename == nil then
+            Logging.xmlError(xmlFile, "%s needs #xmlFilename", key)
+            return
+        end
+        table.insert(spec.entries, {
+            filename = Utils.getFilename(filename, self.baseDirectory),
+            linkNode = xmlFile:getValue(key .. "#linkNode", nil, self.components, self.i3dMappings),
+            translation = {xmlFile:getValue(key .. "#translation", "0 0 0")},
+            rotation = {xmlFile:getValue(key .. "#rotation", "0 0 0")}
+        })
+    end)
+end
+
+function PlaceableFluidChangeStation:loadFromXMLFile(xmlFile, key)
+    local spec = self[SPEC]
+    spec.loadedFromSave = true
+    xmlFile:iterate(key .. ".vehicle", function(_, vKey)
+        local index = xmlFile:getValue(vKey .. "#index")
+        local entry = index ~= nil and spec.entries[index] or nil
+        if entry ~= nil then
+            entry.uniqueId = xmlFile:getValue(vKey .. "#uniqueId")
+        end
+    end)
+end
+
+function PlaceableFluidChangeStation:saveToXMLFile(xmlFile, key, usedModNames)
+    local spec = self[SPEC]
+    local i = 0
+    for index, entry in ipairs(spec.entries) do
+        local vehicle = PlaceableFluidChangeStation.getEntryVehicle(entry)
+        local uniqueId = entry.uniqueId
+        if vehicle ~= nil and vehicle.getUniqueId ~= nil then
+            uniqueId = vehicle:getUniqueId()
+        end
+        if uniqueId ~= nil then
+            local vKey = string.format("%s.vehicle(%d)", key, i)
+            xmlFile:setValue(vKey .. "#index", index)
+            xmlFile:setValue(vKey .. "#uniqueId", uniqueId)
+            i = i + 1
+        end
+    end
+end
+
+function PlaceableFluidChangeStation.getEntryVehicle(entry)
+    if entry.vehicle ~= nil and entry.vehicle.isDeleted ~= true then
+        return entry.vehicle
+    end
+    entry.vehicle = getVehicleByUniqueId(entry.uniqueId)
+    return entry.vehicle
+end
+
+local function getSpawnTransform(self, entry)
+    if entry.linkNode ~= nil then
+        local x, y, z = getWorldTranslation(entry.linkNode)
+        local rx, ry, rz = getWorldRotation(entry.linkNode)
+        return x, y, z, rx, ry, rz
+    end
+    local t, r = entry.translation, entry.rotation
+    local x, y, z = localToWorld(self.rootNode, t[1] or 0, t[2] or 0, t[3] or 0)
+    local _, rootRy, _ = getWorldRotation(self.rootNode)
+    return x, y, z, r[1] or 0, rootRy + (r[2] or 0), r[3] or 0
+end
+
+function PlaceableFluidChangeStation:onFinalizePlacement()
+    local spec = self[SPEC]
+    if self.propertyState == PlaceablePropertyState.CONSTRUCTION_PREVIEW then
+        return
+    end
+    -- Placement guides (e.g. the dispenser pad) are only shown while placing. Server and clients.
+    for _, node in ipairs(spec.hideNodes or {}) do
+        setVisibility(node, false)
+    end
+    if not self.isServer then
+        return
+    end
+    for _, entry in ipairs(spec.entries) do
+        -- Loaded from a savegame: the vehicle is saved on its own.
+        if entry.uniqueId == nil then
+            PlaceableFluidChangeStation.spawnEntry(self, entry)
+        end
+    end
+end
+
+function PlaceableFluidChangeStation.spawnEntry(self, entry)
+    local x, y, z, rx, ry, rz = getSpawnTransform(self, entry)
+    local data = VehicleLoadingData.new()
+    data:setFilename(entry.filename)
+    data:setPosition(x, y, z)
+    data:setRotation(rx, ry, rz)
+    data:setPropertyState(VehiclePropertyState.OWNED)
+    if data.setOwnerFarmId ~= nil then
+        data:setOwnerFarmId(self:getOwnerFarmId())
+    end
+    data:load(PlaceableFluidChangeStation.onVehicleLoaded, self, entry)
+end
+
+function PlaceableFluidChangeStation:onVehicleLoaded(vehicles, vehicleLoadState, entry)
+    if vehicleLoadState ~= VehicleLoadingState.OK or vehicles == nil or vehicles[1] == nil then
+        Logging.error("FluidChangeStation: could not load vehicle '%s'", tostring(entry ~= nil and entry.filename))
+        return
+    end
+    local vehicle = vehicles[1]
+    if self.isDeleted or self.isDeleting then
+        vehicle:delete()
+        return
+    end
+    if vehicle.setOwnerFarmId ~= nil then
+        vehicle:setOwnerFarmId(self:getOwnerFarmId(), true)
+    end
+    entry.vehicle = vehicle
+    if vehicle.getUniqueId ~= nil then
+        entry.uniqueId = vehicle:getUniqueId()
+    end
+end
+
+function PlaceableFluidChangeStation:onSell()
+    if not self.isServer then
+        return
+    end
+    local spec = self[SPEC]
+    for _, entry in ipairs(spec.entries) do
+        local vehicle = PlaceableFluidChangeStation.getEntryVehicle(entry)
+        if vehicle ~= nil and vehicle.isDeleted ~= true then
+            vehicle:delete()
+        end
+        entry.vehicle = nil
+        entry.uniqueId = nil
+    end
+end
+
+function PlaceableFluidChangeStation:onDelete()
+    -- The vehicles are saved on their own, so they are not removed here
+    -- (that would also happen when the game exits). Selling removes them.
+    local spec = self[SPEC]
+    if spec ~= nil and spec.entries ~= nil then
+        for _, entry in ipairs(spec.entries) do
+            entry.vehicle = nil
+        end
+    end
+end

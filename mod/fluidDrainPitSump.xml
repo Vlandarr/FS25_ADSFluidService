@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!-- Sump unit of the Fluid Drain Pit (pan sunk 0.5 m, grate at ground level). Same as fluidChangeStationSump.xml,
+     but its i3d has the inlet pipe bent down into the ground and oilCatchArea / fluidSurface 0.5 m lower. -->
+<vehicle type="fluidChangeStationSump">
+    <storeData>
+        <name>Fluid Drain Pit Sump</name>
+        <image>store_fluidChangeStation.dds</image>
+        <price>0</price>
+        <lifetime>1000</lifetime>
+        <dailyUpkeep>0</dailyUpkeep>
+        <rotation>0</rotation>
+        <brand>NONE</brand>
+        <category>misc</category>
+        <showInStore>false</showInStore>
+        <canBeSold>false</canBeSold>
+        <allowLeasing>false</allowLeasing>
+    </storeData>
+
+    <base>
+        <typeDesc>$l10n_typeDesc_tool</typeDesc>
+        <filename>fluidDrainPitSump.i3d</filename>
+        <size width="1.05" length="0.90" height="1.17" widthOffset="0.07" lengthOffset="-0.06"/>
+        <input allowed="false"/>
+        <supportsPickUp>false</supportsPickUp>
+        <canBeReset>false</canBeReset>
+        <components>
+            <component centerOfMass="0 0.4 0" solverIterationCount="10" mass="1500"/>
+        </components>
+    </base>
+
+    <!-- Shop colour picker for the cabinet paint (material slot set in Blender by fs25_materials.py) -->
+    <baseColorConfigurations title="$l10n_configuration_baseColor">
+        <baseColorConfiguration name="$l10n_ui_colorBlue"   color="0.0350 0.0850 0.1700" saveId="SLATE_BLUE" isDefault="true"/>
+        <baseColorConfiguration name="$l10n_ui_colorGrey"   color="0.0680 0.0800 0.0980" saveId="GRAPHITE"/>
+        <baseColorConfiguration name="$l10n_ui_colorGreen"  color="0.0360 0.1410 0.0480" saveId="GREEN"/>
+        <baseColorConfiguration name="$l10n_ui_colorRed"    color="0.4500 0.0100 0.0150" saveId="RED"/>
+        <baseColorConfiguration name="$l10n_ui_colorYellow" color="1.0000 0.4350 0.0000" saveId="YELLOW"/>
+        <baseColorConfiguration name="$l10n_ui_colorOrange" color="1.0000 0.1537 0.0058" saveId="ORANGE"/>
+        <baseColorConfiguration name="$l10n_ui_colorBlack"  color="0.0170 0.0210 0.0240" saveId="BLACK"/>
+        <baseColorConfiguration name="$l10n_ui_colorWhite"  color="0.7379 0.7379 0.7379" saveId="WHITE"/>
+        <material materialSlotName="fluidChangeStationSumpPaint" materialTemplateUseColorOnly="true"/>
+    </baseColorConfigurations>
+
+    <fillUnit>
+        <fillUnitConfigurations>
+            <fillUnitConfiguration>
+                <fillUnits removeVehicleIfEmpty="false">
+                    <fillUnit unitTextOverride="$l10n_unit_literShort" fillTypes="ADS_USED_OIL ADS_USED_COOLANT" capacity="1000"
+                              updateMass="false" synchronizeFullFillLevel="true" ignoreFillLimit="true">
+                        <fillRootNode node="oilCatchArea"/>
+                        <fillLevelAnimation name="fluidLevel"/>
+                    </fillUnit>
+                </fillUnits>
+            </fillUnitConfiguration>
+        </fillUnitConfigurations>
+    </fillUnit>
+
+    <animations>
+        <animation name="fluidLevel">
+            <part node="fluidSurface" startTime="0" endTime="1" startTrans="-3.7 -0.40 -2.9" endTrans="-3.7 -0.10 -2.9"/>
+            <part node="fluidSurface" startTime="0" endTime="0.001" startVisibility="false" endVisibility="true"/>
+        </animation>
+    </animations>
+
+    <!-- The gun itself comes from ADS. $moddir$ points into the ADS mod folder/zip. -->
+    <handToolHolders>
+        <handToolHolder>
+            <actions takeText="$l10n_action_takeHandTool" storeText="$l10n_action_returnHandTool"/>
+            <holder type="ADSOILGUN" node="gunNode"/>
+            <trigger node="playerTrigger"/>
+            <spawnedHandToolFilename>ADS_OIL_GUN_TOKEN.xml</spawnedHandToolFilename>
+        </handToolHolder>
+    </handToolHolders>
+
+    <fluidChangeStationSump hoseStart="hoseStart"/>
+
+    <i3dMappings>
+        <i3dMapping id="sumpComponent"        node="0>"/>
+        <i3dMapping id="fluidSurface"         node="0>0"/>
+        <i3dMapping id="wasteCoolantMaterial" node="0>0|0"/>
+        <i3dMapping id="gunNode"              node="0>1"/>
+        <i3dMapping id="hoseStart"            node="0>2"/>
+        <i3dMapping id="oilCatchArea"         node="0>3"/>
+        <i3dMapping id="playerTrigger"        node="0>4"/>
+        <i3dMapping id="visuals"              node="0>5"/>
+    </i3dMappings>
+</vehicle>
