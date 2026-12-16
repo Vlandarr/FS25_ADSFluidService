@@ -61,46 +61,50 @@
   </Shapes>
 
   <Scene>
-    <TransformGroup name="fluidChangeStation" nodeId="23">
-      <TransformGroup name="clearAreas" nodeId="24">
-        <TransformGroup name="clearArea1" translation="-7 0 -4.2" nodeId="25">
-          <TransformGroup name="clearArea1Height" translation="0 0 8.4" nodeId="26"/>
-          <TransformGroup name="clearArea1Width" translation="14 0 0" nodeId="27"/>
+    <TransformGroup name="fluidChangeStation" nodeId="27">
+      <TransformGroup name="clearAreas" nodeId="28">
+        <TransformGroup name="clearArea1" translation="-7 0 -4.2" nodeId="29">
+          <TransformGroup name="clearArea1Height" translation="0 0 8.4" nodeId="30"/>
+          <TransformGroup name="clearArea1Width" translation="14 0 0" nodeId="31"/>
         </TransformGroup>
       </TransformGroup>
-      <TransformGroup name="collisions" nodeId="28">
-        <Shape name="grateCollision" shapeId="1" static="true" collisionFilterGroup="0x601c" collisionFilterMask="0xfffffbff" nodeId="29" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
-        <Shape name="panCollision" shapeId="2" static="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="30" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
-        <Shape name="platformCollision" shapeId="3" static="true" collisionFilterGroup="0x601c" collisionFilterMask="0xfffffbff" nodeId="31" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
-        <Shape name="rampLeftCollision" shapeId="4" static="true" collisionFilterGroup="0x601c" collisionFilterMask="0xfffffbff" nodeId="32" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
-        <Shape name="rampRightCollision" shapeId="5" static="true" collisionFilterGroup="0x601c" collisionFilterMask="0xfffffbff" nodeId="33" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+      <TransformGroup name="collisions" nodeId="32">
+        <Shape name="grateCollision" shapeId="1" static="true" collisionFilterGroup="0x601c" collisionFilterMask="0xfffffbff" nodeId="33" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+        <Shape name="panCollision" shapeId="2" static="true" collisionFilterGroup="0x1034" collisionFilterMask="0xfffffbff" nodeId="34" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+        <Shape name="platformCollision" shapeId="3" static="true" collisionFilterGroup="0x601c" collisionFilterMask="0xfffffbff" nodeId="35" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+        <Shape name="rampLeftCollision" shapeId="4" static="true" collisionFilterGroup="0x601c" collisionFilterMask="0xfffffbff" nodeId="36" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+        <Shape name="rampRightCollision" shapeId="5" static="true" collisionFilterGroup="0x601c" collisionFilterMask="0xfffffbff" nodeId="37" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+        <Shape name="stairsLeftCollision" shapeId="6" static="true" collisionFilterGroup="0x601c" collisionFilterMask="0xfffffbff" nodeId="38" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+        <Shape name="stairsRightCollision" shapeId="7" static="true" collisionFilterGroup="0x601c" collisionFilterMask="0xfffffbff" nodeId="39" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
       </TransformGroup>
-      <TransformGroup name="levelAreas" nodeId="34">
-        <TransformGroup name="levelArea1" translation="-7 0 -4.2" nodeId="35">
-          <TransformGroup name="levelArea1Height" translation="0 0 8.4" nodeId="36"/>
-          <TransformGroup name="levelArea1Width" translation="14 0 0" nodeId="37"/>
+      <TransformGroup name="levelAreas" nodeId="40">
+        <TransformGroup name="levelArea1" translation="-7 0 -4.2" nodeId="41">
+          <TransformGroup name="levelArea1Height" translation="0 0 8.4" nodeId="42"/>
+          <TransformGroup name="levelArea1Width" translation="14 0 0" nodeId="43"/>
         </TransformGroup>
       </TransformGroup>
-      <TransformGroup name="linkNode" translation="3.7 0 2.9" nodeId="38"/>
-      <TransformGroup name="testAreas" nodeId="39">
-        <TransformGroup name="testArea1Start" translation="-7 0 -4.2" nodeId="40">
-          <TransformGroup name="testArea1End" translation="14 2 8.4" nodeId="41"/>
+      <TransformGroup name="linkNode" translation="3.7 0 2.9" nodeId="44"/>
+      <TransformGroup name="testAreas" nodeId="45">
+        <TransformGroup name="testArea1Start" translation="-7 0 -4.2" nodeId="46">
+          <TransformGroup name="testArea1End" translation="14 2 8.4" nodeId="47"/>
         </TransformGroup>
       </TransformGroup>
-      <TransformGroup name="tipOcclusionUpdateArea" translation="-7 0 -4.2" nodeId="42">
-        <TransformGroup name="tipOcclusionUpdateAreaEnd" translation="14 0 8.4" nodeId="43"/>
+      <TransformGroup name="tipOcclusionUpdateArea" translation="-7 0 -4.2" nodeId="48">
+        <TransformGroup name="tipOcclusionUpdateAreaEnd" translation="14 0 8.4" nodeId="49"/>
       </TransformGroup>
-      <TransformGroup name="visuals" nodeId="44">
-        <Shape name="drain" shapeId="6" nodeId="45" castsShadows="true" receiveShadows="true" materialIds="2"/>
-        <Shape name="drainValve" shapeId="7" nodeId="46" castsShadows="true" receiveShadows="true" materialIds="3"/>
-        <Shape name="grate" shapeId="8" nodeId="47" castsShadows="true" receiveShadows="true" materialIds="2"/>
-        <Shape name="grateSupports" shapeId="9" nodeId="48" castsShadows="true" receiveShadows="true" materialIds="2"/>
-        <Shape name="pan" shapeId="10" nodeId="49" castsShadows="true" receiveShadows="true" materialIds="4"/>
-        <Shape name="platformDeck" shapeId="11" nodeId="50" castsShadows="true" receiveShadows="true" materialIds="5"/>
-        <Shape name="platformEdgeLine" shapeId="12" nodeId="51" castsShadows="true" receiveShadows="true" materialIds="6"/>
-        <Shape name="platformFrame" shapeId="13" nodeId="52" castsShadows="true" receiveShadows="true" materialIds="4"/>
-        <Shape name="rampLeft" shapeId="14" nodeId="53" castsShadows="true" receiveShadows="true" materialIds="5"/>
-        <Shape name="rampRight" shapeId="15" nodeId="54" castsShadows="true" receiveShadows="true" materialIds="5"/>
+      <TransformGroup name="visuals" nodeId="50">
+        <Shape name="drain" shapeId="8" nodeId="51" castsShadows="true" receiveShadows="true" materialIds="2"/>
+        <Shape name="drainValve" shapeId="9" nodeId="52" castsShadows="true" receiveShadows="true" materialIds="3"/>
+        <Shape name="grate" shapeId="10" nodeId="53" castsShadows="true" receiveShadows="true" materialIds="2"/>
+        <Shape name="grateSupports" shapeId="11" nodeId="54" castsShadows="true" receiveShadows="true" materialIds="2"/>
+        <Shape name="pan" shapeId="12" nodeId="55" castsShadows="true" receiveShadows="true" materialIds="4"/>
+        <Shape name="platformDeck" shapeId="13" nodeId="56" castsShadows="true" receiveShadows="true" materialIds="5"/>
+        <Shape name="platformEdgeLine" shapeId="14" nodeId="57" castsShadows="true" receiveShadows="true" materialIds="6"/>
+        <Shape name="platformFrame" shapeId="15" nodeId="58" castsShadows="true" receiveShadows="true" materialIds="4"/>
+        <Shape name="rampLeft" shapeId="16" nodeId="59" castsShadows="true" receiveShadows="true" materialIds="5"/>
+        <Shape name="rampRight" shapeId="17" nodeId="60" castsShadows="true" receiveShadows="true" materialIds="5"/>
+        <Shape name="stairsLeft" shapeId="18" nodeId="61" castsShadows="true" receiveShadows="true" materialIds="5,4"/>
+        <Shape name="stairsRight" shapeId="19" nodeId="62" castsShadows="true" receiveShadows="true" materialIds="5,4"/>
       </TransformGroup>
     </TransformGroup>
   </Scene>
