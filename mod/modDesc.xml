@@ -61,6 +61,10 @@ Requires FS25_AdvancedDamageSystem.]]></en>
     <l10n>
         <text name="fcs_drum_to_station"><en>Put drum on dispenser</en><de>Fass auf Zapfstation stellen</de></text>
         <text name="fcs_drum_to_trolley"><en>Put drum on trolley</en><de>Fass auf Fasswagen stellen</de></text>
+        <text name="fcs_config_rampPlacement"><en>Ramp Placement</en><de>Rampenanordnung</de></text>
+        <text name="fcs_ramps_both"><en>Both</en><de>Beide</de></text>
+        <text name="fcs_ramps_leftOnly"><en>Left Only</en><de>Nur links</de></text>
+        <text name="fcs_ramps_rightOnly"><en>Right Only</en><de>Nur rechts</de></text>
     </l10n>
 
     <storeItems>

@@ -54,6 +54,20 @@
         <updateAreas/>
     </ai>
 
+    <!-- Store configuration: Left Only removes the right (+X) ramp, Right Only removes the left (-X) ramp.
+         Left/right as seen from the drain/sump side (front, +Z). -->
+    <rampPlacementConfigurations title="$l10n_fcs_config_rampPlacement">
+        <rampPlacementConfiguration name="$l10n_fcs_ramps_both" saveId="both" isDefault="true"/>
+        <rampPlacementConfiguration name="$l10n_fcs_ramps_leftOnly" saveId="leftOnly">
+            <objectChange node="rampRight" deleteActive="true"/>
+            <objectChange node="rampRightCollision" deleteActive="true"/>
+        </rampPlacementConfiguration>
+        <rampPlacementConfiguration name="$l10n_fcs_ramps_rightOnly" saveId="rightOnly">
+            <objectChange node="rampLeft" deleteActive="true"/>
+            <objectChange node="rampLeftCollision" deleteActive="true"/>
+        </rampPlacementConfiguration>
+    </rampPlacementConfigurations>
+
     <!-- Sump unit beside the drain (+Z side), spawned by PlaceableFluidChangeStation.lua -->
     <fluidChangeStationVehicles>
         <vehicle xmlFilename="fluidChangeStationSump.xml" linkNode="linkNode"/>
@@ -73,5 +87,9 @@
         <i3dMapping id="testArea1End"              node="0>4|0|0"/>
         <i3dMapping id="tipOcclusionUpdateArea"    node="0>5"/>
         <i3dMapping id="tipOcclusionUpdateAreaEnd" node="0>5|0"/>
+        <i3dMapping id="rampLeftCollision"         node="0>1|2"/>
+        <i3dMapping id="rampRightCollision"        node="0>1|3"/>
+        <i3dMapping id="rampLeft"                  node="0>6|5"/>
+        <i3dMapping id="rampRight"                 node="0>6|6"/>
     </i3dMappings>
 </placeable>

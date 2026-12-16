@@ -23,6 +23,10 @@
 --    #rotation     spawn rotation in degrees, local to the station root
 --  XML: placeable.fluidChangeStationVehicles.hideOnPlacement(?)#node
 --    node shown only while placing (placement guide), hidden once placed
+--  XML: placeable.rampPlacementConfigurations.rampPlacementConfiguration(?)
+--    store configuration "Ramp Placement" (Both / Left Only / Right Only).
+--    Each option removes ramp nodes with the game's generic objectChange
+--    (deleteActive), applied by the configuration system on load.
 -- ==========================================================
 
 PlaceableFluidChangeStation = {}
@@ -53,6 +57,20 @@ end
 
 function PlaceableFluidChangeStation.prerequisitesPresent(specializations)
     return true
+end
+
+PlaceableFluidChangeStation.RAMP_CONFIG = "rampPlacement"
+
+function PlaceableFluidChangeStation.initSpecialization()
+    local manager = g_placeableConfigurationManager
+    if manager ~= nil and manager:getConfigurationDescByName(PlaceableFluidChangeStation.RAMP_CONFIG) == nil then
+        -- xmlKey nil: placeable.rampPlacementConfigurations.rampPlacementConfiguration(?)
+        local title = "Ramp Placement"
+        if g_i18n ~= nil and g_i18n:hasText("fcs_config_rampPlacement") then
+            title = g_i18n:getText("fcs_config_rampPlacement")
+        end
+        manager:addConfigurationType(PlaceableFluidChangeStation.RAMP_CONFIG, title, nil, PlaceableConfigurationItem)
+    end
 end
 
 function PlaceableFluidChangeStation.registerEventListeners(placeableType)
