@@ -27,8 +27,8 @@
 --    store configuration "Ramp Placement" (Both / Left Only / Right Only).
 --    Each option removes ramp nodes with the game's generic objectChange
 --    (deleteActive), applied by the configuration system on load.
---  XML: placeable.stairsPlacementConfigurations.stairsPlacementConfiguration(?)
---    same for the platform stairs (Fluid Service Station only).
+--    On the Fluid Service Station the same option also removes the platform
+--    stairs on that side.
 -- ==========================================================
 
 PlaceableFluidChangeStation = {}
@@ -62,7 +62,6 @@ function PlaceableFluidChangeStation.prerequisitesPresent(specializations)
 end
 
 PlaceableFluidChangeStation.RAMP_CONFIG = "rampPlacement"
-PlaceableFluidChangeStation.STAIRS_CONFIG = "stairsPlacement"
 
 local function addConfigType(name, l10nKey, fallbackTitle)
     local manager = g_placeableConfigurationManager
@@ -79,7 +78,6 @@ end
 
 function PlaceableFluidChangeStation.initSpecialization()
     addConfigType(PlaceableFluidChangeStation.RAMP_CONFIG, "fcs_config_rampPlacement", "Ramp Placement")
-    addConfigType(PlaceableFluidChangeStation.STAIRS_CONFIG, "fcs_config_stairsPlacement", "Stairs Placement")
 end
 
 function PlaceableFluidChangeStation.registerEventListeners(placeableType)

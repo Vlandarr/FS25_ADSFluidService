@@ -56,32 +56,23 @@
         <updateAreas/>
     </ai>
 
-    <!-- Store configuration: Left Only removes the right (+X) ramp, Right Only removes the left (-X) ramp.
+    <!-- Store configuration: Left Only removes the right (+X) ramp and platform stairs, Right Only the left (-X) ones.
          Left/right as seen from the drain/sump side (front, +Z). -->
     <rampPlacementConfigurations title="$l10n_fcs_config_rampPlacement">
         <rampPlacementConfiguration name="$l10n_fcs_ramps_both" saveId="both" isDefault="true"/>
         <rampPlacementConfiguration name="$l10n_fcs_ramps_leftOnly" saveId="leftOnly">
             <objectChange node="rampRight" deleteActive="true"/>
             <objectChange node="rampRightCollision" deleteActive="true"/>
+            <objectChange node="stairsRight" deleteActive="true"/>
+            <objectChange node="stairsRightCollision" deleteActive="true"/>
         </rampPlacementConfiguration>
         <rampPlacementConfiguration name="$l10n_fcs_ramps_rightOnly" saveId="rightOnly">
             <objectChange node="rampLeft" deleteActive="true"/>
             <objectChange node="rampLeftCollision" deleteActive="true"/>
-        </rampPlacementConfiguration>
-    </rampPlacementConfigurations>
-
-    <!-- Store configuration: platform stairs, same left/right convention as the ramps. -->
-    <stairsPlacementConfigurations title="$l10n_fcs_config_stairsPlacement">
-        <stairsPlacementConfiguration name="$l10n_fcs_ramps_both" saveId="both" isDefault="true"/>
-        <stairsPlacementConfiguration name="$l10n_fcs_ramps_leftOnly" saveId="leftOnly">
-            <objectChange node="stairsRight" deleteActive="true"/>
-            <objectChange node="stairsRightCollision" deleteActive="true"/>
-        </stairsPlacementConfiguration>
-        <stairsPlacementConfiguration name="$l10n_fcs_ramps_rightOnly" saveId="rightOnly">
             <objectChange node="stairsLeft" deleteActive="true"/>
             <objectChange node="stairsLeftCollision" deleteActive="true"/>
-        </stairsPlacementConfiguration>
-    </stairsPlacementConfigurations>
+        </rampPlacementConfiguration>
+    </rampPlacementConfigurations>
 
     <!-- Vehicles spawned with the station (PlaceableFluidChangeStation.lua). Sump beside the drain (+Z side);
          the four stationary dispensers stand on the back platform (-Z side, deck at 0.5 m,
