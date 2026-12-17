@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!-- FS25 placeable: all four stationary ADS fluid dispensers (motor oil, UTTO, hydraulic oil, coolant) in one row,
-     10 cm between frames (frame 0.982 m wide, 1.082 m pitch). A steel pad is shown only while placing it.
+     10 cm between frames (frame 0.982 m wide, 1.082 m pitch). An invisible pad collision lets it be sold.
      The dispensers are the vehicles dispensers/dispenser_<fluid>.xml, spawned on the ground by
      scripts/PlaceableFluidChangeStation.lua and locked in place (kinematic, no reset, no pick-up). -->
 <placeable type="fluidChangeStation">
@@ -56,8 +56,6 @@
     </tipOcclusionUpdateAreas>
 
     <fluidChangeStationVehicles>
-        <!-- the pad is only a placement guide: hidden once placed, the dispenser stands on the ground -->
-        <hideOnPlacement node="padDeck"/>
         <vehicle xmlFilename="dispensers/dispenser_motorOil.xml"     translation="-1.623 0 0" rotation="0 0 0"/>
         <vehicle xmlFilename="dispensers/dispenser_uttoOil.xml"      translation="-0.541 0 0" rotation="0 0 0"/>
         <vehicle xmlFilename="dispensers/dispenser_hydraulicOil.xml" translation="0.541 0 0"  rotation="0 0 0"/>
@@ -77,6 +75,5 @@
         <i3dMapping id="testArea1End"              node="0>4|0|0"/>
         <i3dMapping id="tipOcclusionUpdateArea"    node="0>5"/>
         <i3dMapping id="tipOcclusionUpdateAreaEnd" node="0>5|0"/>
-        <i3dMapping id="padDeck"                   node="0>6|0"/>
     </i3dMappings>
 </placeable>

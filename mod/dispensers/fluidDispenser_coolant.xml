@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<!-- FS25 placeable: single stationary ADS fluid dispenser (Coolant) with a steel pad shown only while placing it.
+<!-- FS25 placeable: single stationary ADS fluid dispenser (Coolant) with an invisible pad collision (for selling).
      The dispenser itself is the vehicle dispensers/dispenser_coolant.xml, spawned at linkNode on the ground
      by scripts/PlaceableFluidChangeStation.lua and locked in place (kinematic, no reset, no pick-up). -->
 <placeable type="fluidChangeStation">
@@ -55,8 +55,6 @@
     </tipOcclusionUpdateAreas>
 
     <fluidChangeStationVehicles>
-        <!-- the pad is only a placement guide: hidden once placed, the dispenser stands on the ground -->
-        <hideOnPlacement node="padDeck"/>
         <vehicle xmlFilename="dispensers/dispenser_coolant.xml" linkNode="linkNode"/>
     </fluidChangeStationVehicles>
 
@@ -73,6 +71,5 @@
         <i3dMapping id="testArea1End"              node="0>4|0|0"/>
         <i3dMapping id="tipOcclusionUpdateArea"    node="0>5"/>
         <i3dMapping id="tipOcclusionUpdateAreaEnd" node="0>5|0"/>
-        <i3dMapping id="padDeck"                   node="0>6|0"/>
     </i3dMappings>
 </placeable>

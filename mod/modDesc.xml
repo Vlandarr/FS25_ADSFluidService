@@ -28,6 +28,7 @@ Changelog
 - New: Fluid Dispensing Station (4 Fluids), all four dispensers in one row.
 - New: Ramp Placement option for the Fluid Service Station and Fluid Drain Station (also removes the platform stairs on that side).
 - Fix: dispensers failed to load because this mod loads before ADS.
+- The placement preview now shows the sump unit and dispensers. The steel pad under single dispensers is gone.
 0.1.0.1
 - Drain pan sumps hold 500 l.
 - Fluid Dispensing Stations can be sold from the construction menu.
