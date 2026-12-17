@@ -82,6 +82,7 @@ end
 
 function PlaceableFluidChangeStation.registerEventListeners(placeableType)
     SpecializationUtil.registerEventListener(placeableType, "onLoad", PlaceableFluidChangeStation)
+    SpecializationUtil.registerEventListener(placeableType, "onPostLoad", PlaceableFluidChangeStation)
     SpecializationUtil.registerEventListener(placeableType, "onFinalizePlacement", PlaceableFluidChangeStation)
     SpecializationUtil.registerEventListener(placeableType, "onSell", PlaceableFluidChangeStation)
     SpecializationUtil.registerEventListener(placeableType, "onDelete", PlaceableFluidChangeStation)
@@ -130,6 +131,103 @@ function PlaceableFluidChangeStation:onLoad(savegame)
             rotation = {xmlFile:getValue(key .. "#rotation", "0 0 0")}
         })
     end)
+    spec.previews = {}
+end
+
+function PlaceableFluidChangeStation:onPostLoad(savegame)
+    if self.propertyState == PlaceablePropertyState.CONSTRUCTION_PREVIEW then
+        PlaceableFluidChangeStation.loadPreviews(self)
+    end
+end
+
+-- ----------------------------------------------------------
+--  Placement preview: the sump and dispensers are vehicles that only spawn
+--  once the station is placed, so while placing, their i3ds are shown as
+--  plain visuals (no physics) at the spawn positions.
+-- ----------------------------------------------------------
+local PREVIEW_HIDDEN = {
+    fluidSurface = true, wasteCoolantMaterial = true, playerTrigger = true, decimalPoint = true, unitL = true
+}
+
+local function preparePreviewNode(node, fluid)
+    local name = getName(node)
+    if PREVIEW_HIDDEN[name] or name:find("^digit%d") ~= nil or name:find("^bar%d") ~= nil then
+        setVisibility(node, false)
+    end
+    -- one dispenser i3d holds the sign, text and fallback drum for every fluid
+    for _, prefix in ipairs({"sign_", "signText_", "fcs_drum_"}) do
+        if name:sub(1, #prefix) == prefix then
+            setVisibility(node, fluid ~= nil and name == prefix .. fluid)
+        end
+    end
+    if getHasClassId(node, ClassIds.SHAPE) and RigidBodyType ~= nil and RigidBodyType.NONE ~= nil then
+        if getRigidBodyType(node) ~= RigidBodyType.NONE then
+            setRigidBodyType(node, RigidBodyType.NONE)
+        end
+    end
+    for i = 0, getNumOfChildren(node) - 1 do
+        preparePreviewNode(getChildAt(node, i), fluid)
+    end
+end
+
+function PlaceableFluidChangeStation.loadPreviews(self)
+    local spec = self[SPEC]
+    for _, entry in ipairs(spec.entries) do
+        local vehicleXml = fileExists(entry.filename) and loadXMLFile("fcsPreviewVehicle", entry.filename) or nil
+        if vehicleXml ~= nil and vehicleXml ~= 0 then
+            local i3dName = getXMLString(vehicleXml, "vehicle.base.filename")
+            local fluid = getXMLString(vehicleXml, "vehicle.fluidChangeStationDispenser#fluid")
+            delete(vehicleXml)
+            if i3dName ~= nil then
+                local parent = entry.linkNode
+                if parent == nil then
+                    parent = createTransformGroup("fcsVehiclePreview")
+                    link(self.rootNode, parent)
+                    local t, r = entry.translation, entry.rotation
+                    setTranslation(parent, t[1] or 0, t[2] or 0, t[3] or 0)
+                    setRotation(parent, r[1] or 0, r[2] or 0, r[3] or 0)
+                end
+                local preview = {parent = parent, ownParent = entry.linkNode == nil, fluid = fluid}
+                table.insert(spec.previews, preview)
+                local filename = Utils.getFilename(i3dName, self.baseDirectory)
+                preview.requestId = g_i3DManager:loadSharedI3DFileAsync(filename, false, false,
+                    PlaceableFluidChangeStation.onPreviewLoaded, self, preview)
+            end
+        end
+    end
+end
+
+function PlaceableFluidChangeStation:onPreviewLoaded(i3dNode, failedReason, preview)
+    if i3dNode == nil or i3dNode == 0 then
+        return
+    end
+    if self.isDeleted or self.isDeleting or preview.removed then
+        delete(i3dNode)
+        return
+    end
+    preparePreviewNode(i3dNode, preview.fluid)
+    link(preview.parent, i3dNode)
+    preview.node = i3dNode
+end
+
+function PlaceableFluidChangeStation.removePreviews(self)
+    local spec = self[SPEC]
+    if spec == nil or spec.previews == nil then
+        return
+    end
+    for _, preview in ipairs(spec.previews) do
+        preview.removed = true
+        if preview.node ~= nil and entityExists(preview.node) then
+            delete(preview.node)
+        end
+        if preview.ownParent and preview.parent ~= nil and entityExists(preview.parent) then
+            delete(preview.parent)
+        end
+        if preview.requestId ~= nil then
+            g_i3DManager:releaseSharedI3DFile(preview.requestId)
+        end
+    end
+    spec.previews = {}
 end
 
 function PlaceableFluidChangeStation:loadFromXMLFile(xmlFile, key)
@@ -187,6 +285,7 @@ function PlaceableFluidChangeStation:onFinalizePlacement()
     if self.propertyState == PlaceablePropertyState.CONSTRUCTION_PREVIEW then
         return
     end
+    PlaceableFluidChangeStation.removePreviews(self)
     -- Placement guides (e.g. the dispenser pad) are only shown while placing. Server and clients.
     for _, node in ipairs(spec.hideNodes or {}) do
         setVisibility(node, false)
@@ -250,6 +349,7 @@ function PlaceableFluidChangeStation:onSell()
 end
 
 function PlaceableFluidChangeStation:onDelete()
+    PlaceableFluidChangeStation.removePreviews(self)
     -- The vehicles are saved on their own, so they are not removed here
     -- (that would also happen when the game exits). Selling removes them.
     local spec = self[SPEC]
