@@ -276,7 +276,11 @@ local function getSpawnTransform(self, entry)
     end
     local t, r = entry.translation, entry.rotation
     local x, y, z = localToWorld(self.rootNode, t[1] or 0, t[2] or 0, t[3] or 0)
-    local _, rootRy, _ = getWorldRotation(self.rootNode)
+    -- Heading from the forward direction, not from getWorldRotation: past 90 degrees
+    -- that returns the turn split over all three angles (180 degrees = 180 0 180),
+    -- so its Y angle alone would turn the vehicle the wrong way round.
+    local dx, _, dz = localDirectionToWorld(self.rootNode, 0, 0, 1)
+    local rootRy = MathUtil.getYRotationFromDirection(dx, dz)
     return x, y, z, r[1] or 0, rootRy + (r[2] or 0), r[3] or 0
 end
 
