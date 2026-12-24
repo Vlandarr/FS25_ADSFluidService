@@ -131,8 +131,25 @@ function FluidChangeStationSump.registerEventListeners(vehicleType)
     SpecializationUtil.registerEventListener(vehicleType, "onDelete", FluidChangeStationSump)
 end
 
+--- Autoload mods (Universal Autoload) treat a vehicle as cargo when its
+--- specializationsByName lists "pallet". The sump and dispensers use the pallet
+--- base type but are fixtures, so this vehicle gets its own copy of the list
+--- without that entry. The original table is shared by every vehicle of the type
+--- and stays as it is; the pallet specialization itself keeps working.
+function FluidChangeStationSump.hideFromAutoload(vehicle)
+    if vehicle.specializationsByName == nil then return end
+    local specializationsByName = {}
+    for name, specialization in pairs(vehicle.specializationsByName) do
+        if name ~= "pallet" then
+            specializationsByName[name] = specialization
+        end
+    end
+    vehicle.specializationsByName = specializationsByName
+end
+
 function FluidChangeStationSump:onLoad(savegame)
     local spec = self[SPEC]
+    FluidChangeStationSump.hideFromAutoload(self)
 
     -- ADS's drain cart checks call cart:getIsControlled(), which only drivable
     -- vehicles have. The sump is a pallet and is never driven.

@@ -442,6 +442,7 @@ end
 
 function FluidChangeStationDispenser:onLoad(savegame)
     local spec = self[SPEC]
+    FluidChangeStationSump.hideFromAutoload(self)
     -- ADS checks call getIsControlled(), which only drivable vehicles have.
     if self.getIsControlled == nil then
         self.getIsControlled = function() return false end
