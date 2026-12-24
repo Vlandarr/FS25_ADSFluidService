@@ -15,6 +15,7 @@
 --    come from the trolley). ADS_OilBarrels.getTransferMode is wrapped for that.
 --  * The sign above the drum shows the station's fluid (#fluid in the XML).
 --  * Guns on the station (dispensers and sump) reach 3 m further than on the trolley.
+--  * The hose from a dispenser's reel to its gun has the colour of the reel.
 --  * The drum is ADS's own trolley drum (oilDispenserDrum.i3d, loaded from the
 --    ADS mod), so paint and quality label match the drum on the trolley.
 --
@@ -25,6 +26,7 @@ FluidChangeStationDispenser = {}
 
 local ADS_MOD = "FS25_AdvancedDamageSystem"
 local MOD_NAME = g_currentModName
+local MOD_DIR = g_currentModDirectory
 local SPEC = "spec_" .. MOD_NAME .. ".fluidChangeStationDispenser"
 local ADS_DISPENSER_SPEC = "spec_" .. ADS_MOD .. ".adsOilDispenser"
 
@@ -366,6 +368,98 @@ else
 end
 
 -- ==========================================================
+--                   GUN HOSE IN THE REEL COLOUR
+-- ==========================================================
+-- ADS draws the hose from the dispenser to the gun with the black base game
+-- hose. For a hose that starts at a station's reel, the six curve pieces get a
+-- plain material (hoseMaterial.i3d) tinted like the hose on the reel. The
+-- colours are those of the reel_<fluid>_mat materials in the dispenser .blend.
+local HOSE_MATERIAL_FILE = "dispensers/hoseMaterial.i3d"
+local HOSE_COLORS = {
+    motor_oil = {0.02122, 0.02624, 0.02519},
+    transmission_oil = {0.3467, 0.02416, 0.01681},
+    hydraulic_oil = {0.43966, 0.46778, 0.50289},
+    coolant = {0.0319, 0.19462, 0.43966}
+}
+-- Set per hose piece by ADS_Cables, so they have to survive the material change.
+local HOSE_SHADER_PARAMETERS = {"lengthAndDiameter", "uvScale", "offsetUV", "cv0", "cv1", "cv2", "cv3", "cv4"}
+local HOSE_START_TOLERANCE = 0.01
+
+local hoseHookInstalled = false
+local hoseReels = {}            -- dispenser vehicle -> {node = hose outlet, color = {r, g, b}}
+
+local function getReelColor(x, y, z)
+    for vehicle, reel in pairs(hoseReels) do
+        if isValidVehicle(vehicle) and entityExists(reel.node) then
+            local rx, ry, rz = getWorldTranslation(reel.node)
+            if MathUtil.vector3Length(x - rx, y - ry, z - rz) < HOSE_START_TOLERANCE then
+                return reel.color
+            end
+        end
+    end
+    return nil
+end
+
+local function tintHose(cable, color)
+    local root, requestId = g_i3DManager:loadSharedI3DFile(MOD_DIR .. HOSE_MATERIAL_FILE, false, false)
+    if root == nil or root == 0 then
+        Logging.warning("FluidChangeStationDispenser: could not load '%s', the gun hose stays black", HOSE_MATERIAL_FILE)
+        return
+    end
+    local material = getMaterial(getChildAt(root, 0), 0)
+    for _, node in ipairs(cable.nodes) do
+        local values = {}
+        for _, name in ipairs(HOSE_SHADER_PARAMETERS) do
+            values[name] = {getShaderParameter(node, name)}
+        end
+        setMaterial(node, material, 0)
+        for name, v in pairs(values) do
+            if v[1] ~= nil then
+                setShaderParameter(node, name, v[1], v[2], v[3], v[4], false)
+            end
+        end
+        setShaderParameter(node, "colorScale", color[1], color[2], color[3], 0, false)
+    end
+    -- Kept until the hose is deleted, so the material stays loaded.
+    cable.fcsMaterialRoot, cable.fcsMaterialRequestId = root, requestId
+end
+
+local function releaseHoseMaterial(cable)
+    if cable == nil or cable.fcsMaterialRoot == nil then return end
+    if entityExists(cable.fcsMaterialRoot) then
+        delete(cable.fcsMaterialRoot)
+    end
+    g_i3DManager:releaseSharedI3DFile(cable.fcsMaterialRequestId)
+    cable.fcsMaterialRoot, cable.fcsMaterialRequestId = nil, nil
+end
+
+local function installHoseHook()
+    if hoseHookInstalled then return end
+    local cables = getAds("ADS_Cables")
+    if cables == nil or cables.createCable == nil or cables.deleteCable == nil then return end
+    hoseHookInstalled = true
+
+    local origCreate = cables.createCable
+    cables.createCable = function(params, ...)
+        local cable = origCreate(params, ...)
+        if cable ~= nil and cable.nodes ~= nil and params.retractable == true and params.getStart ~= nil then
+            local x, y, z = params.getStart()
+            local color = x ~= nil and getReelColor(x, y, z) or nil
+            if color ~= nil then
+                tintHose(cable, color)
+            end
+        end
+        return cable
+    end
+
+    local origDelete = cables.deleteCable
+    cables.deleteCable = function(cable, ...)
+        origDelete(cable, ...)
+        releaseHoseMaterial(cable)
+    end
+end
+
+-- ==========================================================
 --                     SPECIALIZATION
 -- ==========================================================
 
@@ -459,6 +553,13 @@ function FluidChangeStationDispenser:onLoad(savegame)
         Logging.xmlWarning(self.xmlFile, "FluidChangeStationDispenser: Advanced Damage System not found")
     end
     attachAdsDrum(self, spec)
+
+    installHoseHook()
+    local adsSpec = self[ADS_DISPENSER_SPEC]
+    local color = HOSE_COLORS[spec.fluid]
+    if color ~= nil and adsSpec ~= nil and adsSpec.hoseNode ~= nil then
+        hoseReels[self] = {node = adsSpec.hoseNode, color = color}
+    end
 end
 
 --- The dispensers are fixtures of the station: their bodies are kinematic
@@ -484,6 +585,7 @@ end
 
 function FluidChangeStationDispenser:onDelete()
     unregisterStation(self)
+    hoseReels[self] = nil
     local spec = self[SPEC]
     if spec ~= nil and spec.adsDrumRequestId ~= nil and g_i3DManager ~= nil then
         g_i3DManager:releaseSharedI3DFile(spec.adsDrumRequestId)

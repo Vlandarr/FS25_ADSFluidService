@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!-- Smooth, tintable material for the ADS hose between a dispenser's reel and its oil gun.
+     The base game hose texture is black, so a colour alone cannot tint it. Same set-up as
+     ADS's own serviceHoseMaterial.i3d. FluidChangeStationDispenser.lua takes the material from
+     the hoseMaterial shape; the shape itself is never shown. Its shapeId only has to be a
+     visible mesh in fluidChangeStationDispenser.i3d.shapes: here hoseWindings_*. Check it after
+     every dispenser export. -->
+<i3D name="hoseMaterial" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Files>
+    <File fileId="1" filename="$data/shaders/vehicleShader.xml"/>
+    <File fileId="2" filename="$data/shared/white_diffuse.dds"/>
+    <File fileId="3" filename="$data/shared/default_normal.dds"/>
+    <File fileId="4" filename="$data/shared/connectionHoses/hosesAtlas_vmask.dds"/>
+    <File fileId="5" filename="$data/shared/detailLibrary/metallic/clear_diffuse.dds"/>
+    <File fileId="6" filename="$data/shared/detailLibrary/flat_normal.dds"/>
+    <File fileId="7" filename="$data/shared/detailLibrary/metallic/clear_specular.dds"/>
+  </Files>
+  <Materials>
+    <Material name="fcs_hose" materialId="1" customShaderId="1" customShaderVariation="localCatmullRom_uvTransform">
+      <Texture fileId="2"/>
+      <Normalmap fileId="3"/>
+      <Glossmap fileId="4"/>
+      <Custommap name="detailDiffuse" fileId="5"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailSpecular" fileId="7"/>
+      <CustomParameter name="colorScale" value="1 1 1"/>
+      <CustomParameter name="lengthAndDiameter" value="1 1"/>
+      <CustomParameter name="smoothnessScale" value="0.52"/>
+      <CustomParameter name="metalnessScale" value="0"/>
+    </Material>
+  </Materials>
+  <Shapes externalShapesFile="fluidChangeStationDispenser.i3d.shapes"/>
+  <Scene>
+    <Shape name="hoseMaterial" nodeId="1" shapeId="9" materialIds="1" nonRenderable="true"/>
+  </Scene>
+</i3D>

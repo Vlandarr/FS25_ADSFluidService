@@ -21,7 +21,7 @@ Advanced Damage System (ADS) mod. Requires `FS25_AdvancedDamageSystem`.
 
 - `mod/` - the mod as it goes into `FS25_ADSFluidService.zip` (modDesc, XMLs, Lua, i3d, store images).
 - `blender/` - source .blend files for the pan variants, sumps and dispenser.
-- `blender_scripts/` - Blender helper and build scripts (GIANTS I3D Exporter 10.0.2). After exporting `fluidDrainPit.i3d`, run `patch_concrete_mat.py` on it; after exporting a sump i3d, add `materialSlotName="fluidChangeStationSumpPaint"` to `sump_cabinet_mat`.
+- `blender_scripts/` - Blender helper and build scripts (GIANTS I3D Exporter 10.0.2). After exporting `fluidDrainPit.i3d`, run `patch_concrete_mat.py` on it; after exporting a sump i3d, add `materialSlotName="fluidChangeStationSumpPaint"` to `sump_cabinet_mat`. Before exporting the dispenser, unhide every object (the exporter writes hidden ones as `visibility="false"`, and the .blend is saved with most of them hidden); afterwards run `patch_i3d` from `build_fluid_change_station_dispenser.py`, and check that the `shapeId` in `mod/dispensers/hoseMaterial.i3d` is still the one of `hoseWindings_*`.
 
 ## Install
 
@@ -29,4 +29,4 @@ Download the zip from the latest release and drop it into your FS25 `mods` folde
 
 ## Status
 
-0.1.0.2 is an early test release.
+0.1.0.3 is an early test release.

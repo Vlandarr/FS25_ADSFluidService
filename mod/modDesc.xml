@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <modDesc descVersion="114">
     <author>James</author>
-    <version>0.1.0.2</version>
+    <version>0.1.0.3</version>
     <title>
         <en>Fluid Service Stations (ADS)</en>
     </title>
@@ -24,6 +24,8 @@ Ramp Placement (Fluid Service Station and Fluid Drain Station): Both, Left Only 
 Requires FS25_AdvancedDamageSystem.
 
 Changelog
+0.1.0.3
+- New: every dispenser has a hose reel in the colour of its fluid, and the hose to the oil gun matches it.
 0.1.0.2
 - New: Fluid Dispensing Station (4 Fluids), all four dispensers in one row.
 - New: Ramp Placement option for the Fluid Service Station and Fluid Drain Station (also removes the platform stairs on that side).

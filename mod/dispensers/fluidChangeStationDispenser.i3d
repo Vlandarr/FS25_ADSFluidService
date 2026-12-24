@@ -19,25 +19,25 @@
 
 
   <Materials>
-    <Material name="cart_Bead blasted alloy" materialId="14" diffuseColor="0.34902 0.388235 0.431373 1" specularColor="0.54902 1 0.65098" customShaderId="4">
+    <Material name="cart_Bead blasted alloy" materialId="18" diffuseColor="0.34902 0.388235 0.431373 1" specularColor="0.54902 1 0.65098" customShaderId="4">
       <Custommap name="detailSpecular" fileId="5"/>
       <Custommap name="detailNormal" fileId="6"/>
       <Custommap name="detailDiffuse" fileId="7"/>
       <CustomParameter name="colorScale" value="0.35 0.39 0.43"/>
     </Material>
-    <Material name="cart_Cast graphite alloy" materialId="11" diffuseColor="0.0784314 0.101961 0.129412 1" specularColor="0.54902 1 0.65098" customShaderId="4">
+    <Material name="cart_Cast graphite alloy" materialId="15" diffuseColor="0.0784314 0.101961 0.129412 1" specularColor="0.54902 1 0.65098" customShaderId="4">
       <Custommap name="detailSpecular" fileId="5"/>
       <Custommap name="detailNormal" fileId="6"/>
       <Custommap name="detailDiffuse" fileId="7"/>
       <CustomParameter name="colorScale" value="0.08 0.1 0.128"/>
     </Material>
-    <Material name="cart_Drawn stainless steel" materialId="16" diffuseColor="0.439216 0.478431 0.509804 1" specularColor="0.54902 1 0.65098" customShaderId="4">
+    <Material name="cart_Drawn stainless steel" materialId="20" diffuseColor="0.439216 0.478431 0.509804 1" specularColor="0.54902 1 0.65098" customShaderId="4">
       <Custommap name="detailSpecular" fileId="5"/>
       <Custommap name="detailNormal" fileId="6"/>
       <Custommap name="detailDiffuse" fileId="7"/>
       <CustomParameter name="colorScale" value="0.44 0.48 0.51"/>
     </Material>
-    <Material name="cart_Factory white markings" materialId="13" diffuseColor="0.780392 0.819608 0.839216 1" specularColor="0.54902 1 0.0509804" customShaderId="4">
+    <Material name="cart_Factory white markings" materialId="17" diffuseColor="0.780392 0.819608 0.839216 1" specularColor="0.54902 1 0.0509804" customShaderId="4">
       <Custommap name="detailSpecular" fileId="14"/>
       <Custommap name="detailNormal" fileId="6"/>
       <Custommap name="detailDiffuse" fileId="15"/>
@@ -49,31 +49,31 @@
       <Custommap name="detailDiffuse" fileId="15"/>
       <CustomParameter name="colorScale" value="0.009 0.011 0.014"/>
     </Material>
-    <Material name="cart_powder coated steel" materialId="15" diffuseColor="0.0588235 0.0705882 0.0862745 1" specularColor="0.54902 1 0.65098" customShaderId="4">
+    <Material name="cart_powder coated steel" materialId="19" diffuseColor="0.0588235 0.0705882 0.0862745 1" specularColor="0.54902 1 0.65098" customShaderId="4">
       <Custommap name="detailSpecular" fileId="5"/>
       <Custommap name="detailNormal" fileId="6"/>
       <Custommap name="detailDiffuse" fileId="7"/>
       <CustomParameter name="colorScale" value="0.058 0.07 0.087"/>
     </Material>
-    <Material name="cart_Safety red" materialId="18" diffuseColor="0.541176 0.0235294 0.0156863 1" specularColor="0.54902 1 0.0509804" customShaderId="4">
+    <Material name="cart_Safety red" materialId="22" diffuseColor="0.541176 0.0235294 0.0156863 1" specularColor="0.54902 1 0.0509804" customShaderId="4">
       <Custommap name="detailSpecular" fileId="14"/>
       <Custommap name="detailNormal" fileId="6"/>
       <Custommap name="detailDiffuse" fileId="15"/>
       <CustomParameter name="colorScale" value="0.54 0.024 0.017"/>
     </Material>
-    <Material name="cart_Satin graphite polymer" materialId="12" diffuseColor="0.0235294 0.0313726 0.0431373 1" specularColor="0.54902 1 0.0509804" customShaderId="4">
+    <Material name="cart_Satin graphite polymer" materialId="16" diffuseColor="0.0235294 0.0313726 0.0431373 1" specularColor="0.54902 1 0.0509804" customShaderId="4">
       <Custommap name="detailSpecular" fileId="14"/>
       <Custommap name="detailNormal" fileId="6"/>
       <Custommap name="detailDiffuse" fileId="15"/>
       <CustomParameter name="colorScale" value="0.025 0.033 0.043"/>
     </Material>
-    <Material name="cart_Seals and apertures" materialId="17" diffuseColor="0.00784314 0.00784314 0.0117647 1" specularColor="0.54902 1 0.0509804" customShaderId="4">
+    <Material name="cart_Seals and apertures" materialId="21" diffuseColor="0.00784314 0.00784314 0.0117647 1" specularColor="0.54902 1 0.0509804" customShaderId="4">
       <Custommap name="detailSpecular" fileId="14"/>
       <Custommap name="detailNormal" fileId="6"/>
       <Custommap name="detailDiffuse" fileId="15"/>
       <CustomParameter name="colorScale" value="0.006 0.009 0.013"/>
     </Material>
-    <Material name="cart_Smoked display window" materialId="19" diffuseColor="0.0117647 0.0196078 0.0196078 1" specularColor="0.54902 1 0.0509804" customShaderId="4">
+    <Material name="cart_Smoked display window" materialId="23" diffuseColor="0.0117647 0.0196078 0.0196078 1" specularColor="0.54902 1 0.0509804" customShaderId="4">
       <Custommap name="detailSpecular" fileId="14"/>
       <Custommap name="detailNormal" fileId="6"/>
       <Custommap name="detailDiffuse" fileId="15"/>
@@ -88,7 +88,7 @@
       <CustomParameter name="colorScale" value="0.0314 0.0314 0.0314"/>
       <CustomParameter name="smoothnessScale" value="0.5"/>
     </Material>
-    <Material name="disp_frame_mat" materialId="21" diffuseColor="0.0352941 0.0862745 0.168627 1" specularColor="0.54902 1 0.301961" customShaderId="4">
+    <Material name="disp_frame_mat" materialId="25" diffuseColor="0.0352941 0.0862745 0.168627 1" specularColor="0.54902 1 0.301961" customShaderId="4">
       <Custommap name="detailSpecular" fileId="5"/>
       <Custommap name="detailNormal" fileId="6"/>
       <Custommap name="detailDiffuse" fileId="7"/>
@@ -116,20 +116,20 @@
       <CustomParameter name="colorScale" value="0.2 0.0314 0.0235"/>
       <CustomParameter name="smoothnessScale" value="0.5"/>
     </Material>
-    <Material name="disp_led_low_mat" materialId="23" diffuseColor="0.901961 0.101961 0.0509804 1" specularColor="0.701961 1 0" customShaderId="4">
+    <Material name="disp_led_low_mat" materialId="27" diffuseColor="0.901961 0.101961 0.0509804 1" specularColor="0.701961 1 0" customShaderId="4">
       <Custommap name="detailSpecular" fileId="14"/>
       <Custommap name="detailNormal" fileId="6"/>
       <Custommap name="detailDiffuse" fileId="15"/>
       <CustomParameter name="colorScale" value="0.9 0.1 0.05"/>
     </Material>
-    <Material name="disp_pump_mat" materialId="20" diffuseColor="0.45098 0.0313726 0.0117647 1" specularColor="0.501961 1 0.301961" customShaderId="4">
+    <Material name="disp_pump_mat" materialId="24" diffuseColor="0.45098 0.0313726 0.0117647 1" specularColor="0.501961 1 0.301961" customShaderId="4">
       <Custommap name="detailSpecular" fileId="5"/>
       <Custommap name="detailNormal" fileId="6"/>
       <Custommap name="detailDiffuse" fileId="7"/>
       <CustomParameter name="colorScale" value="0.45 0.03 0.01"/>
       <CustomParameter name="smoothnessScale" value="0.6"/>
     </Material>
-    <Material name="disp_segment_mat" materialId="22" diffuseColor="0.101961 0.85098 0.2 1" specularColor="0.701961 1 0" customShaderId="4">
+    <Material name="disp_segment_mat" materialId="26" diffuseColor="0.101961 0.85098 0.2 1" specularColor="0.701961 1 0" customShaderId="4">
       <Custommap name="detailSpecular" fileId="14"/>
       <Custommap name="detailNormal" fileId="6"/>
       <Custommap name="detailDiffuse" fileId="15"/>
@@ -140,13 +140,13 @@
       <Custommap name="detailNormal" fileId="19"/>
       <Custommap name="detailDiffuse" fileId="20"/>
     </Material>
-    <Material name="disp_text_light_mat" materialId="9" diffuseColor="0.8 0.8 0.8 1" specularColor="0.501961 1 0" customShaderId="4">
+    <Material name="disp_text_light_mat" materialId="10" diffuseColor="0.8 0.8 0.8 1" specularColor="0.501961 1 0" customShaderId="4">
       <Custommap name="detailSpecular" fileId="14"/>
       <Custommap name="detailNormal" fileId="6"/>
       <Custommap name="detailDiffuse" fileId="15"/>
       <CustomParameter name="colorScale" value="0.8 0.8 0.8"/>
     </Material>
-    <Material name="disp_text_mat" materialId="10" diffuseColor="0.0196078 0.0196078 0.0196078 1" specularColor="0.501961 1 0" customShaderId="4">
+    <Material name="disp_text_mat" materialId="12" diffuseColor="0.0196078 0.0196078 0.0196078 1" specularColor="0.501961 1 0" customShaderId="4">
       <Custommap name="detailSpecular" fileId="14"/>
       <Custommap name="detailNormal" fileId="6"/>
       <Custommap name="detailDiffuse" fileId="15"/>
@@ -159,6 +159,30 @@
       <CustomParameter name="colorScale" value="0.069 0.069 0.069"/>
       <CustomParameter name="smoothnessScale" value="0.08"/>
     </Material>
+    <Material name="reel_coolant_mat" materialId="9" diffuseColor="0.0313726 0.196078 0.439216 1" specularColor="0.580392 1 0.0509804" customShaderId="4">
+      <Custommap name="detailSpecular" fileId="14"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="15"/>
+      <CustomParameter name="colorScale" value="0.0319 0.19462 0.43966"/>
+    </Material>
+    <Material name="reel_hydraulic_oil_mat" materialId="11" diffuseColor="0.439216 0.466667 0.501961 1" specularColor="0.580392 1 0.0509804" customShaderId="4">
+      <Custommap name="detailSpecular" fileId="14"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="15"/>
+      <CustomParameter name="colorScale" value="0.43966 0.46778 0.50289"/>
+    </Material>
+    <Material name="reel_motor_oil_mat" materialId="13" diffuseColor="0.0196078 0.027451 0.0235294 1" specularColor="0.580392 1 0.0509804" customShaderId="4">
+      <Custommap name="detailSpecular" fileId="14"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="15"/>
+      <CustomParameter name="colorScale" value="0.02122 0.02624 0.02519"/>
+    </Material>
+    <Material name="reel_transmission_oil_mat" materialId="14" diffuseColor="0.345098 0.0235294 0.0156863 1" specularColor="0.580392 1 0.0509804" customShaderId="4">
+      <Custommap name="detailSpecular" fileId="14"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="15"/>
+      <CustomParameter name="colorScale" value="0.3467 0.02416 0.01681"/>
+    </Material>
   </Materials>
 
 
@@ -166,96 +190,101 @@
   </Shapes>
 
   <Scene>
-    <Shape name="dispenserComponent" shapeId="1" kinematic="true" compound="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="90" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1">
-      <TransformGroup name="barrel" translation="0 0.12 -0.02" nodeId="91">
-        <Shape name="drumShell" shapeId="2" nodeId="92" castsShadows="true" receiveShadows="true" materialIds="2">
-          <Shape name="suctionLance" shapeId="3" nodeId="93" castsShadows="true" receiveShadows="true" materialIds="3,4"/>
+    <Shape name="dispenserComponent" shapeId="1" kinematic="true" compound="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="99" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1">
+      <TransformGroup name="barrel" translation="0 0.12 -0.02" nodeId="100">
+        <Shape name="drumShell" shapeId="2" nodeId="101" castsShadows="true" receiveShadows="true" materialIds="2">
+          <Shape name="suctionLance" shapeId="3" nodeId="102" castsShadows="true" receiveShadows="true" materialIds="3,4"/>
         </Shape>
-        <TransformGroup name="labels" nodeId="94">
-          <Shape name="fcs_drum_coolant" shapeId="4" nodeId="95" castsShadows="true" receiveShadows="true" materialIds="5"/>
-          <Shape name="fcs_drum_hydraulic_oil" shapeId="4" nodeId="96" castsShadows="true" receiveShadows="true" materialIds="6"/>
-          <Shape name="fcs_drum_motor_oil" shapeId="4" nodeId="97" castsShadows="true" receiveShadows="true" materialIds="2"/>
-          <Shape name="fcs_drum_transmission_oil" shapeId="4" nodeId="98" castsShadows="true" receiveShadows="true" materialIds="7"/>
+        <TransformGroup name="labels" nodeId="103">
+          <Shape name="fcs_drum_coolant" shapeId="4" nodeId="104" castsShadows="true" receiveShadows="true" materialIds="5"/>
+          <Shape name="fcs_drum_hydraulic_oil" shapeId="4" nodeId="105" castsShadows="true" receiveShadows="true" materialIds="6"/>
+          <Shape name="fcs_drum_motor_oil" shapeId="4" nodeId="106" castsShadows="true" receiveShadows="true" materialIds="2"/>
+          <Shape name="fcs_drum_transmission_oil" shapeId="4" nodeId="107" castsShadows="true" receiveShadows="true" materialIds="7"/>
         </TransformGroup>
-        <Shape name="retainingStrap" shapeId="5" nodeId="99" castsShadows="true" receiveShadows="true" materialIds="8">
-          <Shape name="strapBuckle" translation="0.122855 0.7 0.263464" rotation="0 25 0" shapeId="6" nodeId="100" castsShadows="true" receiveShadows="true" materialIds="4"/>
+        <Shape name="retainingStrap" shapeId="5" nodeId="108" castsShadows="true" receiveShadows="true" materialIds="8">
+          <Shape name="strapBuckle" translation="0.122855 0.7 0.263464" rotation="0 25 0" shapeId="6" nodeId="109" castsShadows="true" receiveShadows="true" materialIds="4"/>
         </Shape>
       </TransformGroup>
-      <TransformGroup name="gunNode" translation="-0.428 1.515 -0.25" rotation="90 -5.00896e-06 180" nodeId="101"/>
-      <TransformGroup name="hoseStart" translation="-0.1199 1.0624 -0.3187" rotation="4.32571e-06 -90 0" nodeId="102"/>
-      <Shape name="playerTrigger" shapeId="7" kinematic="true" trigger="true" collisionFilterGroup="0x20000000" collisionFilterMask="0x100000" nodeId="103" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
-      <TransformGroup name="signs" nodeId="104">
-        <Shape name="sign_coolant" shapeId="8" nodeId="105" castsShadows="true" receiveShadows="true" materialIds="5">
-          <Shape name="signText_coolant" translation="0 1.712 -0.3675" rotation="90 -0 0" scale="0.9 0.9 0.9" shapeId="9" nodeId="106" castsShadows="true" receiveShadows="true" materialIds="9"/>
+      <TransformGroup name="gunNode" translation="-0.428 1.515 -0.185" rotation="90 -5.00896e-06 180" nodeId="110"/>
+      <TransformGroup name="hoseStart" translation="-0.414 1.26021 0.0806156" rotation="58 -0 0" nodeId="111"/>
+      <Shape name="playerTrigger" shapeId="7" kinematic="true" trigger="true" collisionFilterGroup="0x20000000" collisionFilterMask="0x100000" nodeId="112" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1"/>
+      <TransformGroup name="signs" nodeId="113">
+        <Shape name="sign_coolant" shapeId="8" nodeId="114" castsShadows="true" receiveShadows="true" materialIds="5">
+          <Shape name="hoseWindings_coolant" shapeId="9" nodeId="115" castsShadows="true" receiveShadows="true" materialIds="9"/>
+          <Shape name="signText_coolant" translation="0 1.712 -0.3675" rotation="90 -0 0" scale="0.9 0.9 0.9" shapeId="10" nodeId="116" castsShadows="true" receiveShadows="true" materialIds="10"/>
         </Shape>
-        <Shape name="sign_hydraulic_oil" shapeId="8" nodeId="107" castsShadows="true" receiveShadows="true" materialIds="6">
-          <Shape name="signText_hydraulic_oil" translation="0 1.712 -0.3675" rotation="90 -0 0" scale="0.9 0.9 0.9" shapeId="10" nodeId="108" castsShadows="true" receiveShadows="true" materialIds="10"/>
+        <Shape name="sign_hydraulic_oil" shapeId="8" nodeId="117" castsShadows="true" receiveShadows="true" materialIds="6">
+          <Shape name="hoseWindings_hydraulic_oil" shapeId="9" nodeId="118" castsShadows="true" receiveShadows="true" materialIds="11"/>
+          <Shape name="signText_hydraulic_oil" translation="0 1.712 -0.3675" rotation="90 -0 0" scale="0.9 0.9 0.9" shapeId="11" nodeId="119" castsShadows="true" receiveShadows="true" materialIds="12"/>
         </Shape>
-        <Shape name="sign_motor_oil" shapeId="8" nodeId="109" castsShadows="true" receiveShadows="true" materialIds="2">
-          <Shape name="signText_motor_oil" translation="0 1.712 -0.3675" rotation="90 -0 0" scale="0.9 0.9 0.9" shapeId="11" nodeId="110" castsShadows="true" receiveShadows="true" materialIds="9"/>
+        <Shape name="sign_motor_oil" shapeId="8" nodeId="120" castsShadows="true" receiveShadows="true" materialIds="2">
+          <Shape name="hoseWindings_motor_oil" shapeId="9" nodeId="121" castsShadows="true" receiveShadows="true" materialIds="13"/>
+          <Shape name="signText_motor_oil" translation="0 1.712 -0.3675" rotation="90 -0 0" scale="0.9 0.9 0.9" shapeId="12" nodeId="122" castsShadows="true" receiveShadows="true" materialIds="10"/>
         </Shape>
-        <Shape name="sign_transmission_oil" shapeId="8" nodeId="111" castsShadows="true" receiveShadows="true" materialIds="7">
-          <Shape name="signText_transmission_oil" translation="0 1.712 -0.3675" rotation="90 -0 0" scale="0.9 0.9 0.9" shapeId="12" nodeId="112" castsShadows="true" receiveShadows="true" materialIds="9"/>
+        <Shape name="sign_transmission_oil" shapeId="8" nodeId="123" castsShadows="true" receiveShadows="true" materialIds="7">
+          <Shape name="hoseWindings_transmission_oil" shapeId="9" nodeId="124" castsShadows="true" receiveShadows="true" materialIds="14"/>
+          <Shape name="signText_transmission_oil" translation="0 1.712 -0.3675" rotation="90 -0 0" scale="0.9 0.9 0.9" shapeId="13" nodeId="125" castsShadows="true" receiveShadows="true" materialIds="10"/>
         </Shape>
       </TransformGroup>
-      <TransformGroup name="visuals" nodeId="113">
-        <Shape name="cartPumpAssembly" shapeId="13" nodeId="114" castsShadows="true" receiveShadows="true" materialIds="11,12,13,14,15,16,17,3,18,19"/>
-        <Shape name="dispenserNameplate" shapeId="14" nodeId="115" castsShadows="true" receiveShadows="true" materialIds="9,10,20"/>
-        <Shape name="dripTray" shapeId="15" nodeId="116" castsShadows="true" receiveShadows="true" materialIds="21"/>
-        <Shape name="frame" shapeId="16" nodeId="117" castsShadows="true" receiveShadows="true" materialIds="21"/>
-        <Shape name="gunHanger" shapeId="17" nodeId="118" castsShadows="true" receiveShadows="true" materialIds="15"/>
-        <Shape name="headerFasteners" shapeId="18" nodeId="119" castsShadows="true" receiveShadows="true" materialIds="4"/>
-        <TransformGroup name="pumpBox" translation="0.06 1.26 -0.38" nodeId="120">
-          <TransformGroup name="pumpDisplay" translation="0 0 0.139" nodeId="121">
-            <Shape name="bar1" visibility="false" shapeId="19" nodeId="122" castsShadows="true" receiveShadows="true" materialIds="22"/>
-            <Shape name="bar2" visibility="false" shapeId="20" nodeId="123" castsShadows="true" receiveShadows="true" materialIds="22"/>
-            <Shape name="bar3" visibility="false" shapeId="21" nodeId="124" castsShadows="true" receiveShadows="true" materialIds="22"/>
-            <Shape name="bar4" visibility="false" shapeId="22" nodeId="125" castsShadows="true" receiveShadows="true" materialIds="22"/>
-            <Shape name="bar5" visibility="false" shapeId="23" nodeId="126" castsShadows="true" receiveShadows="true" materialIds="22"/>
-            <Shape name="decimalPoint" visibility="false" translation="-0.048 0.038 0" rotation="90 -0 0" shapeId="24" nodeId="127" castsShadows="true" receiveShadows="true" materialIds="22"/>
-            <TransformGroup name="digit1" translation="-0.115 0.0549999 0" nodeId="128">
-              <Shape name="digit1_0" visibility="false" shapeId="25" nodeId="129" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit1_1" visibility="false" shapeId="26" nodeId="130" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit1_2" visibility="false" shapeId="27" nodeId="131" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit1_3" visibility="false" shapeId="28" nodeId="132" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit1_4" visibility="false" shapeId="29" nodeId="133" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit1_5" visibility="false" shapeId="30" nodeId="134" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit1_6" visibility="false" shapeId="31" nodeId="135" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit1_7" visibility="false" shapeId="32" nodeId="136" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit1_8" visibility="false" shapeId="33" nodeId="137" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit1_9" visibility="false" shapeId="34" nodeId="138" castsShadows="true" receiveShadows="true" materialIds="22"/>
+      <TransformGroup name="visuals" nodeId="126">
+        <Shape name="cartPumpAssembly" shapeId="14" nodeId="127" castsShadows="true" receiveShadows="true" materialIds="15,16,17,18,19,20,21,3,22,23"/>
+        <Shape name="dispenserNameplate" shapeId="15" nodeId="128" castsShadows="true" receiveShadows="true" materialIds="10,12,24"/>
+        <Shape name="dripTray" shapeId="16" nodeId="129" castsShadows="true" receiveShadows="true" materialIds="25"/>
+        <Shape name="frame" shapeId="17" nodeId="130" castsShadows="true" receiveShadows="true" materialIds="25"/>
+        <Shape name="gunHanger" translation="0 0 0.065" shapeId="18" nodeId="131" castsShadows="true" receiveShadows="true" materialIds="19"/>
+        <Shape name="headerFasteners" shapeId="19" nodeId="132" castsShadows="true" receiveShadows="true" materialIds="4"/>
+        <TransformGroup name="pumpBox" translation="0.06 1.26 -0.38" nodeId="133">
+          <TransformGroup name="pumpDisplay" translation="0 0 0.139" nodeId="134">
+            <Shape name="bar1" visibility="false" shapeId="20" nodeId="135" castsShadows="true" receiveShadows="true" materialIds="26"/>
+            <Shape name="bar2" visibility="false" shapeId="21" nodeId="136" castsShadows="true" receiveShadows="true" materialIds="26"/>
+            <Shape name="bar3" visibility="false" shapeId="22" nodeId="137" castsShadows="true" receiveShadows="true" materialIds="26"/>
+            <Shape name="bar4" visibility="false" shapeId="23" nodeId="138" castsShadows="true" receiveShadows="true" materialIds="26"/>
+            <Shape name="bar5" visibility="false" shapeId="24" nodeId="139" castsShadows="true" receiveShadows="true" materialIds="26"/>
+            <Shape name="decimalPoint" visibility="false" translation="-0.048 0.038 0" rotation="90 -0 0" shapeId="25" nodeId="140" castsShadows="true" receiveShadows="true" materialIds="26"/>
+            <TransformGroup name="digit1" translation="-0.115 0.0549999 0" nodeId="141">
+              <Shape name="digit1_0" visibility="false" shapeId="26" nodeId="142" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit1_1" visibility="false" shapeId="27" nodeId="143" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit1_2" visibility="false" shapeId="28" nodeId="144" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit1_3" visibility="false" shapeId="29" nodeId="145" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit1_4" visibility="false" shapeId="30" nodeId="146" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit1_5" visibility="false" shapeId="31" nodeId="147" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit1_6" visibility="false" shapeId="32" nodeId="148" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit1_7" visibility="false" shapeId="33" nodeId="149" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit1_8" visibility="false" shapeId="34" nodeId="150" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit1_9" visibility="false" shapeId="35" nodeId="151" castsShadows="true" receiveShadows="true" materialIds="26"/>
             </TransformGroup>
-            <TransformGroup name="digit2" translation="-0.07 0.0549999 0" nodeId="139">
-              <Shape name="digit2_0" visibility="false" shapeId="35" nodeId="140" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit2_1" visibility="false" shapeId="36" nodeId="141" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit2_2" visibility="false" shapeId="37" nodeId="142" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit2_3" visibility="false" shapeId="38" nodeId="143" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit2_4" visibility="false" shapeId="39" nodeId="144" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit2_5" visibility="false" shapeId="40" nodeId="145" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit2_6" visibility="false" shapeId="41" nodeId="146" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit2_7" visibility="false" shapeId="42" nodeId="147" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit2_8" visibility="false" shapeId="43" nodeId="148" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit2_9" visibility="false" shapeId="44" nodeId="149" castsShadows="true" receiveShadows="true" materialIds="22"/>
+            <TransformGroup name="digit2" translation="-0.07 0.0549999 0" nodeId="152">
+              <Shape name="digit2_0" visibility="false" shapeId="36" nodeId="153" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit2_1" visibility="false" shapeId="37" nodeId="154" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit2_2" visibility="false" shapeId="38" nodeId="155" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit2_3" visibility="false" shapeId="39" nodeId="156" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit2_4" visibility="false" shapeId="40" nodeId="157" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit2_5" visibility="false" shapeId="41" nodeId="158" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit2_6" visibility="false" shapeId="42" nodeId="159" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit2_7" visibility="false" shapeId="43" nodeId="160" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit2_8" visibility="false" shapeId="44" nodeId="161" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit2_9" visibility="false" shapeId="45" nodeId="162" castsShadows="true" receiveShadows="true" materialIds="26"/>
             </TransformGroup>
-            <TransformGroup name="digit3" translation="-0.025 0.0549999 0" nodeId="150">
-              <Shape name="digit3_0" visibility="false" shapeId="45" nodeId="151" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit3_1" visibility="false" shapeId="46" nodeId="152" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit3_2" visibility="false" shapeId="47" nodeId="153" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit3_3" visibility="false" shapeId="48" nodeId="154" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit3_4" visibility="false" shapeId="49" nodeId="155" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit3_5" visibility="false" shapeId="50" nodeId="156" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit3_6" visibility="false" shapeId="51" nodeId="157" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit3_7" visibility="false" shapeId="52" nodeId="158" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit3_8" visibility="false" shapeId="53" nodeId="159" castsShadows="true" receiveShadows="true" materialIds="22"/>
-              <Shape name="digit3_9" visibility="false" shapeId="54" nodeId="160" castsShadows="true" receiveShadows="true" materialIds="22"/>
+            <TransformGroup name="digit3" translation="-0.025 0.0549999 0" nodeId="163">
+              <Shape name="digit3_0" visibility="false" shapeId="46" nodeId="164" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit3_1" visibility="false" shapeId="47" nodeId="165" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit3_2" visibility="false" shapeId="48" nodeId="166" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit3_3" visibility="false" shapeId="49" nodeId="167" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit3_4" visibility="false" shapeId="50" nodeId="168" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit3_5" visibility="false" shapeId="51" nodeId="169" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit3_6" visibility="false" shapeId="52" nodeId="170" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit3_7" visibility="false" shapeId="53" nodeId="171" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit3_8" visibility="false" shapeId="54" nodeId="172" castsShadows="true" receiveShadows="true" materialIds="26"/>
+              <Shape name="digit3_9" visibility="false" shapeId="55" nodeId="173" castsShadows="true" receiveShadows="true" materialIds="26"/>
             </TransformGroup>
-            <Shape name="ledLow" visibility="false" translation="0.12 0.0700001 0" shapeId="55" nodeId="161" castsShadows="true" receiveShadows="true" materialIds="23"/>
-            <Shape name="ledPump" visibility="false" translation="0.09 0.0700001 0" shapeId="56" nodeId="162" castsShadows="true" receiveShadows="true" materialIds="22"/>
-            <Shape name="unitL" visibility="false" translation="0.035 0.05 0" rotation="90 -0 0" shapeId="57" nodeId="163" castsShadows="true" receiveShadows="true" materialIds="22"/>
+            <Shape name="ledLow" visibility="false" translation="0.12 0.0700001 0" shapeId="56" nodeId="174" castsShadows="true" receiveShadows="true" materialIds="27"/>
+            <Shape name="ledPump" visibility="false" translation="0.09 0.0700001 0" shapeId="57" nodeId="175" castsShadows="true" receiveShadows="true" materialIds="26"/>
+            <Shape name="unitL" visibility="false" translation="0.035 0.05 0" rotation="90 -0 0" shapeId="58" nodeId="176" castsShadows="true" receiveShadows="true" materialIds="26"/>
           </TransformGroup>
         </TransformGroup>
-        <Shape name="strapAnchors" shapeId="58" nodeId="164" castsShadows="true" receiveShadows="true" materialIds="4"/>
-        <Shape name="trayGrate" shapeId="59" nodeId="165" castsShadows="true" receiveShadows="true" materialIds="4"/>
+        <Shape name="reelCarrier" shapeId="59" nodeId="177" castsShadows="true" receiveShadows="true" materialIds="25,20,19,16,3"/>
+        <Shape name="strapAnchors" shapeId="60" nodeId="178" castsShadows="true" receiveShadows="true" materialIds="4"/>
+        <Shape name="trayGrate" shapeId="61" nodeId="179" castsShadows="true" receiveShadows="true" materialIds="4"/>
       </TransformGroup>
     </Shape>
   </Scene>
