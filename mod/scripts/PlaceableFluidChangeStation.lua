@@ -29,10 +29,19 @@
 --    (deleteActive), applied by the configuration system on load.
 --    On the Fluid Service Station the same option also removes the platform
 --    stairs on that side.
+--  XML: placeable.dispenserSetConfigurations.dispenserSetConfiguration(?)
+--    store configuration "Dispensers" of the dispenser row.
+--    #requiredAdsFile  the option is only offered when the installed ADS has
+--                      this file (gear oil came to ADS after 0.13.0.3)
+--    .vehicle(?)#index        entry of fluidChangeStationVehicles to spawn
+--    .vehicle(?)#translation  its position with this option
+--    Entries an option does not list are not spawned. The entry order must stay
+--    as it is: savegames refer to the entries by index.
 -- ==========================================================
 
 PlaceableFluidChangeStation = {}
 
+local ADS_MOD = "FS25_AdvancedDamageSystem"
 local SPEC = "spec_" .. g_currentModName .. ".fluidChangeStationSpawner"
 local XML_KEY = "placeable.fluidChangeStationVehicles.vehicle"
 
@@ -62,8 +71,42 @@ function PlaceableFluidChangeStation.prerequisitesPresent(specializations)
 end
 
 PlaceableFluidChangeStation.RAMP_CONFIG = "rampPlacement"
+PlaceableFluidChangeStation.DISPENSER_CONFIG = "dispenserSet"
 
-local function addConfigType(name, l10nKey, fallbackTitle)
+--- Whether the installed ADS contains this file (path relative to the ADS mod).
+--- Asked instead of the version number, because it stays right for test builds.
+local function getAdsHasFile(filename)
+    local adsMod = g_modManager ~= nil and g_modManager:getModByName(ADS_MOD) or nil
+    return adsMod ~= nil and adsMod.modDir ~= nil and fileExists(adsMod.modDir .. filename)
+end
+
+-- ----------------------------------------------------------
+--  Option of the "Dispensers" configuration. An option whose fluid the
+--  installed ADS does not know is left out, so the shop never offers it.
+-- ----------------------------------------------------------
+FluidChangeStationDispenserSetItem = {}
+local FluidChangeStationDispenserSetItem_mt = Class(FluidChangeStationDispenserSetItem, PlaceableConfigurationItem)
+
+function FluidChangeStationDispenserSetItem.new(configName, customMt)
+    return PlaceableConfigurationItem.new(configName, customMt or FluidChangeStationDispenserSetItem_mt)
+end
+
+function FluidChangeStationDispenserSetItem:loadFromXML(xmlFile, baseKey, configKey, baseDirectory, customEnvironment)
+    if not PlaceableConfigurationItem.loadFromXML(self, xmlFile, baseKey, configKey, baseDirectory, customEnvironment) then
+        return false
+    end
+    local requiredAdsFile = xmlFile:getValue(configKey .. "#requiredAdsFile")
+    return requiredAdsFile == nil or getAdsHasFile(requiredAdsFile)
+end
+
+function FluidChangeStationDispenserSetItem.registerXMLPaths(schema, rootPath, configPath)
+    PlaceableConfigurationItem.registerXMLPaths(schema, rootPath, configPath)
+    schema:register(XMLValueType.STRING, configPath .. "#requiredAdsFile", "Only offered when the installed ADS has this file")
+    schema:register(XMLValueType.INT, configPath .. ".vehicle(?)#index", "Entry of fluidChangeStationVehicles to spawn")
+    schema:register(XMLValueType.VECTOR_TRANS, configPath .. ".vehicle(?)#translation", "Spawn position with this option")
+end
+
+local function addConfigType(name, l10nKey, fallbackTitle, itemClass)
     local manager = g_placeableConfigurationManager
     if manager == nil or manager:getConfigurationDescByName(name) ~= nil then
         return
@@ -73,11 +116,12 @@ local function addConfigType(name, l10nKey, fallbackTitle)
         title = g_i18n:getText(l10nKey)
     end
     -- xmlKey nil: placeable.<name>Configurations.<name>Configuration(?)
-    manager:addConfigurationType(name, title, nil, PlaceableConfigurationItem)
+    manager:addConfigurationType(name, title, nil, itemClass or PlaceableConfigurationItem)
 end
 
 function PlaceableFluidChangeStation.initSpecialization()
     addConfigType(PlaceableFluidChangeStation.RAMP_CONFIG, "fcs_config_rampPlacement", "Ramp Placement")
+    addConfigType(PlaceableFluidChangeStation.DISPENSER_CONFIG, "fcs_config_dispenserSet", "Dispensers", FluidChangeStationDispenserSetItem)
 end
 
 function PlaceableFluidChangeStation.registerEventListeners(placeableType)
@@ -106,6 +150,32 @@ function PlaceableFluidChangeStation.registerSavegameXMLPaths(schema, basePath)
     schema:setXMLSpecializationType()
 end
 
+--- Applies the chosen "Dispensers" option: which entries spawn, and where.
+--- Placeables without that configuration spawn every entry.
+local function applyDispenserSet(self, spec)
+    local configName = PlaceableFluidChangeStation.DISPENSER_CONFIG
+    local configId = self.configurations ~= nil and self.configurations[configName] or nil
+    local configItem = ConfigurationUtil.getConfigItemByConfigId(self.configFileName, configName, configId)
+    if configItem == nil then
+        return
+    end
+    for _, entry in ipairs(spec.entries) do
+        entry.isUsed = false
+    end
+    self.xmlFile:iterate(configItem.configKey .. ".vehicle", function(_, key)
+        local entry = spec.entries[self.xmlFile:getValue(key .. "#index", 0)]
+        if entry == nil then
+            Logging.xmlError(self.xmlFile, "%s needs the #index of a fluidChangeStationVehicles entry", key)
+            return
+        end
+        entry.isUsed = true
+        local x, y, z = self.xmlFile:getValue(key .. "#translation")
+        if x ~= nil then
+            entry.translation = {x, y, z}
+        end
+    end)
+end
+
 function PlaceableFluidChangeStation:onLoad(savegame)
     local spec = self[SPEC]
     local xmlFile = self.xmlFile
@@ -128,9 +198,11 @@ function PlaceableFluidChangeStation:onLoad(savegame)
             filename = Utils.getFilename(filename, self.baseDirectory),
             linkNode = xmlFile:getValue(key .. "#linkNode", nil, self.components, self.i3dMappings),
             translation = {xmlFile:getValue(key .. "#translation", "0 0 0")},
-            rotation = {xmlFile:getValue(key .. "#rotation", "0 0 0")}
+            rotation = {xmlFile:getValue(key .. "#rotation", "0 0 0")},
+            isUsed = true
         })
     end)
+    applyDispenserSet(self, spec)
     spec.previews = {}
 end
 
@@ -173,7 +245,7 @@ end
 function PlaceableFluidChangeStation.loadPreviews(self)
     local spec = self[SPEC]
     for _, entry in ipairs(spec.entries) do
-        local vehicleXml = fileExists(entry.filename) and loadXMLFile("fcsPreviewVehicle", entry.filename) or nil
+        local vehicleXml = entry.isUsed and fileExists(entry.filename) and loadXMLFile("fcsPreviewVehicle", entry.filename) or nil
         if vehicleXml ~= nil and vehicleXml ~= 0 then
             local i3dName = getXMLString(vehicleXml, "vehicle.base.filename")
             local fluid = getXMLString(vehicleXml, "vehicle.fluidChangeStationDispenser#fluid")
@@ -299,7 +371,7 @@ function PlaceableFluidChangeStation:onFinalizePlacement()
     end
     for _, entry in ipairs(spec.entries) do
         -- Loaded from a savegame: the vehicle is saved on its own.
-        if entry.uniqueId == nil then
+        if entry.isUsed and entry.uniqueId == nil then
             PlaceableFluidChangeStation.spawnEntry(self, entry)
         end
     end

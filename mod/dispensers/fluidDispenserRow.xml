@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<!-- FS25 placeable: all four stationary ADS fluid dispensers (motor oil, UTTO, hydraulic oil, coolant) in one row,
+<!-- FS25 placeable: three, four or five stationary ADS fluid dispensers in one row (store option "Dispensers"),
      10 cm between frames (frame 0.982 m wide, 1.082 m pitch). An invisible pad collision lets it be sold.
      The dispensers are the vehicles dispensers/dispenser_<fluid>.xml, spawned on the ground by
      scripts/PlaceableFluidChangeStation.lua and locked in place (kinematic, no reset, no pick-up). -->
 <placeable type="fluidChangeStation">
     <storeData>
-        <name>Fluid Dispensing Station (4 Fluids)</name>
+        <name>Fluid Dispensing Station (Multi-Fluid)</name>
         <functions>
-            <function>Four fixed dispensers in one row: motor oil, UTTO, hydraulic oil and coolant, each with its own ADS oil gun. Bring 200 l drums over on an ADS oil dispenser trolley.</function>
+            <function>Fixed dispensers in one row, each with its own ADS oil gun. Bring 200 l drums over on an ADS oil dispenser trolley.</function>
         </functions>
         <image>store/store_fluidDispenserRow.dds</image>
         <price>20000</price>
@@ -55,11 +55,54 @@
         <tipOcclusionUpdateArea startNode="tipOcclusionUpdateArea" endNode="tipOcclusionUpdateAreaEnd"/>
     </tipOcclusionUpdateAreas>
 
+    <!-- Store option "Dispensers", left to right as named. The index is the entry in fluidChangeStationVehicles.
+         The i3d areas fit four dispensers; the other options move them. Gear oil is only offered when the
+         installed ADS has it. -->
+    <dispenserSetConfigurations title="$l10n_fcs_config_dispenserSet">
+        <dispenserSetConfiguration name="$l10n_fcs_dispensers_3" saveId="motorUttoCoolant" price="-5000" dailyUpkeep="-2">
+            <vehicle index="1" translation="-1.082 0 0"/>
+            <vehicle index="2" translation="0 0 0"/>
+            <vehicle index="4" translation="1.082 0 0"/>
+            <objectChange node="clearArea1"              translationActive="-1.96 0 -0.85"/>
+            <objectChange node="levelArea1"              translationActive="-1.96 0 -0.85"/>
+            <objectChange node="testArea1Start"          translationActive="-1.96 0 -0.85"/>
+            <objectChange node="tipOcclusionUpdateArea"  translationActive="-1.96 0 -0.85"/>
+            <objectChange node="clearArea1Width"         translationActive="3.92 0 0"/>
+            <objectChange node="levelArea1Width"         translationActive="3.92 0 0"/>
+            <objectChange node="testArea1End"            translationActive="3.92 2 2.05"/>
+            <objectChange node="tipOcclusionUpdateAreaEnd" translationActive="3.92 0 2.05"/>
+        </dispenserSetConfiguration>
+        <dispenserSetConfiguration name="$l10n_fcs_dispensers_4" saveId="motorUttoCoolantHydraulic" isDefault="true">
+            <vehicle index="1" translation="-1.623 0 0"/>
+            <vehicle index="2" translation="-0.541 0 0"/>
+            <vehicle index="4" translation="0.541 0 0"/>
+            <vehicle index="3" translation="1.623 0 0"/>
+        </dispenserSetConfiguration>
+        <dispenserSetConfiguration name="$l10n_fcs_dispensers_5" saveId="motorUttoCoolantHydraulicGear" price="5000" dailyUpkeep="2" requiredAdsFile="objects/oilBarrel/gearOil.xml">
+            <vehicle index="1" translation="-2.164 0 0"/>
+            <vehicle index="2" translation="-1.082 0 0"/>
+            <vehicle index="4" translation="0 0 0"/>
+            <vehicle index="3" translation="1.082 0 0"/>
+            <vehicle index="5" translation="2.164 0 0"/>
+            <objectChange node="clearArea1"              translationActive="-3.04 0 -0.85"/>
+            <objectChange node="levelArea1"              translationActive="-3.04 0 -0.85"/>
+            <objectChange node="testArea1Start"          translationActive="-3.04 0 -0.85"/>
+            <objectChange node="tipOcclusionUpdateArea"  translationActive="-3.04 0 -0.85"/>
+            <objectChange node="clearArea1Width"         translationActive="6.08 0 0"/>
+            <objectChange node="levelArea1Width"         translationActive="6.08 0 0"/>
+            <objectChange node="testArea1End"            translationActive="6.08 2 2.05"/>
+            <objectChange node="tipOcclusionUpdateAreaEnd" translationActive="6.08 0 2.05"/>
+        </dispenserSetConfiguration>
+    </dispenserSetConfigurations>
+
+    <!-- Savegames refer to these by position: keep the order, add new ones at the end. The positions
+         come from the store option. -->
     <fluidChangeStationVehicles>
-        <vehicle xmlFilename="dispensers/dispenser_motorOil.xml"     translation="-1.623 0 0" rotation="0 0 0"/>
-        <vehicle xmlFilename="dispensers/dispenser_uttoOil.xml"      translation="-0.541 0 0" rotation="0 0 0"/>
-        <vehicle xmlFilename="dispensers/dispenser_hydraulicOil.xml" translation="0.541 0 0"  rotation="0 0 0"/>
-        <vehicle xmlFilename="dispensers/dispenser_coolant.xml"      translation="1.623 0 0"  rotation="0 0 0"/>
+        <vehicle xmlFilename="dispensers/dispenser_motorOil.xml"/>
+        <vehicle xmlFilename="dispensers/dispenser_uttoOil.xml"/>
+        <vehicle xmlFilename="dispensers/dispenser_hydraulicOil.xml"/>
+        <vehicle xmlFilename="dispensers/dispenser_coolant.xml"/>
+        <vehicle xmlFilename="dispensers/dispenser_gearOil.xml"/>
     </fluidChangeStationVehicles>
 
     <i3dMappings>

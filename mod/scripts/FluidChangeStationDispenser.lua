@@ -1,7 +1,7 @@
 -- ==========================================================
 --  FluidChangeStationDispenser
 --  Stationary ADS oil dispenser on the back of the fluid change station.
---  One per fluid (motor oil, UTTO, hydraulic oil, coolant).
+--  One per fluid (motor oil, UTTO, hydraulic oil, coolant, gear oil).
 --
 --  The vehicle type also carries ADS's own adsOilDispenser and
 --  adsServiceMaterial specializations, so the drum, labels, litre display and
@@ -19,7 +19,7 @@
 --  * The drum is ADS's own trolley drum (oilDispenserDrum.i3d, loaded from the
 --    ADS mod), so paint and quality label match the drum on the trolley.
 --
---  Written against ADS 0.13.0.0. Re-check after ADS updates.
+--  Written against ADS 0.13.0.0, checked against 0.13.4.0. Re-check after ADS updates.
 -- ==========================================================
 
 FluidChangeStationDispenser = {}
@@ -166,6 +166,33 @@ local function isConnectionOwner(connection, vehicle)
     return farm == nil or farm.farmId == vehicle:getOwnerFarmId()
 end
 
+--- From ADS 0.13.4.0 a trolley keeps the drum itself (label, paint, tape) apart
+--- from its litres, and an emptied drum stays on it. Puts the source's drum on the
+--- target before the fluid arrives. The returned function finishes the move: the
+--- source gets the target's empty drum, if there was one, or the target gets its
+--- own back when the fluid did not move. Older ADS versions have no drum state.
+local function swapDrums(source, target)
+    local pallets, dispenser = getAds("ADS_BarrelPallet"), getAds("ADS_OilDispenser")
+    local sourceSpec, targetSpec = source[ADS_DISPENSER_SPEC], target[ADS_DISPENSER_SPEC]
+    if sourceSpec.drum == nil or targetSpec.drum == nil or pallets == nil or pallets.assignDrum == nil then
+        return function() end
+    end
+    local function setDrum(vehicle, spec, drum)
+        pallets.assignDrum(spec.drum, drum)
+        vehicle:raiseDirtyFlags(spec.dirtyFlag)
+        dispenser.updateBarrel(vehicle)
+    end
+    local moved, returned = pallets.copyDrum(sourceSpec.drum), pallets.copyDrum(targetSpec.drum)
+    setDrum(target, targetSpec, moved)
+    return function(isMoved)
+        if isMoved then
+            setDrum(source, sourceSpec, returned)
+        else
+            setDrum(target, targetSpec, returned)
+        end
+    end
+end
+
 --- Server: moves the whole drum between station and trolley.
 function FluidChangeStationDispenser.transferServer(station, trolley, connection)
     if not isStation(station) or not isTrolley(trolley) then return false end
@@ -182,6 +209,7 @@ function FluidChangeStationDispenser.transferServer(station, trolley, connection
     end
     local fillType, liters, sourceUnit = getDrum(source)
     local targetUnit = getDrumUnit(target)
+    local finishDrumSwap = swapDrums(source, target)
     local added = target:addFillUnitFillLevel(target:getOwnerFarmId(), targetUnit, liters, fillType, ToolType.UNDEFINED, nil)
     if added ~= nil and added > 0 then
         local serviceMaterial = getAds("ADS_ServiceMaterial")
@@ -189,8 +217,10 @@ function FluidChangeStationDispenser.transferServer(station, trolley, connection
             serviceMaterial.transferCost(source, target, added, liters)
         end
         source:addFillUnitFillLevel(source:getOwnerFarmId(), sourceUnit, -added, fillType, ToolType.UNDEFINED, nil)
+        finishDrumSwap(true)
         return true
     end
+    finishDrumSwap(false)
     return false
 end
 
@@ -254,6 +284,17 @@ local function installHooks()
         end
     end
 
+    -- ADS 0.13.4.0 also moves drums by hand and onto the ground. Not from a station.
+    for _, name in ipairs({"canTakeTrolleyDrum", "canPlaceOnTrolley", "canChooseGround"}) do
+        local orig = barrels[name]
+        if orig ~= nil then
+            barrels[name] = function(trolley, ...)
+                if isStation(trolley) then return nil end
+                return orig(trolley, ...)
+            end
+        end
+    end
+
     -- While the player pushes the trolley, ADS pairs it with the nearest
     -- barrel pallet and offers R at the handle. Stations join that pairing
     -- (with their own mode numbers) when no pallet is in range.
@@ -265,9 +306,9 @@ local function installHooks()
     local origFindDriver = barrels.findDriverCandidate
     if origFindDriver ~= nil then
         barrels.findDriverCandidate = function(trolley, ...)
-            local pallet, mode = origFindDriver(trolley, ...)
+            local pallet, mode, place = origFindDriver(trolley, ...)    -- place: from ADS 0.13.4.0
             if pallet ~= nil or not isTrolley(trolley) then
-                return pallet, mode
+                return pallet, mode, place
             end
             local best, bestMode, bestDist = nil, nil, math.huge
             for station in pairs(FluidChangeStationDispenser.stations) do
@@ -306,6 +347,18 @@ local function installHooks()
                 return liters
             end
             return origLiters(pallet, trolley, mode, ...)
+        end
+    end
+
+    -- ADS 0.13.4.0 asks for the fluid as well (replaces getDriverTransferLiters)
+    local origContents = barrels.getTransferContents
+    if origContents ~= nil then
+        barrels.getTransferContents = function(pallet, trolley, mode, ...)
+            if isStationMode(mode) then
+                local fillType, liters = getDrum(mode == DRIVER_MODE_BASE + MODE_TO_STATION and trolley or pallet)
+                return liters >= EPSILON and fillType or nil, liters
+            end
+            return origContents(pallet, trolley, mode, ...)
         end
     end
 
@@ -379,7 +432,8 @@ local HOSE_COLORS = {
     motor_oil = {0.02122, 0.02624, 0.02519},
     transmission_oil = {0.3467, 0.02416, 0.01681},
     hydraulic_oil = {0.43966, 0.46778, 0.50289},
-    coolant = {0.0319, 0.19462, 0.43966}
+    coolant = {0.0319, 0.19462, 0.43966},
+    gear_oil = {0.035, 0.36, 0.285}
 }
 -- Set per hose piece by ADS_Cables, so they have to survive the material change.
 local HOSE_SHADER_PARAMETERS = {"lengthAndDiameter", "uvScale", "offsetUV", "cv0", "cv1", "cv2", "cv3", "cv4"}
@@ -470,7 +524,7 @@ end
 function FluidChangeStationDispenser.initSpecialization()
     local schema = Vehicle.xmlSchema
     schema:setXMLSpecializationType("FluidChangeStationDispenser")
-    schema:register(XMLValueType.STRING, "vehicle.fluidChangeStationDispenser#fluid", "motor_oil | transmission_oil | hydraulic_oil | coolant")
+    schema:register(XMLValueType.STRING, "vehicle.fluidChangeStationDispenser#fluid", "motor_oil | transmission_oil | hydraulic_oil | coolant | gear_oil")
     schema:register(XMLValueType.NODE_INDEX, "vehicle.fluidChangeStationDispenser#signs", "Parent of sign_<fluid> shapes")
     schema:setXMLSpecializationType()
 end

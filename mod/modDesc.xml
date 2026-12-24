@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <modDesc descVersion="114">
     <author>James</author>
-    <version>0.1.0.3</version>
+    <version>0.1.0.4</version>
     <title>
         <en>Fluid Service Stations (ADS)</en>
     </title>
@@ -15,7 +15,7 @@ Fluid Drain Station (40,000): the drive-over pan and sump unit only.
 Fluid Drain Pit (40,000): the pan sunk into the ground so the grate sits at ground level, with the sump unit beside it.
 
 Fluid Dispensing Station (5,000 each): one fixed dispenser for motor oil, UTTO, hydraulic oil or coolant.
-Fluid Dispensing Station (4 Fluids) (20,000): all four dispensers in one row, 10 cm apart.
+Fluid Dispensing Station (Multi-Fluid) (15,000 to 25,000): three, four or five dispensers in one row, 10 cm apart. Choose the set under Dispensers when buying it. The set with gear oil is only offered when the installed ADS version has gear oil.
 
 The pans catch oil and coolant drained with ADS. Empty them into an ADS waste drum with the oil gun on the sump unit. To fill a dispenser, park an ADS oil dispenser trolley carrying a 200 l drum next to it and use the trolley handle. Each dispenser has its own ADS oil gun.
 
@@ -24,6 +24,9 @@ Ramp Placement (Fluid Service Station and Fluid Drain Station): Both, Left Only 
 Requires FS25_AdvancedDamageSystem.
 
 Changelog
+0.1.0.4
+- New: Dispensers option for the dispenser row (was "4 Fluids"): Motor-UTTO-Coolant, Motor-UTTO-Coolant-Hydraulic, or all of those plus gear oil if the installed ADS version has it. Rows that are already placed stay as they are.
+- Moving drums between trolley and dispenser works with ADS 0.13.4.0.
 0.1.0.3
 - New: every dispenser has a hose reel in the colour of its fluid, and the hose to the oil gun matches it.
 0.1.0.2
@@ -85,6 +88,10 @@ Changelog
         <text name="fcs_ramps_both"><en>Both</en><de>Beide</de></text>
         <text name="fcs_ramps_leftOnly"><en>Left Only</en><de>Nur links</de></text>
         <text name="fcs_ramps_rightOnly"><en>Right Only</en><de>Nur rechts</de></text>
+        <text name="fcs_config_dispenserSet"><en>Dispensers</en><de>Zapfstationen</de></text>
+        <text name="fcs_dispensers_3"><en>Motor-UTTO-Coolant</en><de>Motoröl-UTTO-Kühlmittel</de></text>
+        <text name="fcs_dispensers_4"><en>Motor-UTTO-Coolant-Hydraulic</en><de>Motoröl-UTTO-Kühlmittel-Hydrauliköl</de></text>
+        <text name="fcs_dispensers_5"><en>Motor-UTTO-Coolant-Hydraulic-Gear Oil</en><de>Motoröl-UTTO-Kühlmittel-Hydrauliköl-Getriebeöl</de></text>
     </l10n>
 
     <storeItems>
@@ -103,5 +110,6 @@ Changelog
         <storeItem xmlFilename="dispensers/dispenser_uttoOil.xml"/>
         <storeItem xmlFilename="dispensers/dispenser_hydraulicOil.xml"/>
         <storeItem xmlFilename="dispensers/dispenser_coolant.xml"/>
+        <storeItem xmlFilename="dispensers/dispenser_gearOil.xml"/>
     </storeItems>
 </modDesc>
