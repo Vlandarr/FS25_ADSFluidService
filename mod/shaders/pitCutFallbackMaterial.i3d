@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!-- Like pitCutMaterials.i3d, for floors whose shader has no cut version. A file of its own, so it is
+     only loaded for a building that needs it. The mesh is the same placeholder. -->
+<i3D name="pitCutFallbackMaterial" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Files>
+    <File fileId="1" filename="pitCutFallbackShader.xml"/>
+    <File fileId="2" filename="$data/shared/white_diffuse.dds"/>
+    <File fileId="3" filename="$data/shared/default_normal.dds"/>
+  </Files>
+  <Materials>
+    <Material name="fcs_pitCutFallback" materialId="1" customShaderId="1" customShaderVariation="fallback_pitCut">
+      <Texture fileId="2"/>
+      <Normalmap fileId="3"/>
+      <Glossmap fileId="2"/>
+    </Material>
+  </Materials>
+  <Shapes externalShapesFile="../fluidDrainPitSump.i3d.shapes"/>
+  <Scene>
+    <Shape name="fallback_pitCut" nodeId="1" shapeId="5" materialIds="1" nonRenderable="true"/>
+  </Scene>
+</i3D>

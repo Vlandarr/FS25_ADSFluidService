@@ -6,13 +6,15 @@
 --  Instead the building's own meshes get a copy of the game's buildingShader
 --  (shaders/pitCutBuildingShader.xml) that leaves out the pixels inside the
 --  pit's outline. The floor keeps its collision; the grate is level with it.
+--  A floor drawn with another shader gets a plain material with its textures
+--  and the same cut instead (shaders/pitCutFallbackShader.xml).
 --
 --  XML: placeable.indoorPit
 --    #halfSize   half length (x) and half width (z) of the apron
 --    #apronTop   height of the apron's surface above the station root
 --
 --  * A pit counts as indoors when the whole apron lies in one indoor area of a
---    building with a flat floor and at least one mesh drawn with buildingShader.
+--    building with a flat floor and at least one mesh that can be cut.
 --    Everywhere else it is placed like before.
 --  * Indoors: walls and other things in the way still block it, the building's
 --    own floor and triggers do not. The apron is set level with the floor, and
@@ -28,6 +30,7 @@ PitFloorCut = {}
 local MOD_DIR = g_currentModDirectory
 local SPEC = "spec_" .. g_currentModName .. ".pitFloorCut"
 local MATERIAL_FILE = "shaders/pitCutMaterials.i3d"
+local FALLBACK_FILE = "shaders/pitCutFallbackMaterial.i3d"
 
 local APRON_ABOVE_FLOOR = 0.006     -- floor collisions sit a few mm below the visible floor
 local PREVIEW_ABOVE_FLOOR = 0.03    -- while placing, the floor is not cut yet
@@ -42,6 +45,11 @@ local HOST_SEARCH_TIME = 60000      -- ms, buildings may load after the pit
 
 -- buildingShader variation of the building -> child of pitCutMaterials.i3d
 local MATERIAL_INDEX = {[""] = 0, colorScale = 1, customParallax = 2, colorScale_customParallax = 3}
+local FALLBACK_INDEX = -1          -- instead: the only child of pitCutFallbackMaterial.i3d
+-- Never a floor, although some lie on one: these would lose their transparency or their light.
+local NO_FLOOR = {"decal", "glow", "glass", "window", "billboard", "snow", "flagshader", "oceanshader", "foliage", "effect", "emissive"}
+local SLAB_CENTRE = 0.3             -- flat floor mesh: its middle is this close to the floor's height
+local SLAB_RADIUS = 2
 local SHADER_PARAMETERS = {
     "dirtMossSmoothness", "dirtMossMix", "dirtMossTint", "placeableColorScale", "snowScale", "wetnessScale",
     "porosityBySmoothness", "checkUV1WetnessSnow", "colorScale0", "colorScale1", "colorScale2", "colorScale3",
@@ -49,7 +57,8 @@ local SHADER_PARAMETERS = {
 }
 
 local cutShapes = {}                -- building shape with a cut material -> pit, or false
-local materialRoot, materialRequestId = nil, nil
+local cutMaterials = {}             -- the same shapes -> indices of their materials that can be cut
+local materialFiles = {}            -- loaded i3d file -> {root, requestId}
 
 -- ----------------------------------------------------------
 --  Building the pit stands in
@@ -98,15 +107,17 @@ end
 local floorRay = {}
 function floorRay:onFloorHit(nodeId, x, y, z, distance)
     if g_currentMission:getNodeObject(nodeId) == self.placeable and (self.y == nil or y > self.y) then
-        self.y = y
+        self.y, self.node = y, nodeId
     end
     return true
 end
 
+--- Height of the floor, and the nodes the floor consists of there.
 local function getFloorHeight(placeable, points)
     local _, rootY, _ = getWorldTranslation(placeable.rootNode)
     local mask = CollisionFlag.BUILDING + CollisionFlag.STATIC_OBJECT
     local lowest, highest
+    local nodes = {}
     for _, p in ipairs(points) do
         floorRay.placeable, floorRay.y = placeable, nil
         raycastAll(p[1], rootY + MAX_FLOOR_HEIGHT, p[2], 0, -1, 0, MAX_FLOOR_HEIGHT + 1, "onFloorHit", floorRay, mask)
@@ -115,12 +126,13 @@ local function getFloorHeight(placeable, points)
         if y == nil then
             return nil
         end
+        nodes[floorRay.node] = true
         lowest, highest = math.min(lowest or y, y), math.max(highest or y, y)
     end
     if highest - lowest > MAX_FLOOR_STEP then
         return nil
     end
-    return highest
+    return highest, nodes
 end
 
 --- A material without a texture reports a generated one that cannot be loaded again.
@@ -128,12 +140,21 @@ local function getIsTextureFile(filename)
     return filename ~= nil and filename ~= "" and not filename:find("gen_singleColorTexture", 1, true)
 end
 
---- Index of the cut material for this shape, nil if its floor cannot be cut.
-local function getMaterialIndex(node)
-    if not getHasClassId(node, ClassIds.SHAPE) or getIsNonRenderable(node) then
+--- Color of such a generated texture (0..1), nil for a real one.
+local function getGeneratedColor(filename)
+    local number = filename ~= nil and tonumber(filename:match("gen_singleColorTexture_%d+_(%d+)")) or nil
+    if number == nil then
         return nil
     end
-    local material = getMaterial(node, 0)
+    local function byte(index)
+        return math.floor(number / 256 ^ index) % 256 / 255
+    end
+    return byte(0), byte(1), byte(2), byte(3)
+end
+
+--- Index of the cut version of this material, nil if there is none.
+local function getMaterialIndex(node, slot)
+    local material = getMaterial(node, slot)
     if material == nil or material == 0 then
         return nil
     end
@@ -145,6 +166,31 @@ local function getMaterialIndex(node)
     return MATERIAL_INDEX[getMaterialCustomShaderVariation(material) or ""]
 end
 
+local function getCanBeFloor(node, slot)
+    local material = getMaterial(node, slot)
+    if material == nil or material == 0 then
+        return false
+    end
+    local diffuse = getMaterialDiffuseMapFilename(material) or ""
+    local _, _, _, alpha = getGeneratedColor(diffuse)
+    if alpha ~= nil and alpha < 0.99 then
+        return false
+    end
+    for _, text in ipairs({getName(node), getMaterialCustomShaderFilename(material) or "", diffuse}) do
+        text = (text:match("[^/\\]*$") or text):lower()
+        for _, word in ipairs(NO_FLOOR) do
+            if text:find(word, 1, true) then
+                return false
+            end
+        end
+    end
+    return true
+end
+
+local function getIsVisibleShape(node)
+    return getHasClassId(node, ClassIds.SHAPE) and not getIsNonRenderable(node)
+end
+
 --- Whether this shape already has a cut material. Forgets node ids that belong
 --- to another shape by now, because the building was sold in the meantime.
 local function getIsCutShape(node)
@@ -154,22 +200,79 @@ local function getIsCutShape(node)
     if getHasClassId(node, ClassIds.SHAPE) and getHasShaderParameter(node, "pitCutBox") then
         return true
     end
-    cutShapes[node] = nil
+    cutShapes[node], cutMaterials[node] = nil, nil
     return false
 end
 
-local function collectShapes(node, shapes)
-    if getIsCutShape(node) or getMaterialIndex(node) ~= nil then
+local function collectVisibleShapes(node, shapes)
+    if getIsVisibleShape(node) then
         table.insert(shapes, node)
     end
     for i = 0, getNumOfChildren(node) - 1 do
-        collectShapes(getChildAt(node, i), shapes)
+        collectVisibleShapes(getChildAt(node, i), shapes)
+    end
+    return shapes
+end
+
+--- Whether the mesh can reach the floor at all points (isWhole), or at one of them and is flat.
+local function getReachesFloor(node, floor)
+    local x, y, z, radius = getShapeWorldBoundingSphere(node)
+    local numPoints = 0
+    for _, p in ipairs(floor.points) do
+        if (p[1] - x) ^ 2 + (floor.y - y) ^ 2 + (p[2] - z) ^ 2 <= radius ^ 2 then
+            numPoints = numPoints + 1
+        end
+    end
+    local isSlab = numPoints > 0 and radius >= SLAB_RADIUS and math.abs(floor.y - y) <= SLAB_CENTRE
+    return numPoints == #floor.points, isSlab
+end
+
+--- Shapes of the building to cut: node -> {material slot -> index of the cut material}.
+--- Everything drawn with buildingShader is cut, which changes nothing outside the pit. The
+--- fallback can look different, so it is only for what has to be the floor: the mesh the pit
+--- stands on, flat meshes at its height, or if neither is known every mesh that reaches there.
+--- isProbe: stop at the first shape that can be cut.
+local function collectShapes(building, floor, isProbe)
+    local shapes, others = {}, {}
+    local isFloorKnown = false
+    for _, node in ipairs(collectVisibleShapes(building.rootNode, {})) do
+        if isProbe and next(shapes) ~= nil then
+            return shapes
+        elseif getIsCutShape(node) then
+            shapes[node] = {}
+            isFloorKnown = true
+        else
+            local slots, open = {}, {}
+            local isWhole, isSlab = getReachesFloor(node, floor)
+            isSlab = isSlab or floor.nodes[node] == true
+            for slot = 0, getNumOfMaterials(node) - 1 do
+                slots[slot] = getMaterialIndex(node, slot)
+                if slots[slot] == nil and (isWhole or isSlab) and getCanBeFloor(node, slot) then
+                    table.insert(open, slot)
+                end
+            end
+            if next(slots) ~= nil then
+                shapes[node] = slots
+            end
+            if #open > 0 then
+                table.insert(others, {node = node, open = open, slots = slots, isFloor = isSlab})
+            end
+            isFloorKnown = isFloorKnown or (isSlab and (#open > 0 or next(slots) ~= nil)) or (isWhole and next(slots) ~= nil)
+        end
+    end
+    for _, other in ipairs(others) do
+        if other.isFloor or not isFloorKnown then
+            for _, slot in ipairs(other.open) do
+                other.slots[slot] = FALLBACK_INDEX
+            end
+            shapes[other.node] = other.slots
+        end
     end
     return shapes
 end
 
 --- One pit per building: its meshes have room for one cut (see make_pit_cut_shader.py).
-local function getCanBeCut(self, placeable)
+local function getCanBeCut(self, placeable, floor)
     for _, other in ipairs(g_currentMission.placeableSystem.placeables) do
         local spec = other[SPEC]
         if other ~= self and spec ~= nil and spec.isIndoor and not other.markedForDeletion then
@@ -179,23 +282,24 @@ local function getCanBeCut(self, placeable)
             end
         end
     end
-    return #collectShapes(placeable.rootNode, {}) > 0
+    return next(collectShapes(placeable, floor, true)) ~= nil
 end
 
---- Building around the apron at this position, and the height of its floor.
+--- Building around the apron at this position, the height of its floor, and the floor itself.
 local function findBuilding(self, x, z, rotY)
     local spec = self[SPEC]
     local points = getApronPoints(spec, x, z, rotY)
     for _, placeable in ipairs(g_currentMission.placeableSystem.placeables) do
         if placeable ~= self and placeable.rootNode ~= nil and not placeable.markedForDeletion
             and getHasIndoorAreaFor(placeable, points) then
-            local floorY = getFloorHeight(placeable, points)
-            if floorY ~= nil and getCanBeCut(self, placeable) then
-                return placeable, floorY
+            local floorY, nodes = getFloorHeight(placeable, points)
+            local floor = {y = floorY, nodes = nodes, points = points}
+            if floorY ~= nil and getCanBeCut(self, placeable, floor) then
+                return placeable, floorY, floor
             end
         end
     end
-    return nil, nil
+    return nil, nil, nil
 end
 
 local function getRootPose(self)
@@ -208,20 +312,77 @@ end
 --  Cutting the floor
 -- ----------------------------------------------------------
 local function getCutMaterial(index)
-    if materialRoot == nil then
-        local root, requestId = g_i3DManager:loadSharedI3DFile(MOD_DIR .. MATERIAL_FILE, false, false)
+    local filename = index == FALLBACK_INDEX and FALLBACK_FILE or MATERIAL_FILE
+    local file = materialFiles[filename]
+    if file == nil then
+        local root, requestId = g_i3DManager:loadSharedI3DFile(MOD_DIR .. filename, false, false)
         if root == nil or root == 0 then
-            Logging.warning("PitFloorCut: could not load '%s', the building floor stays closed", MATERIAL_FILE)
+            Logging.warning("PitFloorCut: could not load '%s', the building floor stays closed", filename)
             return nil
         end
-        materialRoot, materialRequestId = root, requestId
+        file = {root = root, requestId = requestId}
+        materialFiles[filename] = file
     end
-    return getMaterial(getChildAt(materialRoot, index), 0)
+    return getMaterial(getChildAt(file.root, math.max(index, 0)), 0)
 end
 
-local function replaceMaterial(node)
-    local original = getMaterial(node, 0)
-    local material = getCutMaterial(getMaterialIndex(node))
+--- Plain material with the textures and colors of one whose shader has no cut version.
+local function setFallbackMaterial(node, slot)
+    local original, material = getMaterial(node, slot), getCutMaterial(FALLBACK_INDEX)
+    if material == nil then
+        return false
+    end
+    local shader = getMaterialCustomShaderFilename(original) or ""
+    local diffuse, normal = getMaterialDiffuseMapFilename(original), getMaterialNormalMapFilename(original)
+    local gloss = getMaterialGlossMapFilename(original)
+    local red, green, blue = getGeneratedColor(diffuse)
+    local tint = {red or 1, green or 1, blue or 1}
+    local smoothness, occlusion, metalness = getGeneratedColor(gloss)
+    local shine = {smoothness or 1, occlusion or 1, metalness or 1}
+    if not getIsTextureFile(gloss) and smoothness == nil then
+        shine = {0.2, 1, 0}
+    end
+
+    if shader:find("/vehicleShader.xml", 1, true) then
+        -- its surface comes from the detail textures, the gloss texture holds masks
+        local r, g, b = getShaderParameter(node, "colorScale", slot)
+        tint = {tint[1] * r, tint[2] * g, tint[3] * b}
+        shine = {getShaderParameter(node, "smoothnessScale", slot), 1, (getShaderParameter(node, "metalnessScale", slot))}
+        if not getIsTextureFile(diffuse) then
+            diffuse = getMaterialCustomMapFilename(original, "detailDiffuse")
+        end
+        if not getIsTextureFile(normal) then
+            normal = getMaterialCustomMapFilename(original, "detailNormal")
+        end
+        gloss = getMaterialCustomMapFilename(original, "detailSpecular")
+    elseif (getMaterialCustomShaderVariation(original) or ""):find("colorScale", 1, true) and not getIsTextureFile(diffuse)
+        and shader:find("/buildingShader.xml", 1, true) then
+        local r, g, b = getShaderParameter(node, "colorScale0", slot)
+        tint = {tint[1] * r, tint[2] * g, tint[3] * b}
+    end
+
+    if getIsTextureFile(diffuse) then
+        material = setMaterialDiffuseMapFromFile(material, diffuse, true, true, false)
+    end
+    if getIsTextureFile(normal) then
+        material = setMaterialNormalMapFromFile(material, normal, true, false, false)
+    end
+    if getIsTextureFile(gloss) then
+        material = setMaterialGlossMapFromFile(material, gloss, true, false, false)
+    end
+    setMaterial(node, material, slot)
+    setShaderParameter(node, "pitTint", tint[1], tint[2], tint[3], 1, false, slot)
+    setShaderParameter(node, "pitGloss", shine[1], shine[2], shine[3], 1, false, slot)
+    Logging.info("PitFloorCut: plain material for '%s' (%s)", getName(node), shader ~= "" and shader or "no shader")
+    return true
+end
+
+local function replaceMaterial(node, slot, index)
+    if index == FALLBACK_INDEX then
+        return setFallbackMaterial(node, slot)
+    end
+    local original = getMaterial(node, slot)
+    local material = getCutMaterial(index)
     if material == nil then
         return false
     end
@@ -246,12 +407,12 @@ local function replaceMaterial(node)
     local values = {}
     for _, name in ipairs(SHADER_PARAMETERS) do
         if getHasShaderParameter(node, name) then
-            values[name] = {getShaderParameter(node, name)}
+            values[name] = {getShaderParameter(node, name, slot)}
         end
     end
-    setMaterial(node, material, 0)
+    setMaterial(node, material, slot)
     for name, v in pairs(values) do
-        setShaderParameter(node, name, v[1], v[2], v[3], v[4], false)
+        setShaderParameter(node, name, v[1], v[2], v[3], v[4], false, slot)
     end
     return true
 end
@@ -281,7 +442,9 @@ end
 
 local function setCut(node, cut)
     if cut == nil then
-        setShaderParameter(node, "pitCutPos", 0, 0, 0, 0, false)
+        for _, slot in ipairs(cutMaterials[node]) do
+            setShaderParameter(node, "pitCutPos", 0, 0, 0, 0, false, slot)
+        end
         return
     end
     -- The shader compares in mesh space, which does not depend on the camera. The mesh may be
@@ -293,19 +456,29 @@ local function setCut(node, cut)
     local lengthA, lengthB = math.sqrt(ax * ax + ay * ay + az * az), math.sqrt(bx * bx + by * by + bz * bz)
     local lengthC = math.sqrt(cx * cx + cy * cy + cz * cz)
     local qx, qy, qz = getQuaternion(ax / lengthA, ay / lengthA, az / lengthA, bx / lengthB, by / lengthB, bz / lengthB)
-    setShaderParameter(node, "pitCutPos", x, y, z, cut.halfX * lengthA, false)
-    setShaderParameter(node, "pitCutBox", qx, qy, qz, cut.halfZ * lengthC, false)
+    for _, slot in ipairs(cutMaterials[node]) do
+        setShaderParameter(node, "pitCutPos", x, y, z, cut.halfX * lengthA, false, slot)
+        setShaderParameter(node, "pitCutBox", qx, qy, qz, cut.halfZ * lengthC, false, slot)
+    end
 end
 
-local function cutFloor(self, building, floorY)
+local function cutFloor(self, building, floor)
     local spec = self[SPEC]
     local x, _, z = getWorldTranslation(self.rootNode)
     local dirX, _, dirZ = localDirectionToWorld(self.rootNode, 1, 0, 0)
-    local cut = {x = x, y = floorY, z = z, dirX = dirX, dirZ = dirZ, halfX = spec.halfX - CUT_INSET, halfZ = spec.halfZ - CUT_INSET}
+    local cut = {x = x, y = floor.y, z = z, dirX = dirX, dirZ = dirZ, halfX = spec.halfX - CUT_INSET, halfZ = spec.halfZ - CUT_INSET}
     spec.cutNodes = {}
-    for _, node in ipairs(collectShapes(building.rootNode, {})) do
-        if cutShapes[node] == nil and replaceMaterial(node) then
-            cutShapes[node] = false
+    for node, slots in pairs(collectShapes(building, floor)) do
+        if cutShapes[node] == nil then
+            local replaced = {}
+            for slot, index in pairs(slots) do
+                if replaceMaterial(node, slot, index) then
+                    table.insert(replaced, slot)
+                end
+            end
+            if #replaced > 0 then
+                cutShapes[node], cutMaterials[node] = false, replaced
+            end
         end
         if cutShapes[node] == false then
             cutShapes[node] = self
@@ -326,7 +499,7 @@ local function closeFloor(self, buildingIsGone)
     local spec = self[SPEC]
     for _, node in ipairs(spec.cutNodes or {}) do
         if buildingIsGone or not entityExists(node) then
-            cutShapes[node] = nil
+            cutShapes[node], cutMaterials[node] = nil, nil
         elseif cutShapes[node] == self then
             cutShapes[node] = false
             setCut(node, nil)
@@ -334,14 +507,16 @@ local function closeFloor(self, buildingIsGone)
     end
     spec.cutNodes, spec.building = nil, nil
     if g_currentMission.isExitingGame then
-        cutShapes = {}
+        cutShapes, cutMaterials = {}, {}
     end
-    if next(cutShapes) == nil and materialRoot ~= nil then
-        if entityExists(materialRoot) then
-            delete(materialRoot)
+    if next(cutShapes) == nil then
+        for _, file in pairs(materialFiles) do
+            if entityExists(file.root) then
+                delete(file.root)
+            end
+            g_i3DManager:releaseSharedI3DFile(file.requestId)
         end
-        g_i3DManager:releaseSharedI3DFile(materialRequestId)
-        materialRoot, materialRequestId = nil, nil
+        materialFiles = {}
     end
 end
 
@@ -359,9 +534,9 @@ local function startCut(self)
         end
         self.wait = 500
         local x, _, z, rotY = getRootPose(self.pit)
-        local building, floorY = findBuilding(self.pit, x, z, rotY)
+        local building, _, floor = findBuilding(self.pit, x, z, rotY)
         if building ~= nil then
-            cutFloor(self.pit, building, floorY)
+            cutFloor(self.pit, building, floor)
         elseif self.timeLeft > 0 then
             return
         else

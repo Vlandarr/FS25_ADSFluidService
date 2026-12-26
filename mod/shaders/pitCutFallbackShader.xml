@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plain material that leaves out the pixels inside one box, for building floors whose own shader
+     PitFloorCut.lua has no cut version of. It draws the diffuse, normal and gloss texture with a
+     tint and nothing else: no dirt, snow or wetness. The box works like in pitCutBuildingShader.xml. -->
+<CustomShader version="5">
+    <Parameters>
+        <Parameter name="pitCutPos" target="pitCutPos" type="float4" group="base" defaultValue="0 0 0 0" minValue="-10000 -10000 -10000 -10000" maxValue="10000 10000 10000 10000" description="XYZ - centre in mesh space, W - half length; 0 = off"/>
+        <Parameter name="pitCutBox" target="pitCutBox" type="float4" group="base" defaultValue="0 0 0 0" minValue="-10000 -10000 -10000 -10000" maxValue="10000 10000 10000 10000" description="XYZ - rotation in mesh space (quaternion without w), W - half width"/>
+        <Parameter name="pitTint" target="pitTint" type="float4" group="base" defaultValue="1 1 1 1" minValue="0 0 0 0" maxValue="10 10 10 10" description="XYZ - multiplies the diffuse texture"/>
+        <Parameter name="pitGloss" target="pitGloss" type="float4" group="base" defaultValue="1 1 1 1" minValue="0 0 0 0" maxValue="10 10 10 10" description="XYZ - multiplies smoothness, ambient occlusion and metalness of the gloss texture"/>
+    </Parameters>
+    <UvUsages>
+        <UvUsage textureName="baseMap"   uvType="uv0" uvScale="1.0"/>
+        <UvUsage textureName="normalMap" uvType="uv0" uvScale="1.0"/>
+        <UvUsage textureName="glossMap"  uvType="uv0" uvScale="1.0"/>
+    </UvUsages>
+    <Textures/>
+    <VertexAttributes/>
+    <Variations>
+        <Variation name="fallback_pitCut" groups="base">
+<![CDATA[
+    #define ALPHA_TESTED
+]]>
+        </Variation>
+    </Variations>
+    <LodLevel startDistance="0">
+        <CodeInjections>
+            <CodeInjection position="OBJECT_PARAMETERS">
+<![CDATA[
+    float4 pitCutPos;
+    float4 pitCutBox;
+    float4 pitTint;
+    float4 pitGloss;
+]]>
+            </CodeInjection>
+            <CodeInjection position="VS_OUTPUT">
+<![CDATA[
+    float3 localPosition : TEXCOORDn;
+]]>
+            </CodeInjection>
+            <CodeInjection position="POST_SET_TEXCOORDS_VS">
+<![CDATA[
+    Out.localPosition = In.position.xyz;
+]]>
+            </CodeInjection>
+            <CodeInjection position="POST_DIFFUSE_COLOR_FS">
+<![CDATA[
+#if defined(ALBEDO_MAP)
+    diffuseColor.rgb *= object.pitTint.rgb;
+#endif
+]]>
+            </CodeInjection>
+            <CodeInjection position="POST_GLOSS_COLOR_FS">
+<![CDATA[
+#if defined(GLOSS_MAP)
+    roughness = 1.0 - saturate(pbrMapValues.x * object.pitGloss.x);
+    bakedAO   = saturate(pbrMapValues.y * object.pitGloss.y);
+    metalness = saturate(pbrMapValues.z * object.pitGloss.z);
+#endif
+]]>
+            </CodeInjection>
+            <CodeInjection position="ALPHA_FS">
+<![CDATA[
+    {
+        float3 mCutOffset = In.vs.localPosition.xyz - object.pitCutPos.xyz;
+        float3 mCutAxis = object.pitCutBox.xyz;
+        float mCutW = sqrt(max(0.0, 1.0 - dot(mCutAxis, mCutAxis)));
+        float3 mCutTurn = 2.0 * cross(mCutOffset, mCutAxis);
+        float3 mInBox = abs(mCutOffset + mCutW * mCutTurn + cross(mCutTurn, mCutAxis));
+        bool mIsCut = mInBox.x < object.pitCutPos.w && mInBox.y < 0.28 && mInBox.z < object.pitCutBox.w;
+        alpha = mIsCut ? 0.0 : 1.0;
+    }
+]]>
+            </CodeInjection>
+        </CodeInjections>
+    </LodLevel>
+</CustomShader>
