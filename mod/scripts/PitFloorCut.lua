@@ -57,7 +57,7 @@ local SHADER_PARAMETERS = {
 }
 
 local cutShapes = {}                -- building shape with a cut material -> pit, or false
-local cutMaterials = {}             -- the same shapes -> indices of their materials that can be cut
+local cutMaterials = {}             -- the same shapes -> {material slot -> index of the cut material}
 local materialFiles = {}            -- loaded i3d file -> {root, requestId}
 
 -- ----------------------------------------------------------
@@ -152,6 +152,29 @@ local function getGeneratedColor(filename)
     return byte(0), byte(1), byte(2), byte(3)
 end
 
+--- World vectors of the mesh's x, y and z axis. Their length is the mesh's scale.
+local function getMeshAxes(node)
+    local x0, y0, z0 = localToWorld(node, 0, 0, 0)
+    local axes = {}
+    for i, a in ipairs({{1, 0, 0}, {0, 1, 0}, {0, 0, 1}}) do
+        local x, y, z = localToWorld(node, a[1], a[2], a[3])
+        axes[i] = {x - x0, y - y0, z - z0}
+    end
+    return axes
+end
+
+local function getLength(v)
+    return math.sqrt(v[1] ^ 2 + v[2] ^ 2 + v[3] ^ 2)
+end
+
+--- The box in pitCutBuildingShader has a fixed height and right angles, so a stretched
+--- mesh or one with a very different scale needs the fallback.
+local function getIsStretched(node)
+    local axes = getMeshAxes(node)
+    local a, b, c = getLength(axes[1]), getLength(axes[2]), getLength(axes[3])
+    return math.min(a, b, c) < 0.87 or math.max(a, b, c) > 1.3 or math.max(a, b, c) > 1.02 * math.min(a, b, c)
+end
+
 --- Index of the cut version of this material, nil if there is none.
 local function getMaterialIndex(node, slot)
     local material = getMaterial(node, slot)
@@ -163,7 +186,8 @@ local function getMaterialIndex(node, slot)
         or not getIsTextureFile(getMaterialDiffuseMapFilename(material)) then
         return nil
     end
-    return MATERIAL_INDEX[getMaterialCustomShaderVariation(material) or ""]
+    local index = MATERIAL_INDEX[getMaterialCustomShaderVariation(material) or ""]
+    return index ~= nil and not getIsStretched(node) and index or nil
 end
 
 local function getCanBeFloor(node, slot)
@@ -197,7 +221,8 @@ local function getIsCutShape(node)
     if cutShapes[node] == nil then
         return false
     end
-    if getHasClassId(node, ClassIds.SHAPE) and getHasShaderParameter(node, "pitCutBox") then
+    if getHasClassId(node, ClassIds.SHAPE)
+        and (getHasShaderParameter(node, "pitCutBox") or getHasShaderParameter(node, "pitCutX")) then
         return true
     end
     cutShapes[node], cutMaterials[node] = nil, nil
@@ -440,25 +465,47 @@ local function getQuaternion(ax, ay, az, bx, by, bz)
     return x, y, z
 end
 
+local function dot(a, b)
+    return a[1] * b[1] + a[2] * b[2] + a[3] * b[3]
+end
+
+--- The shaders compare in mesh space, which does not depend on the camera.
 local function setCut(node, cut)
     if cut == nil then
-        for _, slot in ipairs(cutMaterials[node]) do
-            setShaderParameter(node, "pitCutPos", 0, 0, 0, 0, false, slot)
+        for slot, index in pairs(cutMaterials[node]) do
+            if index == FALLBACK_INDEX then
+                setShaderParameter(node, "pitCutX", 0, 0, 0, 2, false, slot)
+            else
+                setShaderParameter(node, "pitCutPos", 0, 0, 0, 0, false, slot)
+            end
         end
         return
     end
-    -- The shader compares in mesh space, which does not depend on the camera. The mesh may be
-    -- turned or scaled in there; a scaled axis changes length on the way.
-    local x, y, z = worldToLocal(node, cut.x, cut.y + (CUT_ABOVE - CUT_BELOW) * 0.5, cut.z)
-    local ax, ay, az = worldDirectionToLocal(node, cut.dirX, 0, cut.dirZ)
-    local bx, by, bz = worldDirectionToLocal(node, 0, 1, 0)
-    local cx, cy, cz = worldDirectionToLocal(node, -cut.dirZ, 0, cut.dirX)
-    local lengthA, lengthB = math.sqrt(ax * ax + ay * ay + az * az), math.sqrt(bx * bx + by * by + bz * bz)
-    local lengthC = math.sqrt(cx * cx + cy * cy + cz * cz)
-    local qx, qy, qz = getQuaternion(ax / lengthA, ay / lengthA, az / lengthA, bx / lengthB, by / lengthB, bz / lengthB)
-    for _, slot in ipairs(cutMaterials[node]) do
-        setShaderParameter(node, "pitCutPos", x, y, z, cut.halfX * lengthA, false, slot)
-        setShaderParameter(node, "pitCutBox", qx, qy, qz, cut.halfZ * lengthC, false, slot)
+
+    local mesh = getMeshAxes(node)
+    local center = {cut.x, cut.y + (CUT_ABOVE - CUT_BELOW) * 0.5, cut.z}
+    local along, up, across = {cut.dirX, 0, cut.dirZ}, {0, 1, 0}, {-cut.dirZ, 0, cut.dirX}
+    for slot, index in pairs(cutMaterials[node]) do
+        if index == FALLBACK_INDEX then
+            local x0, y0, z0 = localToWorld(node, 0, 0, 0)
+            local offset = {x0 - center[1], y0 - center[2], z0 - center[3]}
+            local box = {pitCutX = {along, cut.halfX}, pitCutY = {up, (CUT_ABOVE + CUT_BELOW) * 0.5}, pitCutZ = {across, cut.halfZ}}
+            for name, side in pairs(box) do
+                local axis, half = side[1], side[2]
+                setShaderParameter(node, name, dot(mesh[1], axis) / half, dot(mesh[2], axis) / half, dot(mesh[3], axis) / half,
+                    dot(offset, axis) / half, false, slot)
+            end
+        else
+            local scale = getLength(mesh[1])
+            local x, y, z = worldToLocal(node, center[1], center[2], center[3])
+            local function toMesh(axis)
+                return dot(mesh[1], axis) / scale, dot(mesh[2], axis) / scale, dot(mesh[3], axis) / scale
+            end
+            local ax, ay, az = toMesh(along)
+            local qx, qy, qz = getQuaternion(ax, ay, az, toMesh(up))
+            setShaderParameter(node, "pitCutPos", x, y, z, cut.halfX / scale, false, slot)
+            setShaderParameter(node, "pitCutBox", qx, qy, qz, cut.halfZ / scale, false, slot)
+        end
     end
 end
 
@@ -473,10 +520,10 @@ local function cutFloor(self, building, floor)
             local replaced = {}
             for slot, index in pairs(slots) do
                 if replaceMaterial(node, slot, index) then
-                    table.insert(replaced, slot)
+                    replaced[slot] = index
                 end
             end
-            if #replaced > 0 then
+            if next(replaced) ~= nil then
                 cutShapes[node], cutMaterials[node] = false, replaced
             end
         end

@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Plain material that leaves out the pixels inside one box, for building floors whose own shader
      PitFloorCut.lua has no cut version of. It draws the diffuse, normal and gloss texture with a
-     tint and nothing else: no dirt, snow or wetness. The box works like in pitCutBuildingShader.xml. -->
+     tint and nothing else: no dirt, snow or wetness. Unlike in pitCutBuildingShader.xml the mesh may be stretched. -->
 <CustomShader version="5">
     <Parameters>
-        <Parameter name="pitCutPos" target="pitCutPos" type="float4" group="base" defaultValue="0 0 0 0" minValue="-10000 -10000 -10000 -10000" maxValue="10000 10000 10000 10000" description="XYZ - centre in mesh space, W - half length; 0 = off"/>
-        <Parameter name="pitCutBox" target="pitCutBox" type="float4" group="base" defaultValue="0 0 0 0" minValue="-10000 -10000 -10000 -10000" maxValue="10000 10000 10000 10000" description="XYZ - rotation in mesh space (quaternion without w), W - half width"/>
+        <Parameter name="pitCutX" target="pitCutX" type="float4" group="base" defaultValue="0 0 0 2" minValue="-10000 -10000 -10000 -10000" maxValue="10000 10000 10000 10000" description="Turns a mesh position into the box's length: dot(XYZ, position) + W, -1..1 inside; 0 0 0 2 = off"/>
+        <Parameter name="pitCutY" target="pitCutY" type="float4" group="base" defaultValue="0 0 0 2" minValue="-10000 -10000 -10000 -10000" maxValue="10000 10000 10000 10000" description="Turns a mesh position into the box's height: dot(XYZ, position) + W, -1..1 inside; 0 0 0 2 = off"/>
+        <Parameter name="pitCutZ" target="pitCutZ" type="float4" group="base" defaultValue="0 0 0 2" minValue="-10000 -10000 -10000 -10000" maxValue="10000 10000 10000 10000" description="Turns a mesh position into the box's width: dot(XYZ, position) + W, -1..1 inside; 0 0 0 2 = off"/>
         <Parameter name="pitTint" target="pitTint" type="float4" group="base" defaultValue="1 1 1 1" minValue="0 0 0 0" maxValue="10 10 10 10" description="XYZ - multiplies the diffuse texture"/>
         <Parameter name="pitGloss" target="pitGloss" type="float4" group="base" defaultValue="1 1 1 1" minValue="0 0 0 0" maxValue="10 10 10 10" description="XYZ - multiplies smoothness, ambient occlusion and metalness of the gloss texture"/>
     </Parameters>
@@ -27,8 +28,9 @@
         <CodeInjections>
             <CodeInjection position="OBJECT_PARAMETERS">
 <![CDATA[
-    float4 pitCutPos;
-    float4 pitCutBox;
+    float4 pitCutX;
+    float4 pitCutY;
+    float4 pitCutZ;
     float4 pitTint;
     float4 pitGloss;
 ]]>
@@ -62,12 +64,9 @@
             <CodeInjection position="ALPHA_FS">
 <![CDATA[
     {
-        float3 mCutOffset = In.vs.localPosition.xyz - object.pitCutPos.xyz;
-        float3 mCutAxis = object.pitCutBox.xyz;
-        float mCutW = sqrt(max(0.0, 1.0 - dot(mCutAxis, mCutAxis)));
-        float3 mCutTurn = 2.0 * cross(mCutOffset, mCutAxis);
-        float3 mInBox = abs(mCutOffset + mCutW * mCutTurn + cross(mCutTurn, mCutAxis));
-        bool mIsCut = mInBox.x < object.pitCutPos.w && mInBox.y < 0.28 && mInBox.z < object.pitCutBox.w;
+        float4 mCutPosition = float4(In.vs.localPosition.xyz, 1.0);
+        float3 mInBox = abs(float3(dot(object.pitCutX, mCutPosition), dot(object.pitCutY, mCutPosition), dot(object.pitCutZ, mCutPosition)));
+        bool mIsCut = mInBox.x < 1.0 && mInBox.y < 1.0 && mInBox.z < 1.0;
         alpha = mIsCut ? 0.0 : 1.0;
     }
 ]]>
