@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <modDesc descVersion="114">
     <author>James</author>
-    <version>0.1.0.3</version>
+    <version>0.1.0.4</version>
     <title>
         <en>Fluid Service Stations (ADS)</en>
     </title>
@@ -24,6 +24,8 @@ Ramp Placement (Fluid Service Station and Fluid Drain Station): Both, Left Only 
 Requires FS25_AdvancedDamageSystem.
 
 Changelog
+0.1.0.4
+- New: the Fluid Drain Pit can be placed inside a building. The apron sits level with the floor, and the floor opens over the pan.
 0.1.0.3
 - New: Dispensers option for the dispenser row (was "4 Fluids", now "Multi-Fluid"): Motor-UTTO-Coolant, Motor-UTTO-Coolant-Hydraulic, or all of those plus gear oil if the installed ADS version has it. Rows that are already placed stay as they are.
 - New: every dispenser has a hose reel in the colour of its fluid, and the hose to the oil gun matches it.
