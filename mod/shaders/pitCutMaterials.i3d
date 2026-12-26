@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="iso-8859-1"?>
 <!-- Materials PitFloorCut.lua puts on a building so its floor can be left out over a Fluid Drain Pit.
      The textures here are placeholders: the script sets the building's own ones. The shapes are never
-     shown; their shapeId only has to be a mesh in fluidDrainPit.i3d.shapes (8 = pitApron). -->
+     shown; their shapeId only has to be a mesh with two UV sets, which
+     the shader needs: here button_greenParts in fluidDrainPitSump.i3d.shapes. Check it after a sump export. -->
 <i3D name="pitCutMaterials" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
   <Files>
     <File fileId="1" filename="pitCutBuildingShader.xml"/>
@@ -24,9 +25,9 @@
       <Custommap name="mMaskMap" fileId="5"/>
     </Material>
   </Materials>
-  <Shapes externalShapesFile="../fluidDrainPit.i3d.shapes"/>
+  <Shapes externalShapesFile="../fluidDrainPitSump.i3d.shapes"/>
   <Scene>
-    <Shape name="pitCut" nodeId="1" shapeId="8" materialIds="1" nonRenderable="true"/>
-    <Shape name="colorScale_pitCut" nodeId="2" shapeId="8" materialIds="2" nonRenderable="true"/>
+    <Shape name="pitCut" nodeId="1" shapeId="5" materialIds="1" nonRenderable="true"/>
+    <Shape name="colorScale_pitCut" nodeId="2" shapeId="5" materialIds="2" nonRenderable="true"/>
   </Scene>
 </i3D>

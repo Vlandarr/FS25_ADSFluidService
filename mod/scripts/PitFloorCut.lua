@@ -27,7 +27,6 @@ local MOD_DIR = g_currentModDirectory
 local SPEC = "spec_" .. g_currentModName .. ".pitFloorCut"
 local MATERIAL_FILE = "shaders/pitCutMaterials.i3d"
 
-local MAX_CUTS = 4                  -- pits per building, same as in the shader
 local APRON_ABOVE_FLOOR = 0.006     -- floor collisions sit a few mm below the visible floor
 local PREVIEW_ABOVE_FLOOR = 0.03    -- while placing, the floor is not cut yet
 local CUT_INSET = 0.01              -- apron overlaps the edge of the cut
@@ -46,7 +45,7 @@ local SHADER_PARAMETERS = {
     "colorScale4", "colorScale5", "colorScale6", "colorScale7"
 }
 
-local cutShapes = {}                -- building shape -> {pit or false, ...} by slot
+local cutShapes = {}                -- building shape with a cut material -> pit, or false
 local materialRoot, materialRequestId = nil, nil
 
 -- ----------------------------------------------------------
@@ -143,7 +142,7 @@ local function getIsCutShape(node)
     if cutShapes[node] == nil then
         return false
     end
-    if getHasClassId(node, ClassIds.SHAPE) and getHasShaderParameter(node, "pitCutBox0") then
+    if getHasClassId(node, ClassIds.SHAPE) and getHasShaderParameter(node, "pitCutBox") then
         return true
     end
     cutShapes[node] = nil
@@ -160,6 +159,20 @@ local function collectShapes(node, shapes)
     return shapes
 end
 
+--- One pit per building: its meshes have room for one cut (see make_pit_cut_shader.py).
+local function getCanBeCut(self, placeable)
+    for _, other in ipairs(g_currentMission.placeableSystem.placeables) do
+        local spec = other[SPEC]
+        if other ~= self and spec ~= nil and spec.isIndoor and not other.markedForDeletion then
+            local x, _, z = getWorldTranslation(other.rootNode)
+            if getHasIndoorAreaFor(placeable, {{x, z}}) then
+                return false
+            end
+        end
+    end
+    return #collectShapes(placeable.rootNode, {}) > 0
+end
+
 --- Building around the apron at this position, and the height of its floor.
 local function findBuilding(self, x, z, rotY)
     local spec = self[SPEC]
@@ -168,7 +181,7 @@ local function findBuilding(self, x, z, rotY)
         if placeable ~= self and placeable.rootNode ~= nil and not placeable.markedForDeletion
             and getHasIndoorAreaFor(placeable, points) then
             local floorY = getFloorHeight(placeable, points)
-            if floorY ~= nil and #collectShapes(placeable.rootNode, {}) > 0 then
+            if floorY ~= nil and getCanBeCut(self, placeable) then
                 return placeable, floorY
             end
         end
@@ -199,6 +212,7 @@ end
 
 local function replaceMaterial(node)
     local original = getMaterial(node, 0)
+    Logging.info("PitFloorCut: %s: loading the cut material", getName(node))
     local material = getCutMaterial(getMaterialIndex(node))
     if material == nil then
         return false
@@ -227,23 +241,25 @@ local function replaceMaterial(node)
             values[name] = {getShaderParameter(node, name)}
         end
     end
+    Logging.info("PitFloorCut: %s: textures set, changing the material", getName(node))
     setMaterial(node, material, 0)
+    Logging.info("PitFloorCut: %s: material changed", getName(node))
     for name, v in pairs(values) do
         setShaderParameter(node, name, v[1], v[2], v[3], v[4], false)
     end
     return true
 end
 
-local function setCut(node, slot, cut)
+local function setCut(node, cut)
     if cut == nil then
-        setShaderParameter(node, "pitCutBox" .. (slot - 1), 1, 0, 0, 0, false)
+        setShaderParameter(node, "pitCutBox", 1, 0, 0, 0, false)
         return
     end
     -- The shader compares in mesh space, which does not depend on the camera.
     local x, y, z = worldToLocal(node, cut.x, cut.y, cut.z)
     local dirX, _, dirZ = worldDirectionToLocal(node, cut.dirX, 0, cut.dirZ)
-    setShaderParameter(node, "pitCutPos" .. (slot - 1), x, z, y - CUT_BELOW, y + CUT_ABOVE, false)
-    setShaderParameter(node, "pitCutBox" .. (slot - 1), dirX, dirZ, cut.halfX, cut.halfZ, false)
+    setShaderParameter(node, "pitCutPos", x, z, y - CUT_BELOW, y + CUT_ABOVE, false)
+    setShaderParameter(node, "pitCutBox", dirX, dirZ, cut.halfX, cut.halfZ, false)
 end
 
 local function cutFloor(self, building, floorY)
@@ -253,21 +269,17 @@ local function cutFloor(self, building, floorY)
     local cut = {x = x, y = floorY, z = z, dirX = dirX, dirZ = dirZ, halfX = spec.halfX - CUT_INSET, halfZ = spec.halfZ - CUT_INSET}
     spec.cutNodes = {}
     for _, node in ipairs(collectShapes(building.rootNode, {})) do
-        local slots = cutShapes[node]
-        if slots == nil and replaceMaterial(node) then
-            slots = {false, false, false, false}
-            cutShapes[node] = slots
+        if cutShapes[node] == nil and replaceMaterial(node) then
+            cutShapes[node] = false
         end
-        for slot = 1, slots ~= nil and MAX_CUTS or 0 do
-            if not slots[slot] then
-                slots[slot] = self
-                setCut(node, slot, cut)
-                table.insert(spec.cutNodes, node)
-                break
-            end
+        if cutShapes[node] == false then
+            cutShapes[node] = self
+            setCut(node, cut)
+            table.insert(spec.cutNodes, node)
         end
     end
     spec.building = building
+    Logging.info("PitFloorCut: cut %d meshes of '%s'", #spec.cutNodes, tostring(building.configFileName))
     if #spec.cutNodes == 0 then
         Logging.warning("PitFloorCut: could not cut the floor of '%s'", tostring(building.configFileName))
     end
@@ -278,16 +290,11 @@ end
 local function closeFloor(self, buildingIsGone)
     local spec = self[SPEC]
     for _, node in ipairs(spec.cutNodes or {}) do
-        local slots = cutShapes[node]
         if buildingIsGone or not entityExists(node) then
             cutShapes[node] = nil
-        elseif slots ~= nil then
-            for slot = 1, MAX_CUTS do
-                if slots[slot] == self then
-                    slots[slot] = false
-                    setCut(node, slot, nil)
-                end
-            end
+        elseif cutShapes[node] == self then
+            cutShapes[node] = false
+            setCut(node, nil)
         end
     end
     spec.cutNodes, spec.building = nil, nil
