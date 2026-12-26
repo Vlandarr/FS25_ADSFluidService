@@ -1,2 +1,5 @@
 __pycache__/
 *.blend1
+# Modified copy of a game shader, made by blender_scripts/make_pit_cut_shader.py.
+# Not published until James decides; the mod zip needs it.
+mod/shaders/pitCutBuildingShader.xml
