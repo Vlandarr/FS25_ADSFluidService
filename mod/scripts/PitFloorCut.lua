@@ -32,7 +32,7 @@ local MATERIAL_FILE = "shaders/pitCutMaterials.i3d"
 local APRON_ABOVE_FLOOR = 0.006     -- floor collisions sit a few mm below the visible floor
 local PREVIEW_ABOVE_FLOOR = 0.03    -- while placing, the floor is not cut yet
 local CUT_INSET = 0.01              -- apron overlaps the edge of the cut
-local CUT_BELOW, CUT_ABOVE = 0.5, 0.06
+local CUT_BELOW, CUT_ABOVE = 0.5, 0.06   -- together twice HALF_HEIGHT in make_pit_cut_shader.py
 local GROUND_BELOW_FLOOR = 0.01
 local MAX_FLOOR_HEIGHT = 1.5        -- floor above the building's root
 local MAX_FLOOR_STEP = 0.03
@@ -41,7 +41,7 @@ local MAX_GROUND_ABOVE_PAN = 0.1   -- higher ground is lowered after placing
 local HOST_SEARCH_TIME = 60000      -- ms, buildings may load after the pit
 
 -- buildingShader variation of the building -> child of pitCutMaterials.i3d
-local MATERIAL_INDEX = {[""] = 0, colorScale = 1}
+local MATERIAL_INDEX = {[""] = 0, colorScale = 1, customParallax = 2, colorScale_customParallax = 3}
 local SHADER_PARAMETERS = {
     "dirtMossSmoothness", "dirtMossMix", "dirtMossTint", "placeableColorScale", "snowScale", "wetnessScale",
     "porosityBySmoothness", "checkUV1WetnessSnow", "colorScale0", "colorScale1", "colorScale2", "colorScale3",
@@ -123,6 +123,11 @@ local function getFloorHeight(placeable, points)
     return highest
 end
 
+--- A material without a texture reports a generated one that cannot be loaded again.
+local function getIsTextureFile(filename)
+    return filename ~= nil and filename ~= "" and not filename:find("gen_singleColorTexture", 1, true)
+end
+
 --- Index of the cut material for this shape, nil if its floor cannot be cut.
 local function getMaterialIndex(node)
     if not getHasClassId(node, ClassIds.SHAPE) or getIsNonRenderable(node) then
@@ -133,7 +138,8 @@ local function getMaterialIndex(node)
         return nil
     end
     local shader = getMaterialCustomShaderFilename(material)
-    if shader == nil or shader:find("/buildingShader.xml", 1, true) == nil then
+    if shader == nil or shader:find("/buildingShader.xml", 1, true) == nil
+        or not getIsTextureFile(getMaterialDiffuseMapFilename(material)) then
         return nil
     end
     return MATERIAL_INDEX[getMaterialCustomShaderVariation(material) or ""]
@@ -219,22 +225,22 @@ local function replaceMaterial(node)
     if material == nil then
         return false
     end
-    local function isSet(filename)
-        return filename ~= nil and filename ~= ""
-    end
     local diffuse, normal = getMaterialDiffuseMapFilename(original), getMaterialNormalMapFilename(original)
     local gloss, mask = getMaterialGlossMapFilename(original), getMaterialCustomMapFilename(original, "mMaskMap")
-    if isSet(diffuse) then
-        material = setMaterialDiffuseMapFromFile(material, diffuse, true, true, false)
-    end
-    if isSet(normal) then
+    local variation = getMaterialCustomShaderVariation(original) or ""
+    local parallax = variation:find("customParallax", 1, true) and getMaterialCustomMapFilename(original, "mParallaxMap")
+    material = setMaterialDiffuseMapFromFile(material, diffuse, true, true, false)
+    if getIsTextureFile(normal) then
         material = setMaterialNormalMapFromFile(material, normal, true, false, false)
     end
-    if isSet(gloss) then
+    if getIsTextureFile(gloss) then
         material = setMaterialGlossMapFromFile(material, gloss, true, false, false)
     end
-    if isSet(mask) then
+    if getIsTextureFile(mask) then
         material = setMaterialCustomMapFromFile(material, "mMaskMap", mask, true, false, false)
+    end
+    if parallax and getIsTextureFile(parallax) then
+        material = setMaterialCustomMapFromFile(material, "mParallaxMap", parallax, true, false, false)
     end
 
     local values = {}
@@ -250,16 +256,45 @@ local function replaceMaterial(node)
     return true
 end
 
+--- Quaternion of the rotation with these axes, without its w, which is made positive.
+local function getQuaternion(ax, ay, az, bx, by, bz)
+    local cx, cy, cz = ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx
+    local w = math.sqrt(math.max(0, 1 + ax + by + cz)) * 0.5
+    local x = math.sqrt(math.max(0, 1 + ax - by - cz)) * 0.5
+    local y = math.sqrt(math.max(0, 1 - ax + by - cz)) * 0.5
+    local z = math.sqrt(math.max(0, 1 - ax - by + cz)) * 0.5
+    -- the largest one is safe to divide by
+    if w >= x and w >= y and w >= z then
+        x, y, z = (bz - cy) / (4 * w), (cx - az) / (4 * w), (ay - bx) / (4 * w)
+    elseif x >= y and x >= z then
+        w, y, z = (bz - cy) / (4 * x), (bx + ay) / (4 * x), (cx + az) / (4 * x)
+    elseif y >= z then
+        w, x, z = (cx - az) / (4 * y), (bx + ay) / (4 * y), (cy + bz) / (4 * y)
+    else
+        w, x, y = (ay - bx) / (4 * z), (cx + az) / (4 * z), (cy + bz) / (4 * z)
+    end
+    if w < 0 then
+        return -x, -y, -z
+    end
+    return x, y, z
+end
+
 local function setCut(node, cut)
     if cut == nil then
-        setShaderParameter(node, "pitCutBox", 1, 0, 0, 0, false)
+        setShaderParameter(node, "pitCutPos", 0, 0, 0, 0, false)
         return
     end
-    -- The shader compares in mesh space, which does not depend on the camera.
-    local x, y, z = worldToLocal(node, cut.x, cut.y, cut.z)
-    local dirX, _, dirZ = worldDirectionToLocal(node, cut.dirX, 0, cut.dirZ)
-    setShaderParameter(node, "pitCutPos", x, z, y - CUT_BELOW, y + CUT_ABOVE, false)
-    setShaderParameter(node, "pitCutBox", dirX, dirZ, cut.halfX, cut.halfZ, false)
+    -- The shader compares in mesh space, which does not depend on the camera. The mesh may be
+    -- turned or scaled in there; a scaled axis changes length on the way.
+    local x, y, z = worldToLocal(node, cut.x, cut.y + (CUT_ABOVE - CUT_BELOW) * 0.5, cut.z)
+    local ax, ay, az = worldDirectionToLocal(node, cut.dirX, 0, cut.dirZ)
+    local bx, by, bz = worldDirectionToLocal(node, 0, 1, 0)
+    local cx, cy, cz = worldDirectionToLocal(node, -cut.dirZ, 0, cut.dirX)
+    local lengthA, lengthB = math.sqrt(ax * ax + ay * ay + az * az), math.sqrt(bx * bx + by * by + bz * bz)
+    local lengthC = math.sqrt(cx * cx + cy * cy + cz * cz)
+    local qx, qy, qz = getQuaternion(ax / lengthA, ay / lengthA, az / lengthA, bx / lengthB, by / lengthB, bz / lengthB)
+    setShaderParameter(node, "pitCutPos", x, y, z, cut.halfX * lengthA, false)
+    setShaderParameter(node, "pitCutBox", qx, qy, qz, cut.halfZ * lengthC, false)
 end
 
 local function cutFloor(self, building, floorY)

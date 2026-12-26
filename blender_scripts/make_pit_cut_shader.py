@@ -5,13 +5,17 @@ The copy draws exactly like buildingShader, but leaves out the pixels inside one
 Run it again when a game update changes buildingShader.xml:
     python make_pit_cut_shader.py <game>/data/shaders/buildingShader.xml ../mod/shaders/pitCutBuildingShader.xml
 
-The box must stay small: no variation of the game's shaders has more than 208 bytes of
+A mesh may be turned inside its building (some mods export with Z up), so the box is given in
+mesh space with its own rotation, as a quaternion without its w, which is never negative.
+
+The parameters must stay small: no variation of the game's shaders has more than 208 bytes of
 parameters. With four boxes this one had 320, and the game crashed as soon as it was used.
 """
 import re
 import sys
 
 MAX_PARAMETER_BYTES = 256
+HALF_HEIGHT = 0.28    # of the box, (CUT_BELOW + CUT_ABOVE) / 2 in PitFloorCut.lua
 
 
 def replace_once(text, old, new):
@@ -43,8 +47,8 @@ def make(source):
     )
     s = replace_once(
         s, "    </Parameters>",
-        parameter % ("pitCutPos", "pitCutPos", "0 0 0 0", "XY - centre x and z, ZW - lowest and highest y, in mesh space")
-        + parameter % ("pitCutBox", "pitCutBox", "1 0 0 0", "XY - direction of the long side (x, z), ZW - half length and half width; 0 = off")
+        parameter % ("pitCutPos", "pitCutPos", "0 0 0 0", "XYZ - centre in mesh space, W - half length; 0 = off")
+        + parameter % ("pitCutBox", "pitCutBox", "0 0 0 0", "XYZ - rotation in mesh space (quaternion without w), W - half width")
         + "    </Parameters>")
     variation = (
         '        <Variation name = "%s" groups="%s">\n<![CDATA[\n'
@@ -54,6 +58,9 @@ def make(source):
         s, "    </Variations>",
         variation % ("pitCut", "base pitCut", "")
         + variation % ("colorScale_pitCut", "base colorScale pitCut", "    #define COLOR_SCALE\n")
+        + variation % ("customParallax_pitCut", "base customParallax pitCut", "    #define CUSTOM_PARALLAX\n")
+        + variation % ("colorScale_customParallax_pitCut", "base colorScale customParallax pitCut",
+                       "    #define COLOR_SCALE\n    #define CUSTOM_PARALLAX\n")
         + "    </Variations>")
     s = replace_once(
         s, "#if defined( VISIBILITY_CUT )\n    float visibilityCutThreshold;\n#endif\n",
@@ -65,12 +72,13 @@ def make(source):
     s = replace_once(
         s, alpha,
         alpha + "#if defined( PIT_CUT )\n    {\n"
-        "        float2 mCutOffset = In.vs.localPosition.xz - object.pitCutPos.xy;\n"
-        "        float mAlong  = abs(mCutOffset.x * object.pitCutBox.x + mCutOffset.y * object.pitCutBox.y);\n"
-        "        float mAcross = abs(mCutOffset.y * object.pitCutBox.x - mCutOffset.x * object.pitCutBox.y);\n"
-        "        bool mIsCut = mAlong < object.pitCutBox.z && mAcross < object.pitCutBox.w\n"
-        "            && In.vs.localPosition.y > object.pitCutPos.z && In.vs.localPosition.y < object.pitCutPos.w;\n"
-        "        alpha = mIsCut ? 0.0 : 1.0;\n    }\n#endif\n")
+        "        float3 mCutOffset = In.vs.localPosition.xyz - object.pitCutPos.xyz;\n"
+        "        float3 mCutAxis = object.pitCutBox.xyz;\n"
+        "        float mCutW = sqrt(max(0.0, 1.0 - dot(mCutAxis, mCutAxis)));\n"
+        "        float3 mCutTurn = 2.0 * cross(mCutOffset, mCutAxis);\n"
+        "        float3 mInBox = abs(mCutOffset + mCutW * mCutTurn + cross(mCutTurn, mCutAxis));\n"
+        "        bool mIsCut = mInBox.x < object.pitCutPos.w && mInBox.y < %s && mInBox.z < object.pitCutBox.w;\n"
+        "        alpha = mIsCut ? 0.0 : 1.0;\n    }\n#endif\n" % HALF_HEIGHT)
     check_parameter_size(s)
     return s
 
