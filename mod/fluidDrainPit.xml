@@ -53,6 +53,9 @@
 
     <indoorAreas/>
 
+    <!-- Inside a building the apron sits level with the floor and the floor is cut to its outline (PitFloorCut.lua) -->
+    <indoorPit halfSize="6 3.52" apronTop="0.01"/>
+
     <tipOcclusionUpdateAreas>
         <tipOcclusionUpdateArea startNode="tipOcclusionUpdateArea" endNode="tipOcclusionUpdateAreaEnd"/>
     </tipOcclusionUpdateAreas>

@@ -72,12 +72,15 @@ Changelog
 
     <placeableSpecializations>
         <specialization name="fluidChangeStationSpawner" className="PlaceableFluidChangeStation" filename="scripts/PlaceableFluidChangeStation.lua"/>
+        <!-- Fluid Drain Pit inside a building (only does something with placeable.indoorPit) -->
+        <specialization name="pitFloorCut" className="PitFloorCut" filename="scripts/PitFloorCut.lua"/>
     </placeableSpecializations>
 
     <!-- Normal placeable that spawns the sump and dispenser vehicles (placeableVehicle would delete the pan) -->
     <placeableTypes>
         <type name="fluidChangeStation" parent="simplePlaceable" filename="$dataS/scripts/placeables/Placeable.lua">
             <specialization name="fluidChangeStationSpawner"/>
+            <specialization name="pitFloorCut"/>
         </type>
     </placeableTypes>
 

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!-- Materials PitFloorCut.lua puts on a building so its floor can be left out over a Fluid Drain Pit.
+     The textures here are placeholders: the script sets the building's own ones. The shapes are never
+     shown; their shapeId only has to be a mesh in fluidDrainPit.i3d.shapes (8 = pitApron). -->
+<i3D name="pitCutMaterials" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Files>
+    <File fileId="1" filename="pitCutBuildingShader.xml"/>
+    <File fileId="2" filename="$data/shared/white_diffuse.dds"/>
+    <File fileId="3" filename="$data/shared/default_normal.dds"/>
+    <File fileId="4" filename="$data/shared/default_specular.dds"/>
+    <File fileId="5" filename="$data/maps/textures/shared/default_specular.dds"/>
+  </Files>
+  <Materials>
+    <Material name="fcs_pitCut" materialId="1" customShaderId="1" customShaderVariation="pitCut">
+      <Texture fileId="2"/>
+      <Normalmap fileId="3"/>
+      <Glossmap fileId="4"/>
+      <Custommap name="mMaskMap" fileId="5"/>
+    </Material>
+    <Material name="fcs_pitCutColorScale" materialId="2" customShaderId="1" customShaderVariation="colorScale_pitCut">
+      <Texture fileId="2"/>
+      <Normalmap fileId="3"/>
+      <Glossmap fileId="4"/>
+      <Custommap name="mMaskMap" fileId="5"/>
+    </Material>
+  </Materials>
+  <Shapes externalShapesFile="../fluidDrainPit.i3d.shapes"/>
+  <Scene>
+    <Shape name="pitCut" nodeId="1" shapeId="8" materialIds="1" nonRenderable="true"/>
+    <Shape name="colorScale_pitCut" nodeId="2" shapeId="8" materialIds="2" nonRenderable="true"/>
+  </Scene>
+</i3D>
