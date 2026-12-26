@@ -15,8 +15,10 @@
 --    building with a flat floor and at least one mesh drawn with buildingShader.
 --    Everywhere else it is placed like before.
 --  * Indoors: walls and other things in the way still block it, the building's
---    own floor does not. The apron is set level with the floor, and the ground
---    under the pan is lowered although the building blocks the area.
+--    own floor and triggers do not. The apron is set level with the floor, and
+--    the ground under the pan is lowered although the building blocks the area.
+--    The construction menu's free mode never touches the ground, so there the
+--    pit lowers it itself once it is placed.
 --  * Whether a pit is indoors is saved and sent to clients. Each client cuts the
 --    floor itself.
 -- ==========================================================
@@ -35,6 +37,7 @@ local GROUND_BELOW_FLOOR = 0.01
 local MAX_FLOOR_HEIGHT = 1.5        -- floor above the building's root
 local MAX_FLOOR_STEP = 0.03
 local WALL_CHECK_BOTTOM, WALL_CHECK_TOP = 0.15, 1.95
+local MAX_GROUND_ABOVE_PAN = 0.1   -- higher ground is lowered after placing
 local HOST_SEARCH_TIME = 60000      -- ms, buildings may load after the pit
 
 -- buildingShader variation of the building -> child of pitCutMaterials.i3d
@@ -212,7 +215,6 @@ end
 
 local function replaceMaterial(node)
     local original = getMaterial(node, 0)
-    Logging.info("PitFloorCut: %s: loading the cut material", getName(node))
     local material = getCutMaterial(getMaterialIndex(node))
     if material == nil then
         return false
@@ -241,9 +243,7 @@ local function replaceMaterial(node)
             values[name] = {getShaderParameter(node, name)}
         end
     end
-    Logging.info("PitFloorCut: %s: textures set, changing the material", getName(node))
     setMaterial(node, material, 0)
-    Logging.info("PitFloorCut: %s: material changed", getName(node))
     for name, v in pairs(values) do
         setShaderParameter(node, name, v[1], v[2], v[3], v[4], false)
     end
@@ -350,6 +350,7 @@ end
 function PitFloorCut.registerOverwrittenFunctions(placeableType)
     SpecializationUtil.registerOverwrittenFunction(placeableType, "getHasOverlap", PitFloorCut.getHasOverlap)
     SpecializationUtil.registerOverwrittenFunction(placeableType, "getDeformationObjects", PitFloorCut.getDeformationObjects)
+    SpecializationUtil.registerOverwrittenFunction(placeableType, "applyDeformation", PitFloorCut.applyDeformation)
     SpecializationUtil.registerOverwrittenFunction(placeableType, "setPreviewPosition", PitFloorCut.setPreviewPosition)
 end
 
@@ -434,9 +435,19 @@ local function getHasBoxOverlap(pit, area, x, z, rotY, bottom, top, isBlocking)
     return overlapCheck.hasOverlap, overlapCheck.node
 end
 
+--- Logs why a spot indoors is refused, once per reason.
+local function logRefusal(self, reason)
+    local spec = self[SPEC]
+    if spec.refusal ~= reason then
+        spec.refusal = reason
+        Logging.info("PitFloorCut: spot refused, %s", reason)
+    end
+end
+
 --- Indoors the building itself always overlaps the pit, so its floor has to be
 --- told from its walls: things in the way are looked for above the floor, and at
---- floor level only other placeables count.
+--- floor level only other placeables count. Triggers are never in the way: the
+--- one that switches a garage's lights fills the whole room.
 function PitFloorCut:getHasOverlap(superFunc, x, y, z, rotY, checkFunc)
     local building, floorY
     if self[SPEC].isActive then
@@ -447,6 +458,9 @@ function PitFloorCut:getHasOverlap(superFunc, x, y, z, rotY, checkFunc)
     end
 
     local function isInTheWay(nodeId)
+        if getHasTrigger(nodeId) then
+            return false
+        end
         if checkFunc ~= nil then
             return checkFunc(nodeId)
         end
@@ -462,9 +476,11 @@ function PitFloorCut:getHasOverlap(superFunc, x, y, z, rotY, checkFunc)
             hasOverlap, node = getHasBoxOverlap(self, area, x, z, rotY, floorY - 0.05, floorY + WALL_CHECK_BOTTOM, isOtherPlaceable)
         end
         if hasOverlap then
+            logRefusal(self, string.format("'%s' is in the way", getName(node)))
             return true, node
         end
         if self:getHasOverlapWithDensityHeight(area, x, z, rotY) then
+            logRefusal(self, "there is loose material on the floor")
             return true, nil
         end
     end
@@ -511,6 +527,29 @@ function PitFloorCut:getDeformationObjects(superFunc, terrainRootNode, forBlocki
     return {deformation}
 end
 
+function PitFloorCut:applyDeformation(superFunc, isPreview, callback)
+    if not self[SPEC].isActive then
+        return superFunc(self, isPreview, callback)
+    end
+    return superFunc(self, isPreview, function(errorCode, displacedVolume, blockedObjectName)
+        if errorCode ~= TerrainDeformation.STATE_SUCCESS then
+            logRefusal(self, string.format("the ground cannot be lowered (%s, %s)", tostring(errorCode), tostring(blockedObjectName)))
+        end
+        callback(errorCode, displacedVolume, blockedObjectName)
+    end)
+end
+
+--- Lowers the ground under the pan if placing the pit has not done it (free mode).
+local function lowerGround(self)
+    local x, _, z = getWorldTranslation(self.rootNode)
+    local _, panY, _ = getWorldTranslation(self.spec_leveling.levelAreas[1].start)
+    if getTerrainHeightAtWorldPos(g_terrainNode, x, 0, z) < panY + MAX_GROUND_ABOVE_PAN then
+        return
+    end
+    Logging.info("PitFloorCut: lowering the ground under the pit")
+    self:applyDeformation(false, function() end)
+end
+
 function PitFloorCut:onPreFinalizePlacement()
     local spec = self[SPEC]
     if not spec.isActive or self.propertyState == PlaceablePropertyState.CONSTRUCTION_PREVIEW then
@@ -534,6 +573,9 @@ function PitFloorCut:onFinalizePlacement()
     end
     g_messageCenter:subscribe(MessageType.PLACEABLE_PRE_DELETE, PitFloorCut.onPlaceablePreDelete, self)
     if spec.isIndoor then
+        if self.isServer and not self.isLoadedFromSavegame then
+            lowerGround(self)
+        end
         startCut(self)
     end
 end
