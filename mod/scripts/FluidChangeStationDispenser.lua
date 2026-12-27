@@ -607,6 +607,7 @@ function FluidChangeStationDispenser:onLoad(savegame)
         Logging.xmlWarning(self.xmlFile, "FluidChangeStationDispenser: Advanced Damage System not found")
     end
     attachAdsDrum(self, spec)
+    StationInventory.installHooks()
 
     installHoseHook()
     local adsSpec = self[ADS_DISPENSER_SPEC]

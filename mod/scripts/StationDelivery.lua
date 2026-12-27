@@ -25,6 +25,8 @@
 
 StationDelivery = {}
 
+source(g_currentModDirectory .. "scripts/StationInventory.lua")
+
 local ADS_MOD = "FS25_AdvancedDamageSystem"
 local MOD_NAME = g_currentModName
 local MOD_DIR = g_currentModDirectory
@@ -791,6 +793,7 @@ function StationDelivery:onLoad(savegame)
             spec.options[saveId] = {placeable = getPath(key .. "#placeable"), config = xmlFile:getValue(key .. "#config")}
         end
     end)
+    StationInventory.installHooks()
     if spec.node == nil then
         Logging.xmlWarning(xmlFile, "vehicle.stationDelivery needs a #mountPoint")
     elseif installHooks() then

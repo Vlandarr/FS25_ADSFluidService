@@ -140,6 +140,8 @@ function PlaceableFluidChangeStation.registerXMLPaths(schema, basePath)
     schema:register(XMLValueType.VECTOR_TRANS, key .. "#translation", "Spawn position local to the root", "0 0 0")
     schema:register(XMLValueType.VECTOR_ROT, key .. "#rotation", "Spawn rotation local to the root", "0 0 0")
     schema:register(XMLValueType.NODE_INDEX, basePath .. ".fluidChangeStationVehicles.hideOnPlacement(?)#node", "Placement guide node, hidden once placed")
+    schema:register(XMLValueType.STRING, basePath .. ".stationDelivery#pallet", "Pallet XML the station can be packed in")
+    schema:register(XMLValueType.STRING, basePath .. ".stationDelivery#palletOption", "Design option (saveId) of that pallet")
     schema:register(XMLValueType.VECTOR_TRANS, basePath .. ".stationDelivery.box(?)#min", "Solid part when installed from a pallet, lowest corner")
     schema:register(XMLValueType.VECTOR_TRANS, basePath .. ".stationDelivery.box(?)#max", "Solid part when installed from a pallet, highest corner")
     schema:setXMLSpecializationType()
@@ -206,7 +208,10 @@ function PlaceableFluidChangeStation:onLoad(savegame)
     end)
     applyDispenserSet(self, spec)
     spec.previews = {}
-    -- Read by StationDelivery.lua
+    -- Read by StationInventory.lua and StationDelivery.lua
+    local pallet = xmlFile:getValue("placeable.stationDelivery#pallet")
+    self.fcsPallet = pallet ~= nil and Utils.getFilename(pallet, self.baseDirectory) or nil
+    self.fcsPalletOption = xmlFile:getValue("placeable.stationDelivery#palletOption")
     self.fcsDeliveryBoxes = {}
     xmlFile:iterate("placeable.stationDelivery.box", function(_, key)
         table.insert(self.fcsDeliveryBoxes, {
@@ -364,6 +369,42 @@ local function getSpawnTransform(self, entry)
     local dx, _, dz = localDirectionToWorld(self.rootNode, 0, 0, 1)
     local rootRy = MathUtil.getYRotationFromDirection(dx, dz)
     return x, y, z, r[1] or 0, rootRy + (r[2] or 0), r[3] or 0
+end
+
+--- Station a vehicle was spawned by, if it is the station's first one. Clients are not told which
+--- vehicle belongs to which station, so it is found by its fixed place.
+function PlaceableFluidChangeStation.getStationOfVehicle(vehicle)
+    local filename = vehicle.configFileName:lower()
+    local x, y, z = getWorldTranslation(vehicle.rootNode)
+    for _, placeable in ipairs(g_currentMission.placeableSystem.placeables) do
+        local spec = placeable[SPEC]
+        if spec ~= nil and not placeable.isDeleted and not placeable.isDeleting then
+            for _, entry in ipairs(spec.entries) do
+                if entry.isUsed then
+                    if entry.filename:lower() == filename then
+                        local ex, ey, ez = getSpawnTransform(placeable, entry)
+                        if MathUtil.vector3Length(x - ex, y - ey, z - ez) < 0.25 then
+                            return placeable
+                        end
+                    end
+                    break
+                end
+            end
+        end
+    end
+    return nil
+end
+
+--- Server: offers every spawned vehicle to takeOver. Those it takes are no longer the station's,
+--- so they are not deleted with it.
+function PlaceableFluidChangeStation.releaseVehicles(station, takeOver)
+    for _, entry in ipairs(station[SPEC].entries) do
+        local vehicle = PlaceableFluidChangeStation.getEntryVehicle(entry)
+        if vehicle ~= nil and takeOver(vehicle) then
+            entry.vehicle = nil
+            entry.uniqueId = nil
+        end
+    end
 end
 
 function PlaceableFluidChangeStation:onFinalizePlacement()

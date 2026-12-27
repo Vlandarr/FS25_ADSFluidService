@@ -59,8 +59,9 @@
     </fluidChangeStationVehicles>
 
     <!-- Installed from a pallet (scripts/StationDelivery.lua): only this has to be free. The dispenser itself,
-         without the room in front that the construction menu keeps clear. -->
-    <stationDelivery>
+         without the room in front that the construction menu keeps clear.
+         pallet: what it is packed in when it is reset to the shop (scripts/StationInventory.lua). -->
+    <stationDelivery pallet="pallets/dispenserPallet.xml" palletOption="hydraulicOil">
         <box min="-0.5 0 -0.41" max="0.5 1.9 0.41"/>
     </stationDelivery>
 

@@ -26,6 +26,7 @@ Requires FS25_AdvancedDamageSystem.
 Changelog
 0.1.0.5
 - New: Fluid Dispenser (Pallet), in the shop with the ADS vehicle maintenance items. Choose the fluid when buying, take it to the spot with forks and install it on foot, outside or on the floor of a building. Needs ADS 0.13.5.0 or newer.
+- New: the pallet and installed single dispensers are listed in the ADS menu under Inventory, Tools & Equipment. Sell them from there, or reset them to the shop, where the dispenser comes packed on a pallet again. A drum stays where the dispenser stood.
 0.1.0.4
 - New: the Fluid Drain Pit can be placed inside a building. The apron sits level with the floor, and the floor opens over the pan.
 0.1.0.3
@@ -123,6 +124,7 @@ Changelog
         <text name="fcs_pallet_cancel"><en>Cancel installation</en><de>Aufstellen abbrechen</de></text>
         <text name="fcs_pallet_noRoom"><en>Doesn't fit here</en><de>Passt hier nicht</de></text>
         <text name="fcs_pallet_blocked"><en>The station can't be installed here</en><de>Die Station kann hier nicht aufgestellt werden</de></text>
+        <text name="fcs_pallet_shopFull"><en>No free space at the shop for the pallet</en><de>Am Shop ist kein Platz für die Palette frei</de></text>
         <text name="fcs_pallet_fluid"><en>Fluid</en><de>Flüssigkeit</de></text>
         <text name="fcs_fluid_motorOil"><en>Motor Oil</en><de>Motoröl</de></text>
         <text name="fcs_fluid_uttoOil"><en>UTTO</en><de>UTTO</de></text>
