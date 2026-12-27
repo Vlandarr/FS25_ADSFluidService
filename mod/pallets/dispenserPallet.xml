@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!-- Single fluid dispenser, packed on a pallet. Bought in the shop, hauled with forks to the spot and
+     swapped there for dispensers/fluidDispenser_<fluid>.xml (scripts/StationDelivery.lua).
+     The price has to match those placeables. The i3d is made by blender_scripts/make_dispenser_pallet.py. -->
+<vehicle type="portableStationPallet">
+    <storeData>
+        <name>$l10n_fcs_pallet_dispenser_name</name>
+        <functions>
+            <function>$l10n_fcs_pallet_dispenser_function</function>
+        </functions>
+        <image>store/store_dispenserPallet.dds</image>
+        <price>5000</price>
+        <allowLeasing>false</allowLeasing>
+        <canBeSold>true</canBeSold>
+        <lifetime>1000</lifetime>
+        <dailyUpkeep>0</dailyUpkeep>
+        <rotation>0</rotation>
+        <brand>NONE</brand>
+        <category>adsVehicleMaintenance</category>
+        <financeCategory>OTHER</financeCategory>
+        <shopHeight>2.31</shopHeight>
+    </storeData>
+
+    <base>
+        <typeDesc>$l10n_fcs_pallet_dispenser_name</typeDesc>
+        <filename>pallets/dispenserPallet.i3d</filename>
+        <size width="1.56" length="1.16" height="2.31"/>
+        <input allowed="false"/>
+        <supportsPickUp>false</supportsPickUp>
+        <canBeReset>true</canBeReset>
+        <components>
+            <component centerOfMass="0 0.7 0" solverIterationCount="10" mass="280"/>
+        </components>
+    </base>
+
+    <!-- saveId = option in stationDelivery below -->
+    <designConfigurations title="$l10n_fcs_pallet_fluid">
+        <designConfiguration name="$l10n_fcs_fluid_motorOil" saveId="motorOil" price="0" isDefault="true">
+            <objectChange node="fluid_motorOil" visibilityActive="true" visibilityInactive="false"/>
+        </designConfiguration>
+        <designConfiguration name="$l10n_fcs_fluid_uttoOil" saveId="uttoOil" price="0">
+            <objectChange node="fluid_uttoOil" visibilityActive="true" visibilityInactive="false"/>
+        </designConfiguration>
+        <designConfiguration name="$l10n_fcs_fluid_hydraulicOil" saveId="hydraulicOil" price="0">
+            <objectChange node="fluid_hydraulicOil" visibilityActive="true" visibilityInactive="false"/>
+        </designConfiguration>
+        <designConfiguration name="$l10n_fcs_fluid_coolant" saveId="coolant" price="0">
+            <objectChange node="fluid_coolant" visibilityActive="true" visibilityInactive="false"/>
+        </designConfiguration>
+        <designConfiguration name="$l10n_fcs_fluid_gearOil" saveId="gearOil" price="0">
+            <objectChange node="fluid_gearOil" visibilityActive="true" visibilityInactive="false"/>
+        </designConfiguration>
+    </designConfigurations>
+
+    <stationDelivery mountPoint="mountPoint" placeable="dispensers/fluidDispenser_motorOil.xml">
+        <option saveId="uttoOil"      placeable="dispensers/fluidDispenser_uttoOil.xml"/>
+        <option saveId="hydraulicOil" placeable="dispensers/fluidDispenser_hydraulicOil.xml"/>
+        <option saveId="coolant"      placeable="dispensers/fluidDispenser_coolant.xml"/>
+        <option saveId="gearOil"      placeable="dispensers/fluidDispenser_gearOil.xml"/>
+    </stationDelivery>
+
+    <dynamicMount triggerNode="dynamicMountTrigger" triggerForceAcceleration="4" additionalMountDistance="0.8" jointTransY="0.105" jointLimitToRotY="true"/>
+    <tensionBeltObject>
+        <meshNodes>
+            <meshNode node="beltPackage"/>
+        </meshNodes>
+    </tensionBeltObject>
+
+    <i3dMappings>
+        <i3dMapping id="beltPackage" node="0&gt;0"/>
+        <i3dMapping id="dynamicMountTrigger" node="0&gt;7"/>
+        <i3dMapping id="fluid_coolant" node="0&gt;8"/>
+        <i3dMapping id="fluid_gearOil" node="0&gt;9"/>
+        <i3dMapping id="fluid_hydraulicOil" node="0&gt;10"/>
+        <i3dMapping id="fluid_motorOil" node="0&gt;11"/>
+        <i3dMapping id="fluid_uttoOil" node="0&gt;12"/>
+        <i3dMapping id="mountPoint" node="0&gt;13"/>
+    </i3dMappings>
+</vehicle>

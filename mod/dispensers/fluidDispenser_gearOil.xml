@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!-- FS25 placeable: single stationary ADS fluid dispenser (Gear Oil) with an invisible pad collision (for selling).
+     Only comes from a pallet, so it is not in the construction menu.
+     The dispenser itself is the vehicle dispensers/dispenser_gearOil.xml, spawned at linkNode on the ground
+     by scripts/PlaceableFluidChangeStation.lua and locked in place (kinematic, no reset, no pick-up). -->
+<placeable type="fluidChangeStation">
+    <storeData>
+        <name>Fluid Dispensing Station (Gear Oil)</name>
+        <functions>
+            <function>Fixed Gear Oil dispenser with its own ADS oil gun. Bring a 200 l drum over on an ADS oil dispenser trolley.</function>
+        </functions>
+        <image>store/store_fluidDispenserRow.dds</image>
+        <price>5000</price>
+        <dailyUpkeep>2</dailyUpkeep>
+        <lifetime>1000</lifetime>
+        <rotation>0</rotation>
+        <brand>NONE</brand>
+        <species>PLACEABLE</species>
+        <category>placeableMisc</category>
+        <showInStore>false</showInStore>
+    </storeData>
+
+    <base>
+        <filename>dispensers/fluidDispenserPad.i3d</filename>
+        <canBeRenamed>false</canBeRenamed>
+    </base>
+
+    <placement useRandomYRotation="false" useManualYRotation="true">
+        <testAreas>
+            <testArea startNode="testArea1Start" endNode="testArea1End"/>
+        </testAreas>
+    </placement>
+
+    <clearAreas>
+        <clearArea startNode="clearArea1" widthNode="clearArea1Width" heightNode="clearArea1Height"/>
+    </clearAreas>
+
+    <leveling requireLeveling="true" maxSmoothDistance="2" maxSlope="75" maxEdgeAngle="30">
+        <levelAreas>
+            <levelArea startNode="levelArea1" widthNode="levelArea1Width" heightNode="levelArea1Height" groundType="gravel"/>
+        </levelAreas>
+    </leveling>
+
+    <indoorAreas/>
+
+    <ai>
+        <updateAreas/>
+    </ai>
+
+    <tipOcclusionUpdateAreas>
+        <tipOcclusionUpdateArea startNode="tipOcclusionUpdateArea" endNode="tipOcclusionUpdateAreaEnd"/>
+    </tipOcclusionUpdateAreas>
+
+    <fluidChangeStationVehicles>
+        <vehicle xmlFilename="dispensers/dispenser_gearOil.xml" linkNode="linkNode"/>
+    </fluidChangeStationVehicles>
+
+    <!-- Installed from a pallet (scripts/StationDelivery.lua): only this has to be free. The dispenser itself,
+         without the room in front that the construction menu keeps clear. -->
+    <stationDelivery>
+        <box min="-0.5 0 -0.41" max="0.5 1.9 0.41"/>
+    </stationDelivery>
+
+    <i3dMappings>
+        <i3dMapping id="fluidDispenserPad"         node="0>"/>
+        <i3dMapping id="clearArea1"                node="0>0|0"/>
+        <i3dMapping id="clearArea1Height"          node="0>0|0|0"/>
+        <i3dMapping id="clearArea1Width"           node="0>0|0|1"/>
+        <i3dMapping id="levelArea1"                node="0>2|0"/>
+        <i3dMapping id="levelArea1Height"          node="0>2|0|0"/>
+        <i3dMapping id="levelArea1Width"           node="0>2|0|1"/>
+        <i3dMapping id="linkNode"                  node="0>3"/>
+        <i3dMapping id="testArea1Start"            node="0>4|0"/>
+        <i3dMapping id="testArea1End"              node="0>4|0|0"/>
+        <i3dMapping id="tipOcclusionUpdateArea"    node="0>5"/>
+        <i3dMapping id="tipOcclusionUpdateAreaEnd" node="0>5|0"/>
+    </i3dMappings>
+</placeable>

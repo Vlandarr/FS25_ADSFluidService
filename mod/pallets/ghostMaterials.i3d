@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!-- See-through green and red for the preview while a station from a pallet is being placed
+     (scripts/StationDelivery.lua): first shape = free, second = blocked. Same colours as ADS's previews.
+     Only the materials are used. The shapeId only has to be a mesh in the shapes file. -->
+<i3D name="ghostMaterials" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Files/>
+  <Materials>
+    <Material name="fcs_ghostFree" materialId="1" diffuseColor="0.35 0.85 0.15 0.4" alphaBlending="true" emissiveColor="0.12 0.3 0.04 1" specularColor="0.3 1 0"/>
+    <Material name="fcs_ghostBlocked" materialId="2" diffuseColor="0.9 0.1 0.05 0.4" alphaBlending="true" emissiveColor="0.35 0.03 0.02 1" specularColor="0.3 1 0"/>
+  </Materials>
+  <Shapes externalShapesFile="../dispensers/fluidChangeStationDispenser.i3d.shapes"/>
+  <Scene>
+    <Shape name="free" nodeId="1" shapeId="9" materialIds="1" nonRenderable="true"/>
+    <Shape name="blocked" nodeId="2" shapeId="9" materialIds="2" nonRenderable="true"/>
+  </Scene>
+</i3D>

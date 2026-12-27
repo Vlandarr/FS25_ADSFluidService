@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <modDesc descVersion="114">
     <author>James</author>
-    <version>0.1.0.4</version>
+    <version>0.1.0.5</version>
     <title>
         <en>Fluid Service Stations (ADS)</en>
     </title>
@@ -24,6 +24,8 @@ Ramp Placement (Fluid Service Station and Fluid Drain Station): Both, Left Only 
 Requires FS25_AdvancedDamageSystem.
 
 Changelog
+0.1.0.5
+- New: Fluid Dispenser (Pallet), in the shop with the ADS vehicle maintenance items. Choose the fluid when buying, take it to the spot with forks and install it on foot, outside or on the floor of a building. Needs ADS 0.13.5.0 or newer.
 0.1.0.4
 - New: the Fluid Drain Pit can be placed inside a building. The apron sits level with the floor, and the floor opens over the pan.
 0.1.0.3
@@ -55,6 +57,7 @@ Changelog
     <specializations>
         <specialization name="fluidChangeStationSump" className="FluidChangeStationSump" filename="scripts/FluidChangeStationSump.lua"/>
         <specialization name="fluidChangeStationDispenser" className="FluidChangeStationDispenser" filename="scripts/FluidChangeStationDispenser.lua"/>
+        <specialization name="stationDelivery" className="StationDelivery" filename="scripts/StationDelivery.lua"/>
     </specializations>
 
     <vehicleTypes>
@@ -69,6 +72,11 @@ Changelog
         <type name="fluidChangeStationDispenser" filename="$dataS/scripts/vehicles/Vehicle.lua" parent="pallet">
             <specialization name="handToolHolders"/>
             <specialization name="fluidChangeStationDispenser"/>
+        </type>
+        <!-- Station bought as a pallet, set-up as ADS's wall heater pallet. "portable" keeps ADS from treating
+             it as a machine with wear and service. -->
+        <type name="portableStationPallet" filename="$dataS/scripts/vehicles/Vehicle.lua" parent="base">
+            <specialization name="stationDelivery"/>
         </type>
     </vehicleTypes>
 
@@ -86,6 +94,16 @@ Changelog
         </type>
     </placeableTypes>
 
+    <actions>
+        <action name="FCS_ROTATE_STATION" category="ONFOOT" axisType="FULL" displayCategory="PLAYER_INTERACTIVE"/>
+    </actions>
+    <inputBinding>
+        <actionBinding action="FCS_ROTATE_STATION">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_comma" axisComponent="+"/>
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_period" axisComponent="-"/>
+        </actionBinding>
+    </inputBinding>
+
     <l10n>
         <text name="fcs_drum_to_station"><en>Put drum on dispenser</en><de>Fass auf Zapfstation stellen</de></text>
         <text name="fcs_drum_to_trolley"><en>Put drum on trolley</en><de>Fass auf Fasswagen stellen</de></text>
@@ -97,6 +115,22 @@ Changelog
         <text name="fcs_dispensers_3"><en>Motor-UTTO-Coolant</en><de>Motoröl-UTTO-Kühlmittel</de></text>
         <text name="fcs_dispensers_4"><en>Motor-UTTO-Coolant-Hydraulic</en><de>Motoröl-UTTO-Kühlmittel-Hydrauliköl</de></text>
         <text name="fcs_dispensers_5"><en>Motor-UTTO-Coolant-Hydraulic-Gear Oil</en><de>Motoröl-UTTO-Kühlmittel-Hydrauliköl-Getriebeöl</de></text>
+        <text name="input_FCS_ROTATE_STATION"><en>Turn station</en><de>Station drehen</de></text>
+        <text name="input_FCS_ROTATE_STATION_1"><en>Turn station left</en><de>Station nach links drehen</de></text>
+        <text name="input_FCS_ROTATE_STATION_2"><en>Turn station right</en><de>Station nach rechts drehen</de></text>
+        <text name="fcs_pallet_install"><en>Install</en><de>Aufstellen</de></text>
+        <text name="fcs_pallet_confirm"><en>Install here</en><de>Hier aufstellen</de></text>
+        <text name="fcs_pallet_cancel"><en>Cancel installation</en><de>Aufstellen abbrechen</de></text>
+        <text name="fcs_pallet_noRoom"><en>Doesn't fit here</en><de>Passt hier nicht</de></text>
+        <text name="fcs_pallet_blocked"><en>The station can't be installed here</en><de>Die Station kann hier nicht aufgestellt werden</de></text>
+        <text name="fcs_pallet_fluid"><en>Fluid</en><de>Flüssigkeit</de></text>
+        <text name="fcs_fluid_motorOil"><en>Motor Oil</en><de>Motoröl</de></text>
+        <text name="fcs_fluid_uttoOil"><en>UTTO</en><de>UTTO</de></text>
+        <text name="fcs_fluid_hydraulicOil"><en>Hydraulic Oil</en><de>Hydrauliköl</de></text>
+        <text name="fcs_fluid_coolant"><en>Coolant</en><de>Kühlmittel</de></text>
+        <text name="fcs_fluid_gearOil"><en>Gear Oil</en><de>Getriebeöl</de></text>
+        <text name="fcs_pallet_dispenser_name"><en>Fluid Dispenser (Pallet)</en><de>Zapfstation (Palette)</de></text>
+        <text name="fcs_pallet_dispenser_function"><en>A fixed fluid dispenser on a pallet. Take it to the spot with forks, then install it on foot, outside or inside a building.</en><de>Eine feste Zapfstation auf einer Palette. Mit der Gabel zum Platz bringen und zu Fuß aufstellen, im Freien oder in einem Gebäude.</de></text>
     </l10n>
 
     <storeItems>
@@ -108,6 +142,9 @@ Changelog
         <storeItem xmlFilename="dispensers/fluidDispenser_hydraulicOil.xml"/>
         <storeItem xmlFilename="dispensers/fluidDispenser_coolant.xml"/>
         <storeItem xmlFilename="dispensers/fluidDispenserRow.xml"/>
+        <!-- stations on pallets, and the one placeable only they lead to -->
+        <storeItem xmlFilename="pallets/dispenserPallet.xml"/>
+        <storeItem xmlFilename="dispensers/fluidDispenser_gearOil.xml"/>
         <!-- vehicles spawned by the placeables (hidden from the shop) -->
         <storeItem xmlFilename="fluidChangeStationSump.xml"/>
         <storeItem xmlFilename="fluidDrainPitSump.xml"/>

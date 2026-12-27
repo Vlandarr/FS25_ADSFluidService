@@ -58,6 +58,12 @@
         <vehicle xmlFilename="dispensers/dispenser_motorOil.xml" linkNode="linkNode"/>
     </fluidChangeStationVehicles>
 
+    <!-- Installed from a pallet (scripts/StationDelivery.lua): only this has to be free. The dispenser itself,
+         without the room in front that the construction menu keeps clear. -->
+    <stationDelivery>
+        <box min="-0.5 0 -0.41" max="0.5 1.9 0.41"/>
+    </stationDelivery>
+
     <i3dMappings>
         <i3dMapping id="fluidDispenserPad"         node="0>"/>
         <i3dMapping id="clearArea1"                node="0>0|0"/>

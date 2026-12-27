@@ -140,6 +140,8 @@ function PlaceableFluidChangeStation.registerXMLPaths(schema, basePath)
     schema:register(XMLValueType.VECTOR_TRANS, key .. "#translation", "Spawn position local to the root", "0 0 0")
     schema:register(XMLValueType.VECTOR_ROT, key .. "#rotation", "Spawn rotation local to the root", "0 0 0")
     schema:register(XMLValueType.NODE_INDEX, basePath .. ".fluidChangeStationVehicles.hideOnPlacement(?)#node", "Placement guide node, hidden once placed")
+    schema:register(XMLValueType.VECTOR_TRANS, basePath .. ".stationDelivery.box(?)#min", "Solid part when installed from a pallet, lowest corner")
+    schema:register(XMLValueType.VECTOR_TRANS, basePath .. ".stationDelivery.box(?)#max", "Solid part when installed from a pallet, highest corner")
     schema:setXMLSpecializationType()
 end
 
@@ -204,6 +206,14 @@ function PlaceableFluidChangeStation:onLoad(savegame)
     end)
     applyDispenserSet(self, spec)
     spec.previews = {}
+    -- Read by StationDelivery.lua
+    self.fcsDeliveryBoxes = {}
+    xmlFile:iterate("placeable.stationDelivery.box", function(_, key)
+        table.insert(self.fcsDeliveryBoxes, {
+            min = {xmlFile:getValue(key .. "#min", "0 0 0")},
+            max = {xmlFile:getValue(key .. "#max", "0 0 0")}
+        })
+    end)
 end
 
 function PlaceableFluidChangeStation:onPostLoad(savegame)
