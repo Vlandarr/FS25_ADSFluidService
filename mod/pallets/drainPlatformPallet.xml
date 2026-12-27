@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!-- Fluid Drain Station with the back platform, without dispensers, packed on a pallet.
+     Swapped for its placeable by scripts/StationDelivery.lua. The price has to match that placeable.
+     The i3d is made by blender_scripts/make_station_pallets.py and patch_pallet_i3d.py. -->
+<vehicle type="portableStationPallet">
+    <storeData>
+        <name>$l10n_fcs_pallet_platform_name</name>
+        <functions>
+            <function>$l10n_fcs_pallet_platform_function</function>
+        </functions>
+        <image>store/store_drainPlatformPallet.dds</image>
+        <price>70000</price>
+        <allowLeasing>false</allowLeasing>
+        <canBeSold>true</canBeSold>
+        <lifetime>1000</lifetime>
+        <dailyUpkeep>0</dailyUpkeep>
+        <rotation>0</rotation>
+        <brand>NONE</brand>
+        <category>adsVehicleMaintenance</category>
+        <financeCategory>OTHER</financeCategory>
+        <shopHeight>3.02</shopHeight>
+    </storeData>
+
+    <base>
+        <typeDesc>$l10n_fcs_pallet_platform_name</typeDesc>
+        <filename>pallets/drainPlatformPallet.i3d</filename>
+        <size width="4.28" length="2.16" height="3.02"/>
+        <input allowed="false"/>
+        <supportsPickUp>false</supportsPickUp>
+        <canBeReset>true</canBeReset>
+        <components>
+            <component centerOfMass="0 0.85 0" solverIterationCount="10" mass="2000"/>
+        </components>
+    </base>
+
+    <!-- saveId = option in stationDelivery below -->
+    <designConfigurations title="$l10n_fcs_config_rampPlacement">
+        <designConfiguration name="$l10n_fcs_ramps_both" saveId="both" price="0" isDefault="true"/>
+        <designConfiguration name="$l10n_fcs_ramps_leftOnly" saveId="leftOnly" price="0"/>
+        <designConfiguration name="$l10n_fcs_ramps_rightOnly" saveId="rightOnly" price="0"/>
+    </designConfigurations>
+
+    <stationDelivery mountPoint="mountPoint" placeable="fluidDrainStationPlatform.xml" placeableConfig="rampPlacement">
+        <option saveId="both"      config="both"/>
+        <option saveId="leftOnly"  config="leftOnly"/>
+        <option saveId="rightOnly" config="rightOnly"/>
+    </stationDelivery>
+
+    <!-- jointTransY: the forks lie against the underside of the deck (0.18 m) -->
+    <dynamicMount triggerNode="dynamicMountTrigger" triggerForceAcceleration="4" additionalMountDistance="0.8" jointTransY="0.145" jointLimitToRotY="true"/>
+    <tensionBeltObject>
+        <meshNodes>
+            <meshNode node="beltPackage"/>
+        </meshNodes>
+    </tensionBeltObject>
+
+    <i3dMappings>
+        <i3dMapping id="beltPackage" node="0&gt;0"/>
+        <i3dMapping id="dynamicMountTrigger" node="0&gt;16"/>
+        <i3dMapping id="mountPoint" node="0&gt;19"/>
+    </i3dMappings>
+</vehicle>

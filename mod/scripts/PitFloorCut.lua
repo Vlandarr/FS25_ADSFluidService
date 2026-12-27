@@ -327,6 +327,17 @@ local function findBuilding(self, x, z, rotY)
     return nil, nil, nil
 end
 
+function PitFloorCut.isPit(placeable)
+    local spec = placeable[SPEC]
+    return spec ~= nil and spec.isActive == true
+end
+
+--- Height of the floor if the pit can be sunk into a building's floor here, otherwise nil.
+function PitFloorCut.getIndoorFloor(pit, x, z, rotY)
+    local _, floorY = findBuilding(pit, x, z, rotY)
+    return floorY
+end
+
 local function getRootPose(self)
     local x, y, z = getWorldTranslation(self.rootNode)
     local dirX, _, dirZ = localDirectionToWorld(self.rootNode, 0, 0, 1)

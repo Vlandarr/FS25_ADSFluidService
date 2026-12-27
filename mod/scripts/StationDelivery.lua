@@ -11,15 +11,22 @@
 --    .option(?)#saveId     saveId of the pallet's design option
 --    .option(?)#placeable  placeable XML with this option (optional)
 --    .option(?)#config     saveId of the placeable's option (optional)
+--    .option(?)#beltMesh   mesh for tension belts with this option (optional)
+--    #platformPlaceable    placeable XML instead, when it snaps to a platform (optional)
 --  XML (placeable): placeable.stationDelivery.box(?)
 --    #min #max         solid parts, local to the root. Only these have to be free,
 --                      so a station fits next to a wall.
+--    #options          only there with these options
+--  XML (placeable): placeable.stationDelivery.platform
+--    deck a row of dispensers snaps to when the player looks at it
 --
 --  * ADS only knows its own pallets. Its functions are wrapped, so that they
 --    pass ours on to this file. Without ADS_HeaterDelivery (older ADS) the
 --    pallets are not offered in the shop.
 --  * On a floor (building, slab) nothing is changed. On open ground the
 --    placeable's own leveling is applied, as from the construction menu.
+--  * The Fluid Drain Pit goes into the ground. Inside a building it opens the
+--    floor (PitFloorCut.lua) and needs what it needs from the construction menu.
 --  * The client only sends pallet and pose. The server checks everything again.
 -- ==========================================================
 
@@ -45,6 +52,7 @@ local MAX_FLOOR_STEP = 0.04
 local PROBE_ABOVE, PROBE_BELOW = 1, 2
 local FLOOR_CLEARANCE = 0.1      -- things lower than this above the floor are not in the way
 local WALL_STEP_BACK = 0.3
+local PLATFORM_MARGIN = 0.4      -- looking this close to a platform's deck snaps to it
 
 local active                     -- running preview: pallet, placeable, pose, state
 local hooksInstalled = false
@@ -107,17 +115,25 @@ local function getMayBuild(player, connection)
     return g_currentMission:getHasPlayerPermission(Farm.PERMISSION.BUY_PLACEABLE or "buyPlaceable", connection, player.farmId)
 end
 
---- Placeable this pallet becomes, and its configurations.
-local function getProduct(pallet)
-    local spec = pallet[SPEC]
+--- Chosen option of the pallet: saveId, and what the XML says about it.
+local function getOption(pallet)
     local saveId
     local configId = pallet.configurations ~= nil and pallet.configurations.design or nil
     if configId ~= nil then
         local item = ConfigurationUtil.getConfigItemByConfigId(pallet.configFileName, "design", configId)
         saveId = item ~= nil and item.saveId or nil
     end
-    local option = saveId ~= nil and spec.options[saveId] or nil
+    return saveId ~= nil and pallet[SPEC].options[saveId] or nil
+end
+
+--- Placeable this pallet becomes, and its configurations.
+local function getProduct(pallet, isOnPlatform)
+    local spec = pallet[SPEC]
+    local option = getOption(pallet)
     local filename = option ~= nil and option.placeable or spec.placeable
+    if isOnPlatform then
+        filename = spec.platformPlaceable
+    end
     local storeItem = filename ~= nil and g_storeManager:getItemByXMLFilename(filename) or nil
     if storeItem == nil then
         return nil
@@ -130,8 +146,8 @@ local function getProduct(pallet)
     return storeItem, configurations
 end
 
-local function loadProduct(pallet, propertyState, x, y, z, yaw, callback, args)
-    local storeItem, configurations = getProduct(pallet)
+local function loadProduct(pallet, isOnPlatform, propertyState, x, y, z, yaw, callback, args)
+    local storeItem, configurations = getProduct(pallet, isOnPlatform)
     if storeItem == nil then
         Logging.error("StationDelivery: no station for pallet '%s'", tostring(pallet.configFileName))
         return false
@@ -189,11 +205,54 @@ end
 
 local overlapCheck = {}
 function overlapCheck:onOverlap(node)
-    if node == 0 or node == g_terrainNode or getHasTrigger(node) or getIsPartOf(node, self.pallet) then
+    if node == 0 or node == g_terrainNode or getHasTrigger(node) or getIsPartOf(node, self.pallet)
+        or (self.platform ~= nil and getIsPartOf(node, self.platform)) then
         return true
     end
     self.node = node
     return false
+end
+
+--- True when something is where the station's solid parts go.
+local function getIsBlocked(placeable, pallet, platform, x, y, z, yaw)
+    local mask = placeable:getPlacementOverlapMask()
+    for _, box in ipairs(placeable.fcsDeliveryBoxes) do
+        local bottom, top = math.max(box.min[2], FLOOR_CLEARANCE), box.max[2]
+        local wx, wz = toWorld(x, z, yaw, (box.min[1] + box.max[1]) * 0.5, (box.min[3] + box.max[3]) * 0.5)
+        overlapCheck.pallet, overlapCheck.platform, overlapCheck.node = pallet, platform, nil
+        overlapBox(wx, y + (bottom + top) * 0.5, wz, 0, yaw, 0,
+            (box.max[1] - box.min[1]) * 0.5, (top - bottom) * 0.5, (box.max[3] - box.min[3]) * 0.5,
+            "onOverlap", overlapCheck, mask, true, true, true, true)
+        overlapCheck.pallet, overlapCheck.platform = nil, nil
+        if overlapCheck.node ~= nil then
+            return true
+        end
+    end
+    return false
+end
+
+local function getIsInForbiddenPlace(placeable, x, y, z, yaw)
+    local mission = g_currentMission
+    return (mission.restrictedZones ~= nil and placeable:getHasOverlapWithZones(mission.restrictedZones, x, y, z, yaw))
+        or (mission.storeSpawnPlaces ~= nil and placeable:getHasOverlapWithPlaces(mission.storeSpawnPlaces, x, y, z, yaw))
+end
+
+--- Pit that is sunk into a building's floor: PitFloorCut knows what may be in the way there.
+local function getPitFit(placeable, pallet, farmId, x, floorY, z, yaw)
+    for _, box in ipairs(placeable.fcsDeliveryBoxes) do
+        for _, cx in ipairs({box.min[1], box.max[1]}) do
+            for _, cz in ipairs({box.min[3], box.max[3]}) do
+                local wx, wz = toWorld(x, z, yaw, cx, cz)
+                if not g_farmlandManager:getIsOwnedByFarmAtWorldPosition(farmId, wx, wz) then
+                    return false
+                end
+            end
+        end
+    end
+    local hasOverlap = placeable:getHasOverlap(x, floorY, z, yaw, function(node)
+        return not getIsPartOf(node, pallet) and placeable:isValidOverlapNode(node)
+    end)
+    return not hasOverlap and not getIsInForbiddenPlace(placeable, x, floorY, z, yaw)
 end
 
 --- Checks everything but the leveling. Returns whether the station fits, its height, and
@@ -202,6 +261,11 @@ local function getFit(placeable, pallet, farmId, x, y, z, yaw)
     local boxes = placeable.fcsDeliveryBoxes
     if boxes == nil or #boxes == 0 then
         return false, y, nil
+    end
+    local isPit = PitFloorCut.isPit(placeable)
+    local pitFloor = isPit and PitFloorCut.getIndoorFloor(placeable, x, z, yaw) or nil
+    if pitFloor ~= nil then
+        return getPitFit(placeable, pallet, farmId, x, pitFloor, z, yaw), pitFloor, "must"
     end
     local centerY = getFloor(x, y, z)
     if centerY == nil then
@@ -229,32 +293,16 @@ local function getFit(placeable, pallet, farmId, x, y, z, yaw)
     local isFlat = highest - lowest <= MAX_FLOOR_STEP
     local leveling
     if numTerrain == numPoints then
-        leveling = isFlat and "may" or "must"
+        leveling = isFlat and not isPit and "may" or "must"
         y = centerY
-    elseif isFlat then
+    elseif isFlat and not isPit then
         y = highest
     else
         return false, centerY, nil
     end
 
     -- Uneven ground is cut or filled up to the station's height, so it is not in the way.
-    local mask = placeable:getPlacementOverlapMask()
-    for _, box in ipairs(boxes) do
-        local bottom, top = math.max(box.min[2], FLOOR_CLEARANCE), box.max[2]
-        local wx, wz = toWorld(x, z, yaw, (box.min[1] + box.max[1]) * 0.5, (box.min[3] + box.max[3]) * 0.5)
-        overlapCheck.pallet, overlapCheck.node = pallet, nil
-        overlapBox(wx, y + (bottom + top) * 0.5, wz, 0, yaw, 0,
-            (box.max[1] - box.min[1]) * 0.5, (top - bottom) * 0.5, (box.max[3] - box.min[3]) * 0.5,
-            "onOverlap", overlapCheck, mask, true, true, true, true)
-        overlapCheck.pallet = nil
-        if overlapCheck.node ~= nil then
-            return false, y, leveling
-        end
-    end
-
-    local mission = g_currentMission
-    if (mission.restrictedZones ~= nil and placeable:getHasOverlapWithZones(mission.restrictedZones, x, y, z, yaw))
-        or (mission.storeSpawnPlaces ~= nil and placeable:getHasOverlapWithPlaces(mission.storeSpawnPlaces, x, y, z, yaw)) then
+    if getIsBlocked(placeable, pallet, nil, x, y, z, yaw) or getIsInForbiddenPlace(placeable, x, y, z, yaw) then
         return false, y, leveling
     end
     for _, area in ipairs(placeable.spec_placement.testAreas) do
@@ -263,6 +311,45 @@ local function getFit(placeable, pallet, farmId, x, y, z, yaw)
         end
     end
     return true, y, leveling
+end
+
+-- ----------------------------------------------------------
+--  Platform a dispenser row snaps to
+-- ----------------------------------------------------------
+local function getIsPlatformFor(placeable, farmId)
+    return placeable.fcsPlatform ~= nil and isLive(placeable) and placeable:getOwnerFarmId() == farmId
+end
+
+--- The farm's platform at the point the player looks at.
+local function findPlatform(pallet, farmId, x, y, z)
+    if pallet[SPEC].platformPlaceable == nil then
+        return nil
+    end
+    for _, placeable in ipairs(g_currentMission.placeableSystem.placeables) do
+        if getIsPlatformFor(placeable, farmId)
+            and PlaceableFluidChangeStation.getIsOnPlatform(placeable, x, y, z, PLATFORM_MARGIN) then
+            return placeable
+        end
+    end
+    return nil
+end
+
+--- The platform a pose sent by a player belongs to.
+local function findPlatformAtPose(pallet, farmId, x, y, z, yaw)
+    local platform = findPlatform(pallet, farmId, x, y, z)
+    if platform == nil then
+        return nil
+    end
+    local px, py, pz, pYaw = PlaceableFluidChangeStation.getPlatformPose(platform)
+    local isSame = MathUtil.vector3Length(x - px, y - py, z - pz) < 0.05 and math.cos(yaw - pYaw) > 0.999
+    return isSame and platform or nil
+end
+
+local function getPlatformFit(placeable, pallet, platform, farmId)
+    if not getIsPlatformFor(platform, farmId) or PlaceableFluidChangeStation.getStationOnPlatform(platform) ~= nil then
+        return false
+    end
+    return not getIsBlocked(placeable, pallet, platform, PlaceableFluidChangeStation.getPlatformPose(platform))
 end
 
 local function getIsInReach(pallet, player, x, y, z)
@@ -322,6 +409,9 @@ local function commit(order)
     if MathUtil.vector3Length(px - order.px, py - order.py, pz - order.pz) > MAX_PALLET_MOVE then
         return finishOrder(order, false)
     end
+    if order.platform ~= nil and not getPlatformFit(placeable, pallet, order.platform, order.farmId) then
+        return finishOrder(order, false)
+    end
     placeable:setPose(order.x, order.y, order.z, 0, order.yaw, 0)
     placeable.price = pallet:getPrice()
     -- The pallet may stand where the station goes: out of the physics before the station is in.
@@ -338,6 +428,9 @@ function StationDelivery:onStationLoaded(placeable, loadingState, order)
     order.placeable = placeable
     if loadingState ~= PlaceableLoadingState.OK or not isLive(placeable) or not getCanInstall(order) then
         return finishOrder(order, false)
+    end
+    if order.platform ~= nil then
+        return commit(order)
     end
     local fits, y, leveling = getFit(placeable, order.pallet, order.farmId, order.x, order.y, order.z, order.yaw)
     if not fits then
@@ -368,8 +461,12 @@ function StationDelivery.installServer(pallet, player, x, y, z, yaw, connection)
         return false
     end
     order.px, order.py, order.pz = getWorldTranslation(pallet.rootNode)
+    order.platform = findPlatformAtPose(pallet, player.farmId, x, y, z, yaw)
+    if order.platform ~= nil then
+        order.x, order.y, order.z, order.yaw = PlaceableFluidChangeStation.getPlatformPose(order.platform)
+    end
     pallet[SPEC].order = order
-    if not loadProduct(pallet, PlaceablePropertyState.OWNED, x, y, z, yaw, StationDelivery.onStationLoaded, order) then
+    if not loadProduct(pallet, order.platform ~= nil, PlaceablePropertyState.OWNED, x, y, z, yaw, StationDelivery.onStationLoaded, order) then
         pallet[SPEC].order = nil
         return false
     end
@@ -467,7 +564,7 @@ local function updateLeveling(leveling)
         local preview = active
         pose = {x = active.x, y = active.y, z = active.z, yaw = active.yaw}
         preview.levelPose, preview.isLevelTestRunning = pose, true
-        preview.placeable:applyDeformation(true, function(errorCode)
+        preview.onGround:applyDeformation(true, function(errorCode)
             preview.isLevelTestRunning = false
             pose.isAllowed = errorCode == TerrainDeformation.STATE_SUCCESS
             if preview.isCanceled then
@@ -478,11 +575,32 @@ local function updateLeveling(leveling)
     return false
 end
 
+--- A row looks different on a platform, so it has two previews. Shows one of them.
+local function showPreview(isOnPlatform)
+    local placeable = isOnPlatform and active.onPlatform or active.onGround
+    if active.placeable ~= placeable then
+        setVisibility(active.placeable.rootNode, false)
+        setVisibility(placeable.rootNode, true)
+        active.placeable, active.shownAllowed = placeable, nil
+    end
+end
+
 local function updatePose(player)
     local x, y, z = getLookPoint(player)
     if x == nil then
         return false
     end
+    local platform = findPlatform(active.pallet, player.farmId, x, y, z)
+    showPreview(platform ~= nil)
+    if platform ~= nil then
+        active.x, active.y, active.z, active.platformYaw = PlaceableFluidChangeStation.getPlatformPose(platform)
+        active.placeable:setPreviewPosition(active.x, active.y, active.z, 0, active.platformYaw, 0)
+        active.isAllowed = getPlatformFit(active.placeable, active.pallet, platform, player.farmId)
+            and getIsInReach(active.pallet, player, active.x, active.y, active.z)
+        updateGhost()
+        return true
+    end
+    active.platformYaw = nil
     active.x, active.y, active.z = x, y, z
     local fits, fitY, leveling = getFit(active.placeable, active.pallet, player.farmId, x, y, z, active.yaw)
     active.y = fitY
@@ -510,13 +628,17 @@ function StationDelivery.getControlKey(pallet, player)
 end
 
 function StationDelivery.deletePreview(preview)
-    if preview.placeable ~= nil and not preview.isLevelTestRunning then
-        if isLive(preview.placeable) then
-            preview.placeable:delete()
-        end
-        preview.placeable = nil
+    if preview.isLevelTestRunning then
+        return
     end
-    if preview.materialRoot ~= nil and preview.placeable == nil then
+    for _, name in ipairs({"onGround", "onPlatform"}) do
+        if preview[name] ~= nil and isLive(preview[name]) then
+            preview[name]:delete()
+        end
+        preview[name] = nil
+    end
+    preview.placeable = nil
+    if preview.materialRoot ~= nil and preview.numLoading == 0 then
         delete(preview.materialRoot)
         g_i3DManager:releaseSharedI3DFile(preview.materialRequest)
         preview.materialRoot = nil
@@ -547,21 +669,40 @@ function StationDelivery.cancel()
     if rotateEventId ~= nil then
         g_inputBinding:setActionEventActive(rotateEventId, false)
     end
-    if preview.placeable ~= nil and isLive(preview.placeable) then
-        setVisibility(preview.placeable.rootNode, false)
+    for _, placeable in pairs({preview.onGround, preview.onPlatform}) do
+        if isLive(placeable) then
+            setVisibility(placeable.rootNode, false)
+        end
     end
     StationDelivery.deletePreview(preview)
 end
 
-function StationDelivery:onPreviewLoaded(placeable, loadingState, preview)
-    preview.placeable = placeable
+function StationDelivery:onPreviewLoaded(placeable, loadingState, args)
+    local preview = args.preview
+    preview[args.name] = placeable
+    preview.numLoading = preview.numLoading - 1
     if preview.isCanceled then
         return StationDelivery.deletePreview(preview)
     end
     if loadingState ~= PlaceableLoadingState.OK or not isLive(placeable) then
         StationDelivery.cancel()
         StationDelivery.showDenied()
+    elseif preview.numLoading == 0 then
+        preview.placeable = preview.onGround
+        if preview.onPlatform ~= nil then
+            setVisibility(preview.onPlatform.rootNode, false)
+        end
     end
+end
+
+local function loadPreview(pallet, name, x, y, z)
+    active.numLoading = active.numLoading + 1
+    if not loadProduct(pallet, name == "onPlatform", PlaceablePropertyState.CONSTRUCTION_PREVIEW, x, y - 100, z, active.yaw,
+        StationDelivery.onPreviewLoaded, {preview = active, name = name}) then
+        active.numLoading = active.numLoading - 1
+        return false
+    end
+    return true
 end
 
 function StationDelivery.start(pallet)
@@ -577,13 +718,14 @@ function StationDelivery.start(pallet)
     local _, _, _, lookX, _, lookZ = player.targeter:getLastLookRay()
     local x, y, z = getWorldTranslation(pallet.rootNode)
     active = {pallet = pallet, materialRoot = root, materialRequest = request, isAllowed = false, numShapes = 0,
-        yaw = MathUtil.getYRotationFromDirection(-(lookX or 0), -(lookZ or 1)), x = x, y = y, z = z, nextProbe = 0, turn = 0}
+        yaw = MathUtil.getYRotationFromDirection(-(lookX or 0), -(lookZ or 1)), x = x, y = y, z = z, nextProbe = 0, numLoading = 0}
     setPromptKeys(true)
     if rotateEventId ~= nil then
         g_inputBinding:setActionEventActive(rotateEventId, true)
     end
-    if not loadProduct(pallet, PlaceablePropertyState.CONSTRUCTION_PREVIEW, x, y - 100, z, active.yaw,
-        StationDelivery.onPreviewLoaded, active) then
+    local preview = active
+    if not loadPreview(pallet, "onGround", x, y, z)
+        or (active == preview and pallet[SPEC].platformPlaceable ~= nil and not loadPreview(pallet, "onPlatform", x, y, z)) then
         StationDelivery.cancel()
         return false
     end
@@ -630,7 +772,7 @@ function StationDelivery.confirm()
         StationDelivery.showDenied()
         return false
     end
-    local pallet, x, y, z, yaw = active.pallet, active.x, active.y, active.z, active.yaw
+    local pallet, x, y, z, yaw = active.pallet, active.x, active.y, active.z, active.platformYaw or active.yaw
     StationDelivery.cancel()
     if g_server == nil then
         g_client:getServerConnection():sendEvent(StationDeliveryEvent.new(pallet, x, y, z, yaw))
@@ -756,10 +898,12 @@ function StationDelivery.initSpecialization()
     schema:setXMLSpecializationType("StationDelivery")
     schema:register(XMLValueType.NODE_INDEX, "vehicle.stationDelivery#mountPoint", "Node of the install marker")
     schema:register(XMLValueType.STRING, "vehicle.stationDelivery#placeable", "Placeable XML the pallet becomes")
+    schema:register(XMLValueType.STRING, "vehicle.stationDelivery#platformPlaceable", "Placeable XML the pallet becomes on a platform")
     schema:register(XMLValueType.STRING, "vehicle.stationDelivery#placeableConfig", "Placeable configuration set by the pallet's option")
     schema:register(XMLValueType.STRING, "vehicle.stationDelivery.option(?)#saveId", "Design option of the pallet")
     schema:register(XMLValueType.STRING, "vehicle.stationDelivery.option(?)#placeable", "Placeable XML with this option")
     schema:register(XMLValueType.STRING, "vehicle.stationDelivery.option(?)#config", "Option of the placeable configuration")
+    schema:register(XMLValueType.NODE_INDEX, "vehicle.stationDelivery.option(?)#beltMesh", "Mesh for tension belts with this option")
     schema:setXMLSpecializationType()
 end
 
@@ -769,6 +913,7 @@ end
 
 function StationDelivery.registerEventListeners(vehicleType)
     SpecializationUtil.registerEventListener(vehicleType, "onLoad", StationDelivery)
+    SpecializationUtil.registerEventListener(vehicleType, "onPostLoad", StationDelivery)
     SpecializationUtil.registerEventListener(vehicleType, "onDelete", StationDelivery)
 end
 
@@ -785,12 +930,17 @@ function StationDelivery:onLoad(savegame)
     end
     spec.node = xmlFile:getValue("vehicle.stationDelivery#mountPoint", nil, self.components, self.i3dMappings)
     spec.placeable = getPath("vehicle.stationDelivery#placeable")
+    spec.platformPlaceable = getPath("vehicle.stationDelivery#platformPlaceable")
     spec.placeableConfig = xmlFile:getValue("vehicle.stationDelivery#placeableConfig")
     spec.options = {}
     xmlFile:iterate("vehicle.stationDelivery.option", function(_, key)
         local saveId = xmlFile:getValue(key .. "#saveId")
         if saveId ~= nil then
-            spec.options[saveId] = {placeable = getPath(key .. "#placeable"), config = xmlFile:getValue(key .. "#config")}
+            spec.options[saveId] = {
+                placeable = getPath(key .. "#placeable"),
+                config = xmlFile:getValue(key .. "#config"),
+                beltMesh = xmlFile:getValue(key .. "#beltMesh", nil, self.components, self.i3dMappings)
+            }
         end
     end)
     StationInventory.installHooks()
@@ -799,6 +949,14 @@ function StationDelivery:onLoad(savegame)
     elseif installHooks() then
         -- Name and layout ADS looks for when it draws the marker.
         self.adsHeaterDelivery = {node = spec.node, model = "fluidStation"}
+    end
+end
+
+--- Belts go around the size that was bought, not around the largest one in the model.
+function StationDelivery:onPostLoad(savegame)
+    local option = getOption(self)
+    if option ~= nil and option.beltMesh ~= nil and self.spec_tensionBeltObject ~= nil then
+        self.spec_tensionBeltObject.meshNodes = {option.beltMesh}
     end
 end
 

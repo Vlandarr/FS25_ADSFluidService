@@ -124,6 +124,10 @@ function PlaceableFluidChangeStation.initSpecialization()
     addConfigType(PlaceableFluidChangeStation.DISPENSER_CONFIG, "fcs_config_dispenserSet", "Dispensers", FluidChangeStationDispenserSetItem)
 end
 
+function PlaceableFluidChangeStation.registerOverwrittenFunctions(placeableType)
+    SpecializationUtil.registerOverwrittenFunction(placeableType, "canBeSold", PlaceableFluidChangeStation.canBeSold)
+end
+
 function PlaceableFluidChangeStation.registerEventListeners(placeableType)
     SpecializationUtil.registerEventListener(placeableType, "onLoad", PlaceableFluidChangeStation)
     SpecializationUtil.registerEventListener(placeableType, "onPostLoad", PlaceableFluidChangeStation)
@@ -142,6 +146,11 @@ function PlaceableFluidChangeStation.registerXMLPaths(schema, basePath)
     schema:register(XMLValueType.NODE_INDEX, basePath .. ".fluidChangeStationVehicles.hideOnPlacement(?)#node", "Placement guide node, hidden once placed")
     schema:register(XMLValueType.STRING, basePath .. ".stationDelivery#pallet", "Pallet XML the station can be packed in")
     schema:register(XMLValueType.STRING, basePath .. ".stationDelivery#palletOption", "Design option (saveId) of that pallet")
+    schema:register(XMLValueType.STRING, basePath .. ".stationDelivery#config", "Placeable configuration whose chosen saveId is the pallet's option, and that .box#options refers to")
+    schema:register(XMLValueType.STRING, basePath .. ".stationDelivery.box(?)#options", "Only there with these options (saveIds of #config)")
+    schema:register(XMLValueType.VECTOR_TRANS, basePath .. ".stationDelivery.platform#translation", "Where a dispenser row snaps to")
+    schema:register(XMLValueType.VECTOR_TRANS, basePath .. ".stationDelivery.platform#min", "Deck, lowest corner")
+    schema:register(XMLValueType.VECTOR_TRANS, basePath .. ".stationDelivery.platform#max", "Deck, highest corner")
     schema:register(XMLValueType.VECTOR_TRANS, basePath .. ".stationDelivery.box(?)#min", "Solid part when installed from a pallet, lowest corner")
     schema:register(XMLValueType.VECTOR_TRANS, basePath .. ".stationDelivery.box(?)#max", "Solid part when installed from a pallet, highest corner")
     schema:setXMLSpecializationType()
@@ -211,14 +220,28 @@ function PlaceableFluidChangeStation:onLoad(savegame)
     -- Read by StationInventory.lua and StationDelivery.lua
     local pallet = xmlFile:getValue("placeable.stationDelivery#pallet")
     self.fcsPallet = pallet ~= nil and Utils.getFilename(pallet, self.baseDirectory) or nil
-    self.fcsPalletOption = xmlFile:getValue("placeable.stationDelivery#palletOption")
+    local configName = xmlFile:getValue("placeable.stationDelivery#config")
+    local configItem = configName ~= nil and self.configurations ~= nil
+        and ConfigurationUtil.getConfigItemByConfigId(self.configFileName, configName, self.configurations[configName]) or nil
+    local option = configItem ~= nil and configItem.saveId or nil
+    self.fcsPalletOption = option or xmlFile:getValue("placeable.stationDelivery#palletOption")
     self.fcsDeliveryBoxes = {}
     xmlFile:iterate("placeable.stationDelivery.box", function(_, key)
-        table.insert(self.fcsDeliveryBoxes, {
-            min = {xmlFile:getValue(key .. "#min", "0 0 0")},
-            max = {xmlFile:getValue(key .. "#max", "0 0 0")}
-        })
+        local options = xmlFile:getValue(key .. "#options")
+        if options == nil or option == nil or (" " .. options .. " "):find(" " .. option .. " ", 1, true) ~= nil then
+            table.insert(self.fcsDeliveryBoxes, {
+                min = {xmlFile:getValue(key .. "#min", "0 0 0")},
+                max = {xmlFile:getValue(key .. "#max", "0 0 0")}
+            })
+        end
     end)
+    if xmlFile:hasProperty("placeable.stationDelivery.platform") then
+        self.fcsPlatform = {
+            translation = {xmlFile:getValue("placeable.stationDelivery.platform#translation", "0 0 0")},
+            min = {xmlFile:getValue("placeable.stationDelivery.platform#min", "0 0 0")},
+            max = {xmlFile:getValue("placeable.stationDelivery.platform#max", "0 0 0")}
+        }
+    end
 end
 
 function PlaceableFluidChangeStation:onPostLoad(savegame)
@@ -369,6 +392,54 @@ local function getSpawnTransform(self, entry)
     local dx, _, dz = localDirectionToWorld(self.rootNode, 0, 0, 1)
     local rootRy = MathUtil.getYRotationFromDirection(dx, dz)
     return x, y, z, r[1] or 0, rootRy + (r[2] or 0), r[3] or 0
+end
+
+-- ----------------------------------------------------------
+--  Platform without dispensers (placeable.stationDelivery.platform)
+-- ----------------------------------------------------------
+--- Whether this point is on (or, with a margin, near) the platform's deck.
+function PlaceableFluidChangeStation.getIsOnPlatform(station, x, y, z, margin)
+    local platform = station.fcsPlatform
+    if platform == nil then
+        return false
+    end
+    local lx, ly, lz = worldToLocal(station.rootNode, x, y, z)
+    margin = margin or 0
+    return lx >= platform.min[1] - margin and lx <= platform.max[1] + margin
+        and lz >= platform.min[3] - margin and lz <= platform.max[3] + margin
+        and ly >= platform.max[2] - 0.2 - margin and ly <= platform.max[2] + 0.3 + margin
+end
+
+--- Position and heading of a dispenser row on the platform.
+function PlaceableFluidChangeStation.getPlatformPose(station)
+    local t = station.fcsPlatform.translation
+    local x, y, z = localToWorld(station.rootNode, t[1], t[2], t[3])
+    local dx, _, dz = localDirectionToWorld(station.rootNode, 0, 0, 1)
+    return x, y, z, MathUtil.getYRotationFromDirection(dx, dz)
+end
+
+--- Dispensers standing on the platform, or nil.
+function PlaceableFluidChangeStation.getStationOnPlatform(station)
+    if station.fcsPlatform == nil then
+        return nil
+    end
+    for _, other in ipairs(g_currentMission.placeableSystem.placeables) do
+        if other ~= station and other[SPEC] ~= nil and not other.isDeleted and not other.isDeleting and not other.markedForDeletion then
+            local x, y, z = getWorldTranslation(other.rootNode)
+            if PlaceableFluidChangeStation.getIsOnPlatform(station, x, y, z) then
+                return other
+            end
+        end
+    end
+    return nil
+end
+
+--- Selling a platform would leave the dispensers on it in the air.
+function PlaceableFluidChangeStation:canBeSold(superFunc)
+    if PlaceableFluidChangeStation.getStationOnPlatform(self) ~= nil then
+        return false, g_i18n:getText("fcs_platform_inUse")
+    end
+    return superFunc(self)
 end
 
 --- Station a vehicle was spawned by, if it is the station's first one. Clients are not told which

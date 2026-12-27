@@ -20,7 +20,7 @@ import sys
 import bpy
 from mathutils import Matrix, Vector
 
-SOURCE_DIR, OUT_DIR = [os.path.abspath(p) for p in sys.argv[-2:]]
+SOURCE_DIR, OUT_DIR = [os.path.abspath(p) for p in sys.argv[1:3]]
 OUT_BLEND = os.path.join(OUT_DIR, "dispenserPallet.blend")
 WOOD_PNG = os.path.join(OUT_DIR, "palletWood_diffuse.png")
 
@@ -46,6 +46,10 @@ TEMPLATES = {
 # CollisionFlag values as used by ADS's own packages
 GROUP_PALLET, MASK_PALLET = "65540", "4265606019"
 GROUP_TRIGGER, MASK_FORK = "536870912", "131072"
+# The openings for the forks: solid for everything but forks, as on the game's own pallets,
+# so that nothing else gets in and the pallet lies flat on edges.
+GROUP_FLOOR, MASK_FLOOR = "65536", "4265474947"
+FORK_OPENING = (0.10, 0.66)     # x on both sides of the middle
 
 
 def select(objects):
@@ -178,6 +182,17 @@ def set_i3d(ob, group=None, mask=None, **flags):
     ob["i3D_castsShadows"] = ob["i3D_receiveShadows"] = flags.get("visible", False)
 
 
+def make_floor_collisions(low, deck_bottom, helper):
+    """Closes the fork openings below the deck. low: lowest corner of the pallet."""
+    inner, outer = FORK_OPENING
+    shapes = []
+    for i, (x0, x1) in enumerate(((-outer, -inner), (inner, outer))):
+        ob = box("floorCollision%02d" % (i + 1), (x0, low[1], 0.0), (x1, -low[1], deck_bottom), helper)
+        set_i3d(ob, GROUP_FLOOR, MASK_FLOOR, compoundChild=True)
+        shapes.append(ob)
+    return shapes
+
+
 def main():
     bpy.ops.wm.open_mainfile(filepath=os.path.join(SOURCE_DIR, "ADS_DispenserPallet_1.blend"), load_ui=False)
     scene = bpy.context.scene
@@ -248,11 +263,13 @@ def main():
         children.append(ob)
 
     low, high = boxes["col_deck"]
+    children += make_floor_collisions(low, low[2], helper)
     trigger = box("dynamicMountTrigger", (low[0], low[1], 0.0), high, helper)
     set_i3d(trigger, GROUP_TRIGGER, MASK_FORK, kinematic=True, trigger=True)
     belt = join([box("tmp_load", *boxes["col_load"], helper), box("tmp_cap", *boxes["col_cap"], helper),
                  box("tmp_deck", low, high, helper)], "beltPackage")
     set_i3d(belt)
+    belt["i3D_cpuMesh"] = True      # tension belts read this mesh
     # ADS's install marker: front of the pallet, chest height (Blender -Y is the game's +Z)
     mount = bpy.data.objects.new("mountPoint", None)
     mount.location = (0.0, low[1] - 0.02, 1.25)
@@ -274,4 +291,5 @@ def main():
             print("%-28s %6d triangles, %d materials" % (ob.name, len(ob.data.loop_triangles), len(ob.data.materials)))
 
 
-main()
+if __name__ == "__main__":
+    main()

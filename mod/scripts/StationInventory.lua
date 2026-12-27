@@ -7,14 +7,17 @@
 --    what an object is and what can be done with it are wrapped, so list, buttons,
 --    prices, permissions and the network stay ADS's own.
 --  * The list needs a vehicle. A station is a placeable, so its first vehicle
---    (the dispenser) stands for it, and what is done to it goes to the station.
+--    (sump unit or dispenser) stands for it, and what is done to it goes to the station.
 --  * Resetting a pallet moves it to the shop, as for ADS's tools. Resetting a
 --    station packs it up again: a pallet with the same option at the shop.
 --  * A drum in the dispenser belongs to the farm. It stays where the dispenser was.
+--  * A pan with waste in it can't be packed, a platform with dispensers on it
+--    neither packed nor sold. The entry says so.
 --
 --  XML (placeable): placeable.stationDelivery
 --    #pallet         pallet XML the station can be packed in. Only then it is listed.
 --    #palletOption   saveId of the pallet's design option
+--    #config         or: placeable configuration whose chosen saveId is that option
 -- ==========================================================
 
 StationInventory = {}
@@ -22,6 +25,8 @@ StationInventory = {}
 local ADS_MOD = "FS25_AdvancedDamageSystem"
 local PALLET_SPEC = "spec_" .. g_currentModName .. ".stationDelivery"
 local ICON = "images/icons/inventory/oilDispenserTrolley.dds"
+
+local MAX_WASTE = 1     -- liters
 
 local hooksInstalled = false
 
@@ -40,12 +45,24 @@ end
 
 --- Station this vehicle stands for in the list. None while it is being packed.
 local function getStation(vehicle)
-    if not isLive(vehicle) or not FluidChangeStationDispenser.isStation(vehicle) then
+    if not isLive(vehicle) or not (FluidChangeStationDispenser.isStation(vehicle) or FluidChangeStationSump.isSump(vehicle)) then
         return nil
     end
     local station = PlaceableFluidChangeStation.getStationOfVehicle(vehicle)
     if station ~= nil and station.fcsPallet ~= nil and not station.fcsIsBeingPacked then
         return station
+    end
+    return nil
+end
+
+--- Why the station can't be packed or sold right now: text, and whether that is only true for packing.
+local function getObstacle(station, vehicle)
+    local canBeSold, text = station:canBeSold()
+    if not canBeSold then
+        return text or "", false
+    end
+    if FluidChangeStationSump.isSump(vehicle) and (vehicle:getFillUnitFillLevel(1) or 0) > MAX_WASTE then
+        return g_i18n:getText("fcs_pallet_notEmpty"), true
     end
     return nil
 end
@@ -114,7 +131,7 @@ function StationInventory.installHooks()
     local inventory = getAds("ADS_Inventory")
     if hooksInstalled or inventory == nil or inventory.classifyVehicle == nil or inventory.collectItems == nil
         or inventory.getSellQuote == nil or inventory.sellItemServer == nil or inventory.resetToolToStoreServer == nil
-        or inventory.getItemIcon == nil then
+        or inventory.getItemIcon == nil or inventory.canTeleport == nil or inventory.canSell == nil then
         return
     end
     hooksInstalled = true
@@ -132,7 +149,27 @@ function StationInventory.installHooks()
         return origClassify(object)
     end
 
-    -- The dispenser itself has no price.
+    local origCanTeleport = inventory.canTeleport
+    inventory.canTeleport = function(object, ...)
+        local station = object ~= nil and getStation(object) or nil
+        if station ~= nil and getObstacle(station, object) ~= nil then
+            return false
+        end
+        return origCanTeleport(object, ...)
+    end
+    local origCanSell = inventory.canSell
+    inventory.canSell = function(object, ...)
+        local station = object ~= nil and getStation(object) or nil
+        if station ~= nil then
+            local text, isOnlyForPacking = getObstacle(station, object)
+            if text ~= nil and not isOnlyForPacking then
+                return false
+            end
+        end
+        return origCanSell(object, ...)
+    end
+
+    -- The vehicle itself has no price.
     local origQuote = inventory.getSellQuote
     inventory.getSellQuote = function(object)
         return origQuote(object ~= nil and getStation(object) or object)
@@ -157,6 +194,10 @@ function StationInventory.installHooks()
                 entry.name = station:getName()
                 entry.imageFilename = storeItem ~= nil and storeItem.imageFilename or entry.imageFilename
                 entry.functionText = storeItem ~= nil and storeItem.functions ~= nil and table.concat(storeItem.functions, " ") or ""
+                local obstacle = getObstacle(station, entry.object)
+                if obstacle ~= nil then
+                    entry.functionText = obstacle .. " " .. entry.functionText
+                end
             end
             if station ~= nil or entry.object ~= nil and isPallet(entry.object) then
                 entry.purposeText = ads:getText("ads_inv_purpose_fluids")

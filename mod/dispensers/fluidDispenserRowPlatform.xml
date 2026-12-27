@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!-- FS25 placeable: the dispenser row (fluidDispenserRow.xml) on the platform of a Fluid Drain Station, spread out like
+     the dispensers of the Fluid Service Station. The root is at the height of the deck. Only comes from the pallet
+     pallets/dispenserRowPallet.xml, when it is installed on a platform (scripts/StationDelivery.lua). -->
+<placeable type="fluidChangeStation">
+    <storeData>
+        <name>Fluid Dispensing Station (Multi-Fluid)</name>
+        <functions>
+            <function>Fixed dispensers in one row, each with its own ADS oil gun. Bring 200 l drums over on an ADS oil dispenser trolley.</function>
+        </functions>
+        <image>store/store_fluidDispenserRow.dds</image>
+        <price>20000</price>
+        <showInStore>false</showInStore>
+        <dailyUpkeep>8</dailyUpkeep>
+        <lifetime>1000</lifetime>
+        <rotation>0</rotation>
+        <brand>NONE</brand>
+        <species>PLACEABLE</species>
+        <category>placeableMisc</category>
+        <brush>
+            <type>placeable</type>
+            <category>buildings</category>
+            <tab>tools</tab>
+        </brush>
+    </storeData>
+
+    <base>
+        <filename>dispensers/fluidDispenserRow.i3d</filename>
+        <canBeRenamed>false</canBeRenamed>
+    </base>
+
+    <placement useRandomYRotation="false" useManualYRotation="true">
+        <testAreas>
+            <testArea startNode="testArea1Start" endNode="testArea1End"/>
+        </testAreas>
+    </placement>
+
+    <indoorAreas/>
+
+    <ai>
+        <updateAreas/>
+    </ai>
+
+    <!-- Same options as the row on the ground. The index is the entry in fluidChangeStationVehicles. -->
+    <dispenserSetConfigurations title="$l10n_fcs_config_dispenserSet">
+        <dispenserSetConfiguration name="$l10n_fcs_dispensers_3" saveId="motorUttoCoolant" price="-5000" dailyUpkeep="-2">
+            <vehicle index="1" translation="-2.1 0 0"/>
+            <vehicle index="2" translation="0 0 0"/>
+            <vehicle index="4" translation="2.1 0 0"/>
+            <objectChange node="testArea1Start" translationActive="-2.7 0 -0.5"/>
+            <objectChange node="testArea1End" translationActive="5.4 2 1"/>
+        </dispenserSetConfiguration>
+        <dispenserSetConfiguration name="$l10n_fcs_dispensers_4" saveId="motorUttoCoolantHydraulic" isDefault="true">
+            <vehicle index="1" translation="-3.15 0 0"/>
+            <vehicle index="2" translation="-1.05 0 0"/>
+            <vehicle index="3" translation="1.05 0 0"/>
+            <vehicle index="4" translation="3.15 0 0"/>
+            <objectChange node="testArea1Start" translationActive="-3.75 0 -0.5"/>
+            <objectChange node="testArea1End" translationActive="7.5 2 1"/>
+        </dispenserSetConfiguration>
+        <dispenserSetConfiguration name="$l10n_fcs_dispensers_5" saveId="motorUttoCoolantHydraulicGear" price="5000" dailyUpkeep="2" requiredAdsFile="objects/oilBarrel/gearOil.xml">
+            <vehicle index="1" translation="-3.4 0 0"/>
+            <vehicle index="2" translation="-1.7 0 0"/>
+            <vehicle index="3" translation="0 0 0"/>
+            <vehicle index="4" translation="1.7 0 0"/>
+            <vehicle index="5" translation="3.4 0 0"/>
+            <objectChange node="testArea1Start" translationActive="-4 0 -0.5"/>
+            <objectChange node="testArea1End" translationActive="8 2 1"/>
+        </dispenserSetConfiguration>
+    </dispenserSetConfigurations>
+
+    <!-- Savegames refer to these by position: keep the order, add new ones at the end. The positions
+         come from the store option. -->
+    <fluidChangeStationVehicles>
+        <vehicle xmlFilename="dispensers/dispenser_motorOil.xml"/>
+        <vehicle xmlFilename="dispensers/dispenser_uttoOil.xml"/>
+        <vehicle xmlFilename="dispensers/dispenser_hydraulicOil.xml"/>
+        <vehicle xmlFilename="dispensers/dispenser_coolant.xml"/>
+        <vehicle xmlFilename="dispensers/dispenser_gearOil.xml"/>
+    </fluidChangeStationVehicles>
+
+    <!-- Installed from a pallet (scripts/StationDelivery.lua): only the solid parts have to be free.
+         pallet: what it is packed in when it is reset to the shop (scripts/StationInventory.lua). -->
+    <stationDelivery pallet="pallets/dispenserRowPallet.xml" config="dispenserSet">
+        <box min="-3.9 0 -0.41" max="-2.9 1.9 0.41" options="motorUttoCoolantHydraulicGear"/>
+        <box min="-3.65 0 -0.41" max="-2.65 1.9 0.41" options="motorUttoCoolantHydraulic"/>
+        <box min="-2.6 0 -0.41" max="-1.6 1.9 0.41" options="motorUttoCoolant"/>
+        <box min="-2.2 0 -0.41" max="-1.2 1.9 0.41" options="motorUttoCoolantHydraulicGear"/>
+        <box min="-1.55 0 -0.41" max="-0.55 1.9 0.41" options="motorUttoCoolantHydraulic"/>
+        <box min="-0.5 0 -0.41" max="0.5 1.9 0.41" options="motorUttoCoolant motorUttoCoolantHydraulicGear"/>
+        <box min="0.55 0 -0.41" max="1.55 1.9 0.41" options="motorUttoCoolantHydraulic"/>
+        <box min="1.2 0 -0.41" max="2.2 1.9 0.41" options="motorUttoCoolantHydraulicGear"/>
+        <box min="1.6 0 -0.41" max="2.6 1.9 0.41" options="motorUttoCoolant"/>
+        <box min="2.65 0 -0.41" max="3.65 1.9 0.41" options="motorUttoCoolantHydraulic"/>
+        <box min="2.9 0 -0.41" max="3.9 1.9 0.41" options="motorUttoCoolantHydraulicGear"/>
+    </stationDelivery>
+
+    <i3dMappings>
+        <i3dMapping id="fluidDispenserRow"         node="0>"/>
+        <i3dMapping id="linkNode"                  node="0>3"/>
+        <i3dMapping id="testArea1Start"            node="0>4|0"/>
+        <i3dMapping id="testArea1End"              node="0>4|0|0"/>
+    </i3dMappings>
+</placeable>

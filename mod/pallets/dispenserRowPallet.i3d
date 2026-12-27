@@ -1,0 +1,369 @@
+<?xml version='1.0' encoding='iso-8859-1'?>
+<i3D xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="dispenserRowPallet" version="1.6" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="i3dConverter" version="1.0" />
+  </Asset>
+  <Files>
+    <File fileId="6" filename="$data/shaders/vehicleShader.xml" />
+    <File fileId="8" filename="$data/shared/detailLibrary/flat_normal.png" />
+    <File fileId="36" filename="$data/shared/detailLibrary/metallic/metalGalvanized_diffuse.png" />
+    <File fileId="35" filename="$data/shared/detailLibrary/metallic/metalGalvanized_normal.png" />
+    <File fileId="34" filename="$data/shared/detailLibrary/metallic/metalGalvanized_specular.png" />
+    <File fileId="9" filename="$data/shared/detailLibrary/nonMetallic/metal/metalPainted_diffuse.png" />
+    <File fileId="7" filename="$data/shared/detailLibrary/nonMetallic/metal/metalPainted_specular.png" />
+    <File fileId="17" filename="$data/shared/detailLibrary/nonMetallic/plastic/plasticPainted_diffuse.png" />
+    <File fileId="16" filename="$data/shared/detailLibrary/nonMetallic/plastic/plasticPainted_specular.png" />
+    <File fileId="49" filename="dispenserRowPalletWood_diffuse.dds" />
+  </Files>
+  <Materials>
+    <Material name="ADS  |  Vermilion" materialId="30" diffuseColor="0.560784 0.0352941 0.0156863 1" specularColor="0.501961 1 0" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="16" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="17" />
+      <CustomParameter name="colorScale" value="0.56 0.036 0.015" />
+    </Material>
+    <Material name="Anchor plates" materialId="33" diffuseColor="0.188235 0.227451 0.258824 1" specularColor="0.654902 1 0.74902" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="34" />
+      <Custommap name="detailNormal" fileId="35" />
+      <Custommap name="detailDiffuse" fileId="36" />
+    </Material>
+    <Material name="Black polyester webbing" materialId="35" diffuseColor="0.00784314 0.0117647 0.0156863 1" specularColor="0.4 1 0.0196078" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="16" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="17" />
+      <CustomParameter name="colorScale" value="0.009 0.011 0.014" />
+      <CustomParameter name="smoothnessScale" value="0.08" />
+    </Material>
+    <Material name="Bright zinc" materialId="32" diffuseColor="0.521569 0.560784 0.611765 1" specularColor="0.701961 1 0.8" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="34" />
+      <Custommap name="detailNormal" fileId="35" />
+      <Custommap name="detailDiffuse" fileId="36" />
+    </Material>
+    <Material name="Carbon stencil" materialId="29" diffuseColor="0.0235294 0.0235294 0.0235294 1" specularColor="0.231373 1 0.0196078" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="16" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="17" />
+      <CustomParameter name="colorScale" value="0.022 0.025 0.025" />
+      <CustomParameter name="smoothnessScale" value="0.2" />
+    </Material>
+    <Material name="cart_Bead blasted alloy" materialId="5" diffuseColor="0.34902 0.388235 0.431373 1" specularColor="0.54902 1 0.65098" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="7" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="9" />
+      <CustomParameter name="colorScale" value="0.35 0.39 0.43" />
+    </Material>
+    <Material name="cart_Cast graphite alloy" materialId="2" diffuseColor="0.0784314 0.101961 0.129412 1" specularColor="0.54902 1 0.65098" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="7" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="9" />
+      <CustomParameter name="colorScale" value="0.08 0.1 0.128" />
+    </Material>
+    <Material name="cart_Drawn stainless steel" materialId="7" diffuseColor="0.439216 0.478431 0.509804 1" specularColor="0.54902 1 0.65098" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="7" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="9" />
+      <CustomParameter name="colorScale" value="0.44 0.48 0.51" />
+    </Material>
+    <Material name="cart_Factory white markings" materialId="4" diffuseColor="0.780392 0.819608 0.839216 1" specularColor="0.54902 1 0.0509804" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="16" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="17" />
+      <CustomParameter name="colorScale" value="0.78 0.82 0.84" />
+    </Material>
+    <Material name="cart_Overmolded rubber" materialId="9" diffuseColor="0.00784314 0.0117647 0.0156863 1" specularColor="0.54902 1 0.0509804" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="16" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="17" />
+      <CustomParameter name="colorScale" value="0.009 0.011 0.014" />
+    </Material>
+    <Material name="cart_powder coated steel" materialId="6" diffuseColor="0.0588235 0.0705882 0.0862745 1" specularColor="0.54902 1 0.65098" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="7" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="9" />
+      <CustomParameter name="colorScale" value="0.058 0.07 0.087" />
+    </Material>
+    <Material name="cart_Safety red" materialId="10" diffuseColor="0.541176 0.0235294 0.0156863 1" specularColor="0.54902 1 0.0509804" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="16" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="17" />
+      <CustomParameter name="colorScale" value="0.54 0.024 0.017" />
+    </Material>
+    <Material name="cart_Satin graphite polymer" materialId="3" diffuseColor="0.0235294 0.0313726 0.0431373 1" specularColor="0.54902 1 0.0509804" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="16" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="17" />
+      <CustomParameter name="colorScale" value="0.025 0.033 0.043" />
+    </Material>
+    <Material name="cart_Seals and apertures" materialId="8" diffuseColor="0.00784314 0.00784314 0.0117647 1" specularColor="0.54902 1 0.0509804" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="16" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="17" />
+      <CustomParameter name="colorScale" value="0.006 0.009 0.013" />
+    </Material>
+    <Material name="cart_Smoked display window" materialId="11" diffuseColor="0.0117647 0.0196078 0.0196078 1" specularColor="0.54902 1 0.0509804" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="16" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="17" />
+      <CustomParameter name="colorScale" value="0.012 0.018 0.02" />
+    </Material>
+    <Material name="Charcoal edge protection" materialId="31" diffuseColor="0.0627451 0.0705882 0.0784314 1" specularColor="0.639216 1 0.360784" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="16" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="17" />
+      <CustomParameter name="colorScale" value="0.061 0.072 0.078" />
+      <CustomParameter name="smoothnessScale" value="0.3" />
+    </Material>
+    <Material name="disp_drum_mat" materialId="25" diffuseColor="0.0313726 0.0313726 0.0313726 1" specularColor="0.560784 1 0.301961" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="7" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="9" />
+      <CustomParameter name="colorScale" value="0.0314 0.0314 0.0314" />
+      <CustomParameter name="smoothnessScale" value="0.5" />
+    </Material>
+    <Material name="disp_frame_mat" materialId="15" diffuseColor="0.0352941 0.0862745 0.168627 1" specularColor="0.54902 1 0.301961" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="7" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="9" />
+      <CustomParameter name="colorScale" value="0.035 0.085 0.17" />
+      <CustomParameter name="smoothnessScale" value="0.55" />
+    </Material>
+    <Material name="disp_label_coolant_mat" materialId="19" diffuseColor="0.0156863 0.0862745 0.258824 1" specularColor="0.560784 1 0.301961" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="7" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="9" />
+      <CustomParameter name="colorScale" value="0.0157 0.0863 0.2588" />
+      <CustomParameter name="smoothnessScale" value="0.5" />
+    </Material>
+    <Material name="disp_label_gear_mat" materialId="21" diffuseColor="0.0352941 0.360784 0.286275 1" specularColor="0.560784 1 0.301961" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="7" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="9" />
+      <CustomParameter name="colorScale" value="0.035 0.36 0.285" />
+      <CustomParameter name="smoothnessScale" value="0.5" />
+    </Material>
+    <Material name="disp_label_hydraulic_mat" materialId="23" diffuseColor="0.419608 0.439216 0.470588 1" specularColor="0.560784 1 0.6" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="7" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="9" />
+      <CustomParameter name="colorScale" value="0.42 0.44 0.47" />
+      <CustomParameter name="smoothnessScale" value="0.6" />
+    </Material>
+    <Material name="disp_label_utto_mat" materialId="27" diffuseColor="0.2 0.0313726 0.0235294 1" specularColor="0.560784 1 0.301961" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="7" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="9" />
+      <CustomParameter name="colorScale" value="0.2 0.0314 0.0235" />
+      <CustomParameter name="smoothnessScale" value="0.5" />
+    </Material>
+    <Material name="disp_pump_mat" materialId="14" diffuseColor="0.45098 0.0313726 0.0117647 1" specularColor="0.560784 1 0.301961" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="7" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="9" />
+      <CustomParameter name="colorScale" value="0.45 0.03 0.01" />
+      <CustomParameter name="smoothnessScale" value="0.6" />
+    </Material>
+    <Material name="disp_steel_mat" materialId="16" diffuseColor="0.54902 0.560784 0.580392 1" specularColor="0.65098 1 0.901961" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="34" />
+      <Custommap name="detailNormal" fileId="35" />
+      <Custommap name="detailDiffuse" fileId="36" />
+    </Material>
+    <Material name="disp_text_light_mat" materialId="12" diffuseColor="0.8 0.8 0.8 1" specularColor="0.560784 1 0" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="16" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="17" />
+      <CustomParameter name="colorScale" value="0.8 0.8 0.8" />
+    </Material>
+    <Material name="disp_text_mat" materialId="13" diffuseColor="0.0196078 0.0196078 0.0196078 1" specularColor="0.560784 1 0" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="16" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="17" />
+      <CustomParameter name="colorScale" value="0.02 0.02 0.02" />
+    </Material>
+    <Material name="dispenserRowPalletWood" materialId="28" specularColor="0.14902 1 0">
+      <Texture fileId="49" />
+    </Material>
+    <Material name="Gun  |  Trigger alloy" materialId="17" diffuseColor="0.0784314 0.101961 0.129412 1" specularColor="0.631373 1 0.478431" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="7" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="9" />
+      <CustomParameter name="colorScale" value="0.08 0.1 0.128" />
+    </Material>
+    <Material name="palletHelper" materialId="1" diffuseColor="0.8 0.8 0.8 1" specularColor="0.501961 1 0">
+    </Material>
+    <Material name="reel_coolant_mat" materialId="18" diffuseColor="0.0313726 0.196078 0.439216 1" specularColor="0.560784 1 0.0509804" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="16" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="17" />
+      <CustomParameter name="colorScale" value="0.0319 0.19462 0.43966" />
+    </Material>
+    <Material name="reel_gear_oil_mat" materialId="20" diffuseColor="0.0352941 0.360784 0.286275 1" specularColor="0.560784 1 0.0509804" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="16" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="17" />
+      <CustomParameter name="colorScale" value="0.035 0.36 0.285" />
+    </Material>
+    <Material name="reel_hydraulic_oil_mat" materialId="22" diffuseColor="0.439216 0.466667 0.501961 1" specularColor="0.560784 1 0.0509804" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="16" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="17" />
+      <CustomParameter name="colorScale" value="0.43966 0.46778 0.50289" />
+    </Material>
+    <Material name="reel_motor_oil_mat" materialId="24" diffuseColor="0.0196078 0.027451 0.0235294 1" specularColor="0.560784 1 0.0509804" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="16" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="17" />
+      <CustomParameter name="colorScale" value="0.02122 0.02624 0.02519" />
+    </Material>
+    <Material name="reel_transmission_oil_mat" materialId="26" diffuseColor="0.345098 0.0235294 0.0156863 1" specularColor="0.560784 1 0.0509804" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="16" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="17" />
+      <CustomParameter name="colorScale" value="0.3467 0.02416 0.01681" />
+    </Material>
+    <Material name="Woven edge" materialId="34" diffuseColor="0.0392157 0.0392157 0.0431373 1" specularColor="0.490196 1 0.0235294" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="16" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="17" />
+      <CustomParameter name="colorScale" value="0.038 0.041 0.045" />
+      <CustomParameter name="smoothnessScale" value="0.08" />
+    </Material>
+    <Material name="Yellow zinc  |  ratchet" materialId="36" diffuseColor="0.690196 0.368627 0.0627451 1" specularColor="0.709804 1 0.780392" customShaderId="6">
+      <Custommap name="detailSpecular" fileId="7" />
+      <Custommap name="detailNormal" fileId="8" />
+      <Custommap name="detailDiffuse" fileId="9" />
+      <CustomParameter name="colorScale" value="0.69 0.367 0.062" />
+      <CustomParameter name="smoothnessScale" value="0.6" />
+    </Material>
+  </Materials>
+  <Shapes externalShapesFile="dispenserRowPallet.i3d.shapes">
+  </Shapes>
+  <Scene>
+    <Shape name="dispenserRowPalletComponent" shapeId="1" dynamic="true" compound="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="74" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" ccd="true" staticFriction="1" dynamicFriction="1" solverIterationCount="10" clipDistance="150">
+      <Shape name="beltPackage3" shapeId="2" nodeId="75" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" />
+      <Shape name="beltPackage4" shapeId="3" nodeId="76" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" />
+      <Shape name="beltPackage5" shapeId="4" nodeId="77" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" />
+      <Shape name="col_bridge_3" shapeId="5" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="78" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_cap_3" shapeId="6" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="79" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_cap_4" shapeId="7" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="80" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_cap_5" shapeId="8" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="81" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_cheek_001_3" shapeId="9" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="82" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_cheek_001_4" shapeId="10" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="83" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_cheek_001_5" shapeId="11" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="84" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_cheek_3" shapeId="12" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="85" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_cheek_4" shapeId="13" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="86" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_cheek_5" shapeId="14" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="87" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_deck_3" shapeId="15" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="88" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_deck_4" shapeId="16" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="89" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_deck_5" shapeId="17" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="90" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_load_3" shapeId="18" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="91" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_load_4" shapeId="19" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="92" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_load_5" shapeId="20" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="93" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="dynamicMountTrigger" shapeId="23" kinematic="true" trigger="true" collisionFilterGroup="0x20000000" collisionFilterMask="0x20000" nodeId="96" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" />
+      <Shape name="floorCollision01" shapeId="24" compoundChild="true" collisionFilterGroup="0x10000" collisionFilterMask="0xfe3dfb83" nodeId="97" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" staticFriction="1" dynamicFriction="1" />
+      <Shape name="floorCollision02" shapeId="25" compoundChild="true" collisionFilterGroup="0x10000" collisionFilterMask="0xfe3dfb83" nodeId="98" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" staticFriction="1" dynamicFriction="1" />
+      <TransformGroup name="mountPoint" translation="0 1.25 0.6" nodeId="104" />
+      <TransformGroup name="set3" nodeId="111" visibility="false">
+        <TransformGroup name="pack" lodDistance="0 25" nodeId="112">
+          <Shape name="pack3_lod0" shapeId="31" nodeId="113" castsShadows="true" receiveShadows="true" materialIds="28,29,30,31,32,33,34,35,36" />
+          <Shape name="pack3_lod1" shapeId="32" nodeId="114" castsShadows="true" receiveShadows="true" materialIds="29,28,32,31,34,35,33,36,30" />
+        </TransformGroup>
+        <TransformGroup name="dispenser1" translation="-1.082 0 0" nodeId="115">
+          <TransformGroup name="body" lodDistance="0 25" nodeId="116">
+            <Shape name="dispenser_lod0" shapeId="21" nodeId="117" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
+            <Shape name="dispenser_lod1" shapeId="22" nodeId="118" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+          </TransformGroup>
+          <Shape name="fluid_motorOil" shapeId="29" nodeId="119" castsShadows="true" receiveShadows="true" materialIds="24,12,25" />
+        </TransformGroup>
+        <TransformGroup name="dispenser2" translation="0 0 0" nodeId="120">
+          <TransformGroup name="body" lodDistance="0 25" nodeId="121">
+            <Shape name="dispenser_lod0" shapeId="21" nodeId="122" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
+            <Shape name="dispenser_lod1" shapeId="22" nodeId="123" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+          </TransformGroup>
+          <Shape name="fluid_uttoOil" shapeId="30" nodeId="124" castsShadows="true" receiveShadows="true" materialIds="26,12,27" />
+        </TransformGroup>
+        <TransformGroup name="dispenser3" translation="1.082 0 0" nodeId="125">
+          <TransformGroup name="body" lodDistance="0 25" nodeId="126">
+            <Shape name="dispenser_lod0" shapeId="21" nodeId="127" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
+            <Shape name="dispenser_lod1" shapeId="22" nodeId="128" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+          </TransformGroup>
+          <Shape name="fluid_coolant" shapeId="26" nodeId="129" castsShadows="true" receiveShadows="true" materialIds="18,12,19" />
+        </TransformGroup>
+      </TransformGroup>
+      <TransformGroup name="set4" nodeId="130">
+        <TransformGroup name="pack" lodDistance="0 25" nodeId="131">
+          <Shape name="pack4_lod0" shapeId="33" nodeId="132" castsShadows="true" receiveShadows="true" materialIds="28,29,30,31,32,33,34,35,36" />
+          <Shape name="pack4_lod1" shapeId="34" nodeId="133" castsShadows="true" receiveShadows="true" materialIds="29,28,32,31,34,35,33,36,30" />
+        </TransformGroup>
+        <TransformGroup name="dispenser1" translation="-1.623 0 0" nodeId="134">
+          <TransformGroup name="body" lodDistance="0 25" nodeId="135">
+            <Shape name="dispenser_lod0" shapeId="21" nodeId="136" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
+            <Shape name="dispenser_lod1" shapeId="22" nodeId="137" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+          </TransformGroup>
+          <Shape name="fluid_motorOil" shapeId="29" nodeId="138" castsShadows="true" receiveShadows="true" materialIds="24,12,25" />
+        </TransformGroup>
+        <TransformGroup name="dispenser2" translation="-0.541 0 0" nodeId="139">
+          <TransformGroup name="body" lodDistance="0 25" nodeId="140">
+            <Shape name="dispenser_lod0" shapeId="21" nodeId="141" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
+            <Shape name="dispenser_lod1" shapeId="22" nodeId="142" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+          </TransformGroup>
+          <Shape name="fluid_uttoOil" shapeId="30" nodeId="143" castsShadows="true" receiveShadows="true" materialIds="26,12,27" />
+        </TransformGroup>
+        <TransformGroup name="dispenser3" translation="0.541 0 0" nodeId="144">
+          <TransformGroup name="body" lodDistance="0 25" nodeId="145">
+            <Shape name="dispenser_lod0" shapeId="21" nodeId="146" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
+            <Shape name="dispenser_lod1" shapeId="22" nodeId="147" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+          </TransformGroup>
+          <Shape name="fluid_coolant" shapeId="26" nodeId="148" castsShadows="true" receiveShadows="true" materialIds="18,12,19" />
+        </TransformGroup>
+        <TransformGroup name="dispenser4" translation="1.623 0 0" nodeId="149">
+          <TransformGroup name="body" lodDistance="0 25" nodeId="150">
+            <Shape name="dispenser_lod0" shapeId="21" nodeId="151" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
+            <Shape name="dispenser_lod1" shapeId="22" nodeId="152" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+          </TransformGroup>
+          <Shape name="fluid_hydraulicOil" shapeId="28" nodeId="153" castsShadows="true" receiveShadows="true" materialIds="22,13,23" />
+        </TransformGroup>
+      </TransformGroup>
+      <TransformGroup name="set5" nodeId="154" visibility="false">
+        <TransformGroup name="pack" lodDistance="0 25" nodeId="155">
+          <Shape name="pack5_lod0" shapeId="35" nodeId="156" castsShadows="true" receiveShadows="true" materialIds="28,29,30,31,32,33,34,35,36" />
+          <Shape name="pack5_lod1" shapeId="36" nodeId="157" castsShadows="true" receiveShadows="true" materialIds="29,28,32,33,31,34,35,36,30" />
+        </TransformGroup>
+        <TransformGroup name="dispenser1" translation="-2.164 0 0" nodeId="158">
+          <TransformGroup name="body" lodDistance="0 25" nodeId="159">
+            <Shape name="dispenser_lod0" shapeId="21" nodeId="160" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
+            <Shape name="dispenser_lod1" shapeId="22" nodeId="161" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+          </TransformGroup>
+          <Shape name="fluid_motorOil" shapeId="29" nodeId="162" castsShadows="true" receiveShadows="true" materialIds="24,12,25" />
+        </TransformGroup>
+        <TransformGroup name="dispenser2" translation="-1.082 0 0" nodeId="163">
+          <TransformGroup name="body" lodDistance="0 25" nodeId="164">
+            <Shape name="dispenser_lod0" shapeId="21" nodeId="165" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
+            <Shape name="dispenser_lod1" shapeId="22" nodeId="166" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+          </TransformGroup>
+          <Shape name="fluid_uttoOil" shapeId="30" nodeId="167" castsShadows="true" receiveShadows="true" materialIds="26,12,27" />
+        </TransformGroup>
+        <TransformGroup name="dispenser3" translation="0 0 0" nodeId="168">
+          <TransformGroup name="body" lodDistance="0 25" nodeId="169">
+            <Shape name="dispenser_lod0" shapeId="21" nodeId="170" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
+            <Shape name="dispenser_lod1" shapeId="22" nodeId="171" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+          </TransformGroup>
+          <Shape name="fluid_coolant" shapeId="26" nodeId="172" castsShadows="true" receiveShadows="true" materialIds="18,12,19" />
+        </TransformGroup>
+        <TransformGroup name="dispenser4" translation="1.082 0 0" nodeId="173">
+          <TransformGroup name="body" lodDistance="0 25" nodeId="174">
+            <Shape name="dispenser_lod0" shapeId="21" nodeId="175" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
+            <Shape name="dispenser_lod1" shapeId="22" nodeId="176" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+          </TransformGroup>
+          <Shape name="fluid_hydraulicOil" shapeId="28" nodeId="177" castsShadows="true" receiveShadows="true" materialIds="22,13,23" />
+        </TransformGroup>
+        <TransformGroup name="dispenser5" translation="2.164 0 0" nodeId="178">
+          <TransformGroup name="body" lodDistance="0 25" nodeId="179">
+            <Shape name="dispenser_lod0" shapeId="21" nodeId="180" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
+            <Shape name="dispenser_lod1" shapeId="22" nodeId="181" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+          </TransformGroup>
+          <Shape name="fluid_gearOil" shapeId="27" nodeId="182" castsShadows="true" receiveShadows="true" materialIds="20,12,21" />
+        </TransformGroup>
+      </TransformGroup>
+    </Shape>
+  </Scene>
+</i3D>

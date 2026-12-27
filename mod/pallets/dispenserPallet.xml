@@ -59,7 +59,8 @@
         <option saveId="gearOil"      placeable="dispensers/fluidDispenser_gearOil.xml"/>
     </stationDelivery>
 
-    <dynamicMount triggerNode="dynamicMountTrigger" triggerForceAcceleration="4" additionalMountDistance="0.8" jointTransY="0.105" jointLimitToRotY="true"/>
+    <!-- jointTransY: the forks lie against the underside of the deck (0.18 m) -->
+    <dynamicMount triggerNode="dynamicMountTrigger" triggerForceAcceleration="4" additionalMountDistance="0.8" jointTransY="0.145" jointLimitToRotY="true"/>
     <tensionBeltObject>
         <meshNodes>
             <meshNode node="beltPackage"/>
@@ -69,11 +70,11 @@
     <i3dMappings>
         <i3dMapping id="beltPackage" node="0&gt;0"/>
         <i3dMapping id="dynamicMountTrigger" node="0&gt;7"/>
-        <i3dMapping id="fluid_coolant" node="0&gt;8"/>
-        <i3dMapping id="fluid_gearOil" node="0&gt;9"/>
-        <i3dMapping id="fluid_hydraulicOil" node="0&gt;10"/>
-        <i3dMapping id="fluid_motorOil" node="0&gt;11"/>
-        <i3dMapping id="fluid_uttoOil" node="0&gt;12"/>
-        <i3dMapping id="mountPoint" node="0&gt;13"/>
+        <i3dMapping id="fluid_coolant" node="0&gt;10"/>
+        <i3dMapping id="fluid_gearOil" node="0&gt;11"/>
+        <i3dMapping id="fluid_hydraulicOil" node="0&gt;12"/>
+        <i3dMapping id="fluid_motorOil" node="0&gt;13"/>
+        <i3dMapping id="fluid_uttoOil" node="0&gt;14"/>
+        <i3dMapping id="mountPoint" node="0&gt;15"/>
     </i3dMappings>
 </vehicle>

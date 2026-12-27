@@ -61,9 +61,10 @@ local function getAds(name)
     return _G[name]
 end
 
-local function isSump(vehicle)
+function FluidChangeStationSump.isSump(vehicle)
     return vehicle ~= nil and type(vehicle) == "table" and vehicle[SPEC] ~= nil
 end
+local isSump = FluidChangeStationSump.isSump
 
 local function getHolderVehicle(handTool)
     local tethered = handTool ~= nil and handTool.spec_tethered or nil
@@ -148,6 +149,7 @@ function FluidChangeStationSump.hideFromAutoload(vehicle)
 end
 
 function FluidChangeStationSump:onLoad(savegame)
+    StationInventory.installHooks()
     local spec = self[SPEC]
     FluidChangeStationSump.hideFromAutoload(self)
 

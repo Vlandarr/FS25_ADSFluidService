@@ -105,6 +105,14 @@
         <vehicle xmlFilename="dispensers/dispenser_gearOil.xml"/>
     </fluidChangeStationVehicles>
 
+    <!-- Installed from a pallet (scripts/StationDelivery.lua): only the solid parts have to be free.
+         pallet: what it is packed in when it is reset to the shop (scripts/StationInventory.lua). -->
+    <stationDelivery pallet="pallets/dispenserRowPallet.xml" config="dispenserSet">
+        <box min="-1.58 0 -0.41" max="1.58 1.9 0.41" options="motorUttoCoolant"/>
+        <box min="-2.12 0 -0.41" max="2.12 1.9 0.41" options="motorUttoCoolantHydraulic"/>
+        <box min="-2.66 0 -0.41" max="2.66 1.9 0.41" options="motorUttoCoolantHydraulicGear"/>
+    </stationDelivery>
+
     <i3dMappings>
         <i3dMapping id="fluidDispenserRow"         node="0>"/>
         <i3dMapping id="clearArea1"                node="0>0|0"/>
