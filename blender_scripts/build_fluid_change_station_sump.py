@@ -42,10 +42,10 @@ PAN_CENTER = (-SUMP_POS[0], -SUMP_POS[1])
 CAB = (0.8, 0.6, 1.0)               # pump cabinet size
 # Motor from Thrixel (foot-mounted TEFC, real size, shaft along -Y in the file).
 # If the file is missing, the old procedural motor is built instead.
-MOTOR_GLB = r"C:\Users\James\Documents\FS25_FluidChangeStation\thrixel\pump_motor_9k.glb"
+MOTOR_GLB = r"C:\Users\James\Documents\ModWork\FS25_FluidChangeStation\thrixel\pump_motor_9k.glb"
 MOTOR_SHAFT_TIP_X = 0.055           # shaft end, inside the coupling guard
 MOTOR_DROP_PARTS = ("impeller", "non-drive shield")   # hidden inside the fan cowl
-PUMP_GLB = r"C:\Users\James\Documents\FS25_FluidChangeStation\thrixel\pump_head_8k.glb"
+PUMP_GLB = r"C:\Users\James\Documents\ModWork\FS25_FluidChangeStation\thrixel\pump_head_8k.glb"
 PUMP_JAW_TIP_X = 0.045              # pump coupling jaws meet the motor shaft here
 PUMP_MATS = {
     "foundry red": "sump_motor_mat", "turned sealing": "sump_motor_mat",
@@ -55,7 +55,7 @@ PUMP_MATS = {
     "oil • warm": "sump_sign_mat", "oil window": "sump_gauge_face_mat",
 }
 # Low-poly cabinet hardware from Thrixel. Each file faces -Y (front) after import.
-THRIXEL_DIR = r"C:\Users\James\Documents\FS25_FluidChangeStation\thrixel"
+THRIXEL_DIR = r"C:\Users\James\Documents\ModWork\FS25_FluidChangeStation\thrixel"
 CTRL_GLB = THRIXEL_DIR + r"\control_box.glb"
 HANDLE_GLB = THRIXEL_DIR + r"\door_handle.glb"
 HINGE_GLB = THRIXEL_DIR + r"\door_hinge.glb"

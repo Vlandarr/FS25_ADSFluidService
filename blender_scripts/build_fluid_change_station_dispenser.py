@@ -29,8 +29,8 @@ import bpy
 import bmesh
 from mathutils import Matrix, Vector
 
-OUT_DIR = r"C:\Users\James\Documents\FS25_FluidChangeStation\dispensers"
-THRIXEL_DIR = r"C:\Users\James\Documents\FS25_FluidChangeStation\thrixel"
+OUT_DIR = r"C:\Users\James\Documents\ModWork\FS25_FluidChangeStation\dispensers"
+THRIXEL_DIR = r"C:\Users\James\Documents\ModWork\FS25_FluidChangeStation\thrixel"
 FRAME_GLB = THRIXEL_DIR + r"\dispenser_frame.glb"          # Thrixel b1758313 (976 tris)
 TRAY_GLB = THRIXEL_DIR + r"\dispenser_drip_tray.glb"       # Thrixel 486419d7 (1,200 tris)
 
