@@ -5,6 +5,7 @@ Game versions of the station pallets, from the ADS_*Pallet*.blend models.
   (Blender's own Python or `pip install bpy`; the source files are only read)
 
 Writes <name>.blend and <name>Wood_diffuse.png for every pallet (in the repository: blender/pallets).
+The sump comes from blender/fluidChangeStationSump.blend or fluidDrainPitSump.blend.
 Export the .blends with the GIANTS exporter, then run patch_pallet_i3d.py on the i3ds.
 
   drainStationPallet    pan and sump
@@ -29,12 +30,19 @@ import make_dispenser_pallet as base  # noqa: E402
 
 FLUID_ORDER = ["motor_oil", "transmission_oil", "coolant", "hydraulic_oil", "gear_oil"]
 DECIMATE = {"gauge_faceParts": 0.25, "anchors": 0.4, "Ratchet": 0.45, "Webbing": 0.4, "Galvanized": 0.4, "steelParts": 0.7,
-            "Ramp 0": 0.7, "drain": 0.4, "Handling marks": 0.6, "Edge protectors": 0.6, "Transit frame  |  Fixings": 0.3}
+            "Ramp 0": 0.7, "drain": 0.4, "Handling marks": 0.6, "Edge protectors": 0.6, "Transit frame  |  Fixings": 0.3,
+            "hoseWindings": 0.5, "hoseReel": 0.8}
 PALLETS = {
     "drainStationPallet": "ADS_DrainStationPallet.blend",
     "drainPlatformPallet": "ADS_DrainStationPallet_Platform.blend",
     "drainPitPallet": "ADS_DrainStationPallet_Concrete.blend",
 }
+
+# The sump on the drain pallets is the one of the station, with its hose reel
+SUMP_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "blender")
+SUMPS = {"drainPitPallet": "fluidDrainPitSump.blend"}
+REEL_BOX = ((0.45, -0.24, 0.47), (0.80, 0.20, 0.86))    # from the sump's origin
+PIT_SHIFT = -0.2        # the reel needs the room between the cement bags
 
 
 def get_ratio(name):
@@ -48,6 +56,47 @@ def open_source(filename):
         if len(name) == 2 and name[1].isdigit() and name[0] in bpy.data.materials:
             mat.user_remap(bpy.data.materials[name[0]])
     base.set_materials()
+
+
+def replace_sump(name):
+    """Puts the station's current sump in the place of the one in the source file."""
+    objects = bpy.data.objects
+    parent = objects["Sump"]
+    old = [o for o in parent.children if not o.name.startswith("Cabinet sleeper")]
+    place = objects["cabinetParts"].matrix_world.translation.copy()
+    low = min((objects["cabinetParts"].matrix_world @ v.co).z for v in objects["cabinetParts"].data.vertices)
+    for ob in old:
+        objects.remove(ob)
+    materials = set(bpy.data.materials)
+    with bpy.data.libraries.load(os.path.join(SUMP_DIR, SUMPS.get(name, "fluidChangeStationSump.blend"))) as (source, target):
+        target.objects = list(source.objects)
+    sump = next(o for o in target.objects if o.name.startswith("visuals"))
+    parts = [o for o in target.objects if o.parent == sump and o.type == "MESH"]
+    for ob in target.objects:
+        if ob is not sump and ob not in parts:
+            objects.remove(ob)
+    for ob in [sump] + parts:
+        bpy.context.scene.collection.objects.link(ob)
+    bpy.context.view_layer.update()
+    cabinet = next(o for o in parts if o.name.startswith("cabinetParts"))
+    height = low - min((cabinet.matrix_world @ v.co).z for v in cabinet.data.vertices)
+    sump.matrix_world = Matrix.Translation((place.x, place.y, height)) @ sump.matrix_world
+    for mat in set(bpy.data.materials) - materials:
+        own = bpy.data.materials.get(mat.name.rsplit(".", 1)[0])
+        if own in materials:
+            mat.user_remap(own)
+
+    reel = objects["col_hanger"]
+    corners = [Vector(c) + Vector((place.x, place.y, height)) for c in REEL_BOX]
+    box = base.box("col_reel", *corners, reel.data.materials[0] if reel.data.materials else None)
+    objects.remove(reel)
+
+    if name == "drainPitPallet":
+        moved = [sump, box] + [o for o in objects if o.name.startswith(("Cabinet sleeper", "Strap bearer 03", "Strap bearer 04",
+                               "col_bearer", "col_cabinet", "col_downpipe")) or o.name in ("Sump left", "Sump right")]
+        for ob in moved:
+            ob.matrix_world = Matrix.Translation((PIT_SHIFT, 0, 0)) @ ob.matrix_world
+    bpy.context.view_layer.update()
 
 
 def get_sources():
@@ -139,6 +188,7 @@ def finish(name, boxes, visuals, belts):
 
 def make_drain_pallet(name):
     open_source(PALLETS[name])
+    replace_sump(name)
     objects = get_sources()
     boxes = get_boxes([o for o in objects if o.name.startswith("col_")])
     wood, visuals = bake_parts([o for o in objects if not o.name.startswith("col_")])

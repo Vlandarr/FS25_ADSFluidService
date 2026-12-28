@@ -7,13 +7,16 @@
 --    (same call ADS's own drain pan and drain cart use).
 --  * Lets the ADS oil gun hanging on this unit pump the sump into an aimed,
 --    purchased ADS waste drum, like the ADS oil drain cart.
+--  * Is wired into the building like ADS's wall heaters: no plug, and the farm
+--    pays for the pump on its ADS electricity bill (ADS 0.13.6.0 or newer, while
+--    the setting "Equipment needs power" is on). Older versions have no bill.
 --
 --  ADS keeps the drain-cart checks in local functions, so the sump presents
 --  itself as a parked drain cart: it gets an idle drain-cart spec table, and
 --  three ADS functions are wrapped so the cart-only actions (fold/insert,
 --  custom gun dock) are skipped for the sump and the normal hand tool holder
 --  action takes and returns the gun.
---  Written against ADS 0.13.0.0. Re-check after ADS updates.
+--  Written against ADS 0.13.0.0, electricity against 0.13.6.0. Re-check after ADS updates.
 -- ==========================================================
 
 FluidChangeStationSump = {}
@@ -72,6 +75,51 @@ local function getHolderVehicle(handTool)
     return holder ~= nil and holder.parent or nil
 end
 
+--- ADS counts a tool's consumption only while its appliance is plugged into an
+--- outlet. The sump gets a fixed supply of its own farm (spec.supply) for as long
+--- as its pump runs. ADS calls toolChanged when a pump starts, goes on or stops,
+--- and works out the load, the tariff and the bill itself.
+local function installElectricity()
+    local electricity, mains, outlets = getAds("ADS_Electricity"), getAds("ADS_MainsCord"), getAds("ADS_PowerOutlet")
+    if electricity == nil or electricity.toolChanged == nil or electricity.connect == nil or electricity.disconnect == nil
+        or mains == nil or mains.getToolLoadKW == nil or mains.isPowerRequired == nil
+        or outlets == nil or outlets.getLoadKW == nil then
+        return
+    end
+    local origToolChanged = electricity.toolChanged
+    electricity.toolChanged = function(tool, ...)
+        local sump = getHolderVehicle(tool)
+        if not isSump(sump) or not sump.isServer then
+            return origToolChanged(tool, ...)
+        end
+        local spec = sump[SPEC]
+        if not spec.isMetered and mains.isPowerRequired() and mains.getToolLoadKW(sump) > 0 then
+            spec.isMetered = electricity.connect(sump, spec.supply) == true
+        end
+        origToolChanged(tool, ...)
+        if spec.isMetered and mains.getToolLoadKW(sump) <= 0 then
+            FluidChangeStationSump.disconnectSupply(sump)
+        end
+    end
+
+    -- The kW shown on the wall meter and in the ADS menu.
+    local origLoad = outlets.getLoadKW
+    outlets.getLoadKW = function(outlet, ...)
+        if outlet ~= nil and outlet.fcsSump ~= nil then
+            return (mains.getToolLoadKW(outlet.fcsSump))
+        end
+        return origLoad(outlet, ...)
+    end
+end
+
+function FluidChangeStationSump.disconnectSupply(sump)
+    local spec = sump[SPEC]
+    if spec ~= nil and spec.isMetered then
+        spec.isMetered = false
+        getAds("ADS_Electricity").disconnect(sump)      -- counts what was used up to now
+    end
+end
+
 local function installHooks()
     if hooksInstalled then return true end
     local drainCart, pushCart = getAds("ADS_OilDrainCart"), getAds("ADS_PushCart")
@@ -110,6 +158,7 @@ local function installHooks()
         return cart, moveKey, gunKey
     end
 
+    installElectricity()
     return true
 end
 
@@ -168,6 +217,15 @@ function FluidChangeStationSump:onLoad(savegame)
     spec.hoseStart = self.xmlFile:getValue("vehicle.fluidChangeStationSump#hoseStart", nil, self.components, self.i3dMappings)
         or node("hoseStart")
 
+    -- What ADS wants to know of an outlet: that it is neither mobile nor a generator, and who pays.
+    spec.supply = {
+        fcsSump = self,
+        adsPowerOutlet = {},
+        getOwnerFarmId = function()
+            return self:getOwnerFarmId()
+        end
+    }
+
     if not installHooks() then
         Logging.xmlWarning(self.xmlFile, "FluidChangeStationSump: Advanced Damage System not found, pan will not collect fluids")
         return
@@ -211,6 +269,7 @@ function FluidChangeStationSump:onChangedFillType(fillUnitIndex, fillType)
 end
 
 function FluidChangeStationSump:onDelete()
+    FluidChangeStationSump.disconnectSupply(self)
     local drainCart = getAds("ADS_OilDrainCart")
     if drainCart ~= nil then
         drainCart.unregisterStreamReceiver(self)

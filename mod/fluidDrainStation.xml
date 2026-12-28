@@ -79,7 +79,7 @@
         <box min="-4.59 0 -2.07" max="4.59 0.55 2.07"/>
         <box min="-6.5 0 -2" max="-4.59 0.55 2" options="both leftOnly"/>
         <box min="4.59 0 -2" max="6.5 0.55 2" options="both rightOnly"/>
-        <box min="3.2 0 2.0" max="4.3 1.2 3.35"/>
+        <box min="3.2 0 2.0" max="4.56 1.2 3.35"/>
     </stationDelivery>
 
     <!-- Exporter writes children in alphabetical order. Re-check in Giants Editor after export. -->

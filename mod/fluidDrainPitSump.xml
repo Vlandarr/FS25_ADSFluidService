@@ -19,7 +19,7 @@
     <base>
         <typeDesc>$l10n_typeDesc_tool</typeDesc>
         <filename>fluidDrainPitSump.i3d</filename>
-        <size width="1.05" length="0.90" height="1.17" widthOffset="0.07" lengthOffset="-0.06"/>
+        <size width="1.32" length="0.90" height="1.17" widthOffset="0.205" lengthOffset="-0.06"/>
         <input allowed="false"/>
         <supportsPickUp>false</supportsPickUp>
         <canBeReset>false</canBeReset>

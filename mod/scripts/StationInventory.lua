@@ -225,8 +225,8 @@ function StationInventory.installHooks()
 
     -- The vehicle itself has no price.
     local origQuote = inventory.getSellQuote
-    inventory.getSellQuote = function(object)
-        return origQuote(object ~= nil and getStation(object) or object)
+    inventory.getSellQuote = function(object, ...)
+        return origQuote(object ~= nil and getStation(object) or object, ...)
     end
 
     local origIcon = inventory.getItemIcon
@@ -243,13 +243,19 @@ function StationInventory.installHooks()
         local ads = getAds("g_i18n")
         for _, entry in ipairs(items.tools) do
             local station = entry.object ~= nil and getStation(entry.object) or nil
+            if entry.object ~= nil and (station ~= nil or isPallet(entry.object)) then
+                -- from ADS 0.13.6.0 the list doesn't ask getItemIcon any more
+                entry.iconFilename, entry.iconTile = inventory.getItemIcon(entry.object), nil
+            end
             if station ~= nil then
                 local storeItem = g_storeManager:getItemByXMLFilename(station.configFileName)
                 entry.name = station:getName()
                 entry.imageFilename = storeItem ~= nil and storeItem.imageFilename or entry.imageFilename
                 entry.functionText = storeItem ~= nil and storeItem.functions ~= nil and table.concat(storeItem.functions, " ") or ""
-                local obstacle = getObstacle(station, entry.object)
+                local obstacle, isOnlyForPacking = getObstacle(station, entry.object)
                 if obstacle ~= nil then
+                    -- from ADS 0.13.6.0 the list doesn't ask canSell any more
+                    entry.canTeleport, entry.canSell = false, entry.canSell and isOnlyForPacking
                     entry.functionText = obstacle .. " " .. entry.functionText
                 end
             end
@@ -276,13 +282,17 @@ function StationInventory.installHooks()
         if station == nil then
             return origSell(object, ...)
         end
+        local obstacle, isOnlyForPacking = getObstacle(station, object)
+        if obstacle ~= nil and not isOnlyForPacking then
+            return false
+        end
         local ownDelete = rawget(object, "delete")
         object.delete = function(vehicle)
             vehicle.delete = ownDelete
             removeStation(station)
         end
-        local isSold = origSell(object, ...)
+        local isSold, offer = origSell(object, ...)
         object.delete = ownDelete
-        return isSold
+        return isSold, offer        -- offer: from ADS 0.13.6.0, the price the player confirms
     end
 end
