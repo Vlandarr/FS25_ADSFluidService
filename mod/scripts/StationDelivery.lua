@@ -955,7 +955,25 @@ local function hidePalletsWithoutAds(storeManager)
     end
     Logging.info("StationDelivery: this ADS version has no pallet installation, station pallets are not offered")
 end
+--- The shop lists items in the order they are loaded, mods by name: ours would come before ADS's own
+--- items in ADS's category. Loads our pallets after every other mod item instead.
+local function movePalletsToEnd(storeManager)
+    local items = storeManager.modStoreItems
+    local others, pallets = {}, {}
+    for _, item in ipairs(items or {}) do
+        local isOurs = item.customEnvironment == MOD_NAME and item.xmlFilename:lower():find("pallets/", 1, true) ~= nil
+        table.insert(isOurs and pallets or others, item)
+    end
+    for i, item in ipairs(others) do
+        items[i] = item
+    end
+    for i, item in ipairs(pallets) do
+        items[#others + i] = item
+    end
+end
+
 StoreManager.loadMapData = Utils.overwrittenFunction(StoreManager.loadMapData, function(self, superFunc, ...)
+    movePalletsToEnd(self)
     local result = superFunc(self, ...)
     -- Mod items are loaded in subtasks, so this has to be one as well.
     g_asyncTaskManager:addSubtask(function()
