@@ -14,6 +14,7 @@ Export that .blend with the GIANTS exporter, then run patch_pallet_i3d.py on the
   * The wood is procedural in the source, so its colour is baked to a texture.
 """
 
+import math
 import os
 import sys
 
@@ -32,6 +33,7 @@ DECIMATE = {"gun_body": 0.17, "sideLogoLeft": 0.5, "sideLogoRight": 0.5, "Pallet
             "anchors": 0.5, "Ratchet": 0.6}
 HOSE_RATIO = 0.6
 LOD1_RATIO = 0.18
+SHARP_ANGLE = 40        # degrees
 WOOD_SIZE = 1024
 
 # Materials that only have Blender settings: detail-library template, smoothness
@@ -87,6 +89,20 @@ def decimate(ob, ratio):
     mod = ob.modifiers.new("Decimate", "DECIMATE")
     mod.ratio = ratio
     select([ob])
+    bpy.ops.object.modifier_apply(modifier=mod.name)
+    restore_shading(ob)
+
+
+def restore_shading(ob):
+    """Decimating smears the corner normals over sharp edges, which shows as dark patches on flat
+    sheets. New ones: hard edges by angle, and flat faces stay flat."""
+    normals = ob.data.attributes.get("custom_normal")
+    if normals:
+        ob.data.attributes.remove(normals)
+    select([ob])
+    bpy.ops.object.shade_smooth_by_angle(angle=math.radians(SHARP_ANGLE))
+    mod = ob.modifiers.new("Weighted normals", "WEIGHTED_NORMAL")
+    mod.keep_sharp = True
     bpy.ops.object.modifier_apply(modifier=mod.name)
 
 
