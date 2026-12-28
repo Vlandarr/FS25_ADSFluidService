@@ -23,7 +23,7 @@ Stations on pallets, in the shop with the ADS vehicle maintenance items (needs A
 | Fluid Dispenser (Pallet) | 5,000 | One dispenser, fluid of your choice |
 | Fluid Dispensers (Pallet) | 15,000 / 20,000 / 25,000 | Three, four or five dispensers, for the floor or the platform of a drain station |
 
-- Take a pallet to the spot with forks and install it on foot, outside or inside a building. Comma and semicolon turn the station, the apostrophe key switches the 15 degree steps.
+- Take a pallet to the spot with forks and install it on foot, outside or inside a building. Comma and semicolon turn the station, the apostrophe key switches the 15 degree steps. With the newest ADS 0.13.6.0, hold the impact wrench to see the Install marker. With older ADS versions, keep your hands empty.
 - Sell the pallets and the installed stations, or reset them to the shop, in the ADS menu under Inventory, Tools & Equipment.
 - The pans catch oil and coolant drained with ADS. Empty the sump into an ADS waste drum with the oil gun on the sump unit.
 - The sump units are wired in. With ADS 0.13.6.0 or newer, pumping out the pan adds to the farm's electricity bill while "Equipment needs power" is on in the ADS settings.
@@ -42,4 +42,4 @@ Download the zip from the latest release and drop it into your FS25 `mods` folde
 
 ## Status
 
-0.1.0.6 is an early test release.
+0.1.0.7 is an early test release.

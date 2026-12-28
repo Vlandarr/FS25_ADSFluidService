@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <modDesc descVersion="114">
     <author>Vlandarr</author>
-    <version>0.1.0.6</version>
+    <version>0.1.0.7</version>
     <title>
         <en>Fluid Service Stations (ADS)</en>
     </title>
@@ -24,6 +24,8 @@ Ramp Placement (Fluid Service Station and Fluid Drain Station): Both, Left Only 
 Requires FS25_AdvancedDamageSystem.
 
 Changelog
+0.1.0.7
+- Fix: stations can be installed from their pallets again with the newest ADS 0.13.6.0. Hold the impact wrench to see the Install marker, as for the wall heaters. With older ADS versions the hands stay empty.
 0.1.0.6
 - New: the sump units have a hose reel like the dispensers.
 - New: with ADS 0.13.6.0 or newer, the sump units are wired in like the ADS wall heaters. Pumping out the pan adds to the farm's electricity bill while "Equipment needs power" is on in the ADS settings. No plug or outlet is needed.

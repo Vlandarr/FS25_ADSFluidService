@@ -23,6 +23,8 @@
 --  * ADS only knows its own pallets. Its functions are wrapped, so that they
 --    pass ours on to this file. Without ADS_HeaterDelivery (older ADS) the
 --    pallets are not offered in the shop.
+--  * The player's hands have to be empty, or hold the impact wrench where ADS
+--    installs its own packages with it.
 --  * On a floor (building, slab) nothing is changed. On open ground the
 --    placeable's own leveling is applied, as from the construction menu.
 --  * The Fluid Drain Pit goes into the ground. Inside a building it opens the
@@ -92,9 +94,27 @@ local function getIsHeldByMachine(pallet)
         or (pallet.getDynamicMountObject ~= nil and pallet:getDynamicMountObject() ~= nil)
 end
 
-local function getHasFreeHands(player)
+--- Packages of this ADS version are installed with the impact wrench. Its table of
+--- packages came with that, so it is nil in versions that want empty hands.
+local function getWrenchPackages()
+    local mount, workshop = getAds("ADS_WallMount"), getAds("ADS_PlayerWorkshop")
+    if mount ~= nil and workshop ~= nil and workshop.isImpactWrench ~= nil then
+        return mount.packages
+    end
+    return nil
+end
+
+local function getHasRightTool(player)
+    local tool = player:getHeldHandTool()
+    if getWrenchPackages() ~= nil then
+        return tool ~= nil and getAds("ADS_PlayerWorkshop").isImpactWrench(tool)
+    end
+    return tool == nil
+end
+
+local function getAreHandsReady(player)
     local outlets, cords = getAds("ADS_PowerOutlet"), getAds("ADS_MainsCord")
-    return player:getHeldHandTool() == nil and not player:getAreHandsHoldingObject()
+    return getHasRightTool(player) and not player:getAreHandsHoldingObject()
         and (outlets == nil or outlets.getHeldOutlet == nil or outlets.getHeldOutlet(player) == nil)
         and (cords == nil or cords.getHeld == nil or cords.getHeld(player) == nil)
 end
@@ -107,7 +127,7 @@ local function getCanUsePallet(pallet, player, reach)
         return false
     end
     if not isLive(player) or player.farmId == nil or player.farmId == FarmManager.SPECTATOR_FARM_ID
-        or player.farmId ~= pallet:getOwnerFarmId() or player:getIsInVehicle() or not getHasFreeHands(player) then
+        or player.farmId ~= pallet:getOwnerFarmId() or player:getIsInVehicle() or not getAreHandsReady(player) then
         return false
     end
     local x, y, z = localToWorld(player.rootNode, 0, 0.75, 0)
@@ -931,8 +951,12 @@ local function installHooks()
         end
     end
     delivery.update = function()
-        orig.update()
-        StationDelivery.update()
+        -- ADS's own update asks isActive, which is true for our preview as well.
+        if active ~= nil then
+            StationDelivery.update()
+        else
+            orig.update()
+        end
     end
     delivery.confirm = function()
         if active ~= nil then
@@ -1045,6 +1069,11 @@ function StationDelivery:onLoad(savegame)
     elseif installHooks() then
         -- Name and layout ADS looks for when it draws the marker.
         self.adsHeaterDelivery = {node = spec.node, model = "fluidStation"}
+        -- ADS only looks for markers around the wrench while there are packages.
+        local packages = getWrenchPackages()
+        if packages ~= nil then
+            packages[self] = true
+        end
     end
 end
 
@@ -1059,6 +1088,10 @@ end
 function StationDelivery:onDelete()
     if active ~= nil and active.pallet == self then
         StationDelivery.cancel()
+    end
+    local packages = getWrenchPackages()
+    if packages ~= nil then
+        packages[self] = nil
     end
     self.adsHeaterDelivery = nil
 end
