@@ -47,6 +47,8 @@ local MAX_SPEED_KMH = 0.5
 local MAX_PALLET_MOVE = 0.15     -- while the station is being loaded
 local PREVIEW_INTERVAL = 50      -- ms
 local ROTATE_SPEED = math.rad(60)   -- per second
+local SNAP_ANGLE = math.rad(15)
+local SNAP_REPEAT = 300          -- ms between two steps while the key is held
 local SAMPLE_STEP = 0.75         -- distance between floor probes
 local MAX_FLOOR_STEP = 0.04
 local PROBE_ABOVE, PROBE_BELOW = 1, 2
@@ -56,7 +58,8 @@ local PLATFORM_MARGIN = 0.4      -- looking this close to a platform's deck snap
 
 local active                     -- running preview: pallet, placeable, pose, state
 local hooksInstalled = false
-local rotateEventId
+local rotateEventId, snapEventId
+local isSnapping = true          -- kept from one pallet to the next
 
 -- Prompts drawn by ADS, which looks them up among its own texts.
 local PROMPTS = {"fcs_pallet_install", "fcs_pallet_confirm", "fcs_pallet_cancel"}
@@ -522,9 +525,38 @@ function lookRay:onHit(node, x, y, z, distance, nx, ny, nz)
         return true
     end
     if self.distance == nil or distance < self.distance then
-        self.distance, self.x, self.y, self.z, self.ny = distance, x, y, z, ny
+        self.distance, self.node, self.ny = distance, node, ny
     end
     return true
+end
+
+--- Heading of the building (or other placed object) this shape belongs to.
+local function getHeadingOf(node)
+    local owner = node
+    while owner ~= nil and owner ~= 0 do
+        local object = g_currentMission:getNodeObject(owner)
+        if object ~= nil and object.rootNode ~= nil then
+            node = object.rootNode
+            break
+        end
+        owner = getParent(owner)
+    end
+    local dx, _, dz = localDirectionToWorld(node, 0, 0, 1)
+    if MathUtil.vector2Length(dx, dz) < 0.5 then
+        dx, _, dz = localDirectionToWorld(node, 1, 0, 0)
+    end
+    return MathUtil.getYRotationFromDirection(dx, dz)
+end
+
+--- The heading to install with. When snapping, steps from the direction of the building or floor
+--- last looked at, or from the map's axes.
+local function getSnappedYaw()
+    if not isSnapping then
+        return active.yaw
+    end
+    local base = active.snapBase or 0
+    return MathUtil.normalizeRotationForShortestPath(
+        base + math.floor((active.yaw - base) / SNAP_ANGLE + 0.5) * SNAP_ANGLE, 0)
 end
 
 local function getLookPoint(player)
@@ -534,10 +566,13 @@ local function getLookPoint(player)
     end
     local px, py, pz = localToWorld(player.rootNode, 0, EYE_HEIGHT, 0)
     local reach = PLACE_REACH + MathUtil.vector3Length(x - px, y - py, z - pz)
-    lookRay.distance = nil
+    lookRay.distance, lookRay.node = nil, nil
     raycastAll(x, y, z, dx, dy, dz, reach, "onHit", lookRay,
         CollisionFlag.TERRAIN + CollisionFlag.STATIC_OBJECT + CollisionFlag.BUILDING + CollisionFlag.ROAD)
     local distance = lookRay.distance or reach
+    if lookRay.node ~= nil and lookRay.node ~= g_terrainNode then
+        active.snapBase = getHeadingOf(lookRay.node)
+    end
     local hx, hy, hz = x + dx * distance, y + dy * distance, z + dz * distance
     if lookRay.distance ~= nil and math.abs(lookRay.ny or 1) < 0.5 then
         local length = math.max(MathUtil.vector2Length(dx, dz), 0.001)
@@ -557,12 +592,12 @@ local function updateLeveling(leveling)
         return true
     end
     local pose = active.levelPose
-    if pose ~= nil and pose.yaw == active.yaw and MathUtil.vector3Length(pose.x - active.x, pose.y - active.y, pose.z - active.z) < 0.02 then
+    if pose ~= nil and pose.yaw == active.shownYaw and MathUtil.vector3Length(pose.x - active.x, pose.y - active.y, pose.z - active.z) < 0.02 then
         return pose.isAllowed == true
     end
     if not active.isLevelTestRunning then
         local preview = active
-        pose = {x = active.x, y = active.y, z = active.z, yaw = active.yaw}
+        pose = {x = active.x, y = active.y, z = active.z, yaw = active.shownYaw}
         preview.levelPose, preview.isLevelTestRunning = pose, true
         preview.onGround:applyDeformation(true, function(errorCode)
             preview.isLevelTestRunning = false
@@ -602,9 +637,10 @@ local function updatePose(player)
     end
     active.platformYaw = nil
     active.x, active.y, active.z = x, y, z
-    local fits, fitY, leveling = getFit(active.placeable, active.pallet, player.farmId, x, y, z, active.yaw)
+    active.shownYaw = getSnappedYaw()
+    local fits, fitY, leveling = getFit(active.placeable, active.pallet, player.farmId, x, y, z, active.shownYaw)
     active.y = fitY
-    active.placeable:setPreviewPosition(x, fitY, z, 0, active.yaw, 0)
+    active.placeable:setPreviewPosition(x, fitY, z, 0, active.shownYaw, 0)
     fits = fits and getIsInReach(active.pallet, player, x, fitY, z)
     active.isAllowed = fits and updateLeveling(leveling)
     updateGhost()
@@ -658,6 +694,12 @@ local function setPromptKeys(isOurs)
     end
 end
 
+local function setTurnKeysActive(isActive)
+    for _, eventId in pairs({rotateEventId, snapEventId}) do
+        g_inputBinding:setActionEventActive(eventId, isActive)
+    end
+end
+
 function StationDelivery.cancel()
     if active == nil then
         return
@@ -666,9 +708,7 @@ function StationDelivery.cancel()
     active = nil
     preview.isCanceled = true
     setPromptKeys(false)
-    if rotateEventId ~= nil then
-        g_inputBinding:setActionEventActive(rotateEventId, false)
-    end
+    setTurnKeysActive(false)
     for _, placeable in pairs({preview.onGround, preview.onPlatform}) do
         if isLive(placeable) then
             setVisibility(placeable.rootNode, false)
@@ -720,9 +760,7 @@ function StationDelivery.start(pallet)
     active = {pallet = pallet, materialRoot = root, materialRequest = request, isAllowed = false, numShapes = 0,
         yaw = MathUtil.getYRotationFromDirection(-(lookX or 0), -(lookZ or 1)), x = x, y = y, z = z, nextProbe = 0, numLoading = 0}
     setPromptKeys(true)
-    if rotateEventId ~= nil then
-        g_inputBinding:setActionEventActive(rotateEventId, true)
-    end
+    setTurnKeysActive(true)
     local preview = active
     if not loadPreview(pallet, "onGround", x, y, z)
         or (active == preview and pallet[SPEC].platformPlaceable ~= nil and not loadPreview(pallet, "onPlatform", x, y, z)) then
@@ -754,6 +792,9 @@ function StationDelivery.update()
     local hud, delivery = getAds("ADS_Hud"), getAds("ADS_HeaterDelivery")
     if hud ~= nil and hud.showHandActionContext ~= nil then
         local text = active.isAllowed and active.pallet:getFullName() or g_i18n:getText("fcs_pallet_noRoom")
+        if isSnapping and active.platformYaw == nil then
+            text = text .. " (" .. g_i18n:getText("fcs_pallet_snap") .. ")"
+        end
         hud.showHandActionContext(text, delivery ~= nil and delivery.ICON or nil, InputAction.ACTIVATE_HANDTOOL,
             g_i18n:getText("fcs_pallet_confirm"))
     end
@@ -772,7 +813,7 @@ function StationDelivery.confirm()
         StationDelivery.showDenied()
         return false
     end
-    local pallet, x, y, z, yaw = active.pallet, active.x, active.y, active.z, active.platformYaw or active.yaw
+    local pallet, x, y, z, yaw = active.pallet, active.x, active.y, active.z, active.platformYaw or active.shownYaw
     StationDelivery.cancel()
     if g_server == nil then
         g_client:getServerConnection():sendEvent(StationDeliveryEvent.new(pallet, x, y, z, yaw))
@@ -787,9 +828,36 @@ end
 --  Turning
 -- ----------------------------------------------------------
 function StationDelivery:onRotate(_, inputValue)
-    if active ~= nil and inputValue ~= 0 then
+    if active == nil then
+        return
+    end
+    if inputValue == 0 then
+        active.nextSnapStep = nil
+    elseif isSnapping then
+        if active.nextSnapStep == nil or g_time >= active.nextSnapStep then
+            active.yaw = MathUtil.normalizeRotationForShortestPath(getSnappedYaw() + (inputValue > 0 and SNAP_ANGLE or -SNAP_ANGLE), 0)
+            active.nextSnapStep = g_time + SNAP_REPEAT
+            active.nextProbe = 0
+        end
+    else
         active.yaw = MathUtil.normalizeRotationForShortestPath(active.yaw + inputValue * ROTATE_SPEED * g_currentDt * 0.001, 0)
         active.nextProbe = 0
+    end
+end
+
+local function updateSnapText()
+    if snapEventId ~= nil then
+        g_inputBinding:setActionEventText(snapEventId, g_i18n:getText(isSnapping and "fcs_snap_turnOff" or "fcs_snap_turnOn"))
+    end
+end
+
+function StationDelivery:onToggleSnap()
+    if active ~= nil then
+        -- Turning goes on from the direction that is shown.
+        active.yaw = getSnappedYaw()
+        isSnapping = not isSnapping
+        active.nextProbe = 0
+        updateSnapText()
     end
 end
 
@@ -804,6 +872,16 @@ local function registerRotateAction(inputComponent)
     if eventId ~= nil then
         g_inputBinding:setActionEventText(eventId, g_i18n:getText("input_FCS_ROTATE_STATION"))
         g_inputBinding:setActionEventTextPriority(eventId, GS_PRIO_HIGH)
+    end
+    snapEventId = nil
+    if InputAction.FCS_SNAP_STATION ~= nil then
+        local _, id = g_inputBinding:registerActionEvent(InputAction.FCS_SNAP_STATION, StationDelivery,
+            StationDelivery.onToggleSnap, false, true, false, active ~= nil, nil, true)
+        snapEventId = id
+        if id ~= nil then
+            g_inputBinding:setActionEventTextPriority(id, GS_PRIO_HIGH)
+            updateSnapText()
+        end
     end
     g_inputBinding:endActionEventsModification()
 end

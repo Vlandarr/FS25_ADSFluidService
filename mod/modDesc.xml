@@ -30,6 +30,7 @@ Changelog
   Fluid Drain Pit (40,000), which goes into the ground or opens the floor of a building.
   Fluid Dispenser (5,000), one fluid of your choice.
   Fluid Dispensers (15,000 to 25,000), a row of three, four or five. Look at the platform of a drain station to install the row there.
+  Turn the station with comma and semicolon before installing it. It turns in steps of 15 degrees, in line with the building or floor you look at. The apostrophe key turns the steps off and on.
 - New: the pallets and the stations installed from them are listed in the ADS menu under Inventory, Tools & Equipment. Sell them from there, or reset them to the shop, where the station comes packed on a pallet again. A drum stays where the dispenser stood. Empty a drain pan before you reset it, and remove the dispensers from a platform first.
   The Fluid Service Station is in the list too. Reset it, and it comes back on two pallets: the drain station with platform, and the row of four dispensers.
 0.1.0.4
@@ -102,11 +103,16 @@ Changelog
 
     <actions>
         <action name="FCS_ROTATE_STATION" category="ONFOOT" axisType="FULL" displayCategory="PLAYER_INTERACTIVE"/>
+        <action name="FCS_SNAP_STATION" category="ONFOOT" axisType="HALF" displayCategory="PLAYER_INTERACTIVE"/>
     </actions>
     <inputBinding>
         <actionBinding action="FCS_ROTATE_STATION">
             <binding device="KB_MOUSE_DEFAULT" input="KEY_comma" axisComponent="+"/>
-            <binding device="KB_MOUSE_DEFAULT" input="KEY_period" axisComponent="-"/>
+            <!-- not KEY_period: that is the game's push to talk key -->
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_semicolon" axisComponent="-"/>
+        </actionBinding>
+        <actionBinding action="FCS_SNAP_STATION">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_quote"/>
         </actionBinding>
     </inputBinding>
 
@@ -124,6 +130,10 @@ Changelog
         <text name="input_FCS_ROTATE_STATION"><en>Turn station</en><de>Station drehen</de></text>
         <text name="input_FCS_ROTATE_STATION_1"><en>Turn station left</en><de>Station nach links drehen</de></text>
         <text name="input_FCS_ROTATE_STATION_2"><en>Turn station right</en><de>Station nach rechts drehen</de></text>
+        <text name="input_FCS_SNAP_STATION"><en>Snap station angle</en><de>Stationswinkel einrasten</de></text>
+        <text name="fcs_snap_turnOn"><en>Snap angle: turn on</en><de>Winkel einrasten: einschalten</de></text>
+        <text name="fcs_snap_turnOff"><en>Snap angle: turn off</en><de>Winkel einrasten: ausschalten</de></text>
+        <text name="fcs_pallet_snap"><en>15° steps</en><de>15°-Schritte</de></text>
         <text name="fcs_pallet_install"><en>Install</en><de>Aufstellen</de></text>
         <text name="fcs_pallet_confirm"><en>Install here</en><de>Hier aufstellen</de></text>
         <text name="fcs_pallet_cancel"><en>Cancel installation</en><de>Aufstellen abbrechen</de></text>
