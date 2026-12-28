@@ -85,6 +85,12 @@
         <vehicle xmlFilename="dispensers/dispenser_coolant.xml"      translation="3.15 0.5 -3.5"  rotation="0 0 0"/>
     </fluidChangeStationVehicles>
 
+    <!-- Not installed from a pallet itself. When it is reset to the shop (scripts/StationInventory.lua) it is
+         packed on two: the drain station with platform and the row of the same four dispensers. -->
+    <stationDelivery pallet="pallets/drainPlatformPallet.xml" config="rampPlacement">
+        <extraPallet filename="pallets/dispenserRowPallet.xml" option="motorUttoCoolantHydraulic"/>
+    </stationDelivery>
+
     <!-- Exporter writes children in alphabetical order. Re-check in Giants Editor after export. -->
     <i3dMappings>
         <i3dMapping id="fluidChangeStation"             node="0>"/>

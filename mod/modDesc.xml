@@ -31,6 +31,7 @@ Changelog
   Fluid Dispenser (5,000), one fluid of your choice.
   Fluid Dispensers (15,000 to 25,000), a row of three, four or five. Look at the platform of a drain station to install the row there.
 - New: the pallets and the stations installed from them are listed in the ADS menu under Inventory, Tools & Equipment. Sell them from there, or reset them to the shop, where the station comes packed on a pallet again. A drum stays where the dispenser stood. Empty a drain pan before you reset it, and remove the dispensers from a platform first.
+  The Fluid Service Station is in the list too. Reset it, and it comes back on two pallets: the drain station with platform, and the row of four dispensers.
 0.1.0.4
 - New: the Fluid Drain Pit can be placed inside a building. The apron sits level with the floor, and the floor opens over the pan.
 0.1.0.3
@@ -130,6 +131,7 @@ Changelog
         <text name="fcs_pallet_blocked"><en>The station can't be installed here</en><de>Die Station kann hier nicht aufgestellt werden</de></text>
         <text name="fcs_pallet_shopFull"><en>No free space at the shop for the pallet</en><de>Am Shop ist kein Platz für die Palette frei</de></text>
         <text name="fcs_pallet_notEmpty"><en>Can't be reset while there is waste in the pan.</en><de>Kann nicht zurückgesetzt werden, solange Altflüssigkeit in der Wanne ist.</de></text>
+        <text name="fcs_pallet_gunOut"><en>Put the oil gun back first.</en><de>Zuerst die Ölpistole zurückhängen.</de></text>
         <text name="fcs_platform_inUse"><en>Remove the dispensers from the platform first.</en><de>Zuerst die Zapfstationen von der Plattform entfernen.</de></text>
         <text name="fcs_drainPlatform_name"><en>Fluid Drain Station with Platform</en><de>Ablassstation mit Plattform</de></text>
         <text name="fcs_drainPlatform_function"><en>Back platform for fluid dispensers. A row of dispensers from a pallet snaps onto it.</en><de>Hintere Plattform für Zapfstationen. Eine Zapfstationsreihe von der Palette rastet darauf ein.</de></text>

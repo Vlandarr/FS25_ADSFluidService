@@ -17,6 +17,9 @@
 --  XML (placeable): placeable.stationDelivery
 --    #pallet         pallet XML the station can be packed in. Only then it is listed.
 --    #palletOption   saveId of the pallet's design option
+--    .extraPallet(?)#filename, #option
+--                    further pallets it is packed on (the Fluid Service Station: platform
+--                    and dispensers). All of them come, or it stays where it is.
 --    #config         or: placeable configuration whose chosen saveId is that option
 -- ==========================================================
 
@@ -55,11 +58,27 @@ local function getStation(vehicle)
     return nil
 end
 
+local function hasGunOut(vehicle)
+    local spec = vehicle.spec_handToolHolders
+    for _, holder in ipairs(spec ~= nil and spec.handToolHolders or {}) do
+        if holder.getHandTool ~= nil and holder:getHandTool() == nil then
+            return true
+        end
+    end
+    return false
+end
+
 --- Why the station can't be packed or sold right now: text, and whether that is only true for packing.
 local function getObstacle(station, vehicle)
     local canBeSold, text = station:canBeSold()
     if not canBeSold then
         return text or "", false
+    end
+    -- ADS looks at the listed vehicle only, a player may hold the gun of another one.
+    for _, other in ipairs(PlaceableFluidChangeStation.getVehicles(station)) do
+        if other ~= vehicle and hasGunOut(other) then
+            return g_i18n:getText("fcs_pallet_gunOut"), false
+        end
     end
     if FluidChangeStationSump.isSump(vehicle) and (vehicle:getFillUnitFillLevel(1) or 0) > MAX_WASTE then
         return g_i18n:getText("fcs_pallet_notEmpty"), true
@@ -84,43 +103,78 @@ local function removeStation(station)
     station:delete()
 end
 
-function StationInventory:onPalletLoaded(vehicles, loadingState, station)
-    local pallet = vehicles ~= nil and vehicles[1] or nil
+local function finishPacking(order)
+    local station = order.station
     station.fcsIsBeingPacked = nil
-    if loadingState ~= VehicleLoadingState.OK or not isLive(pallet) or not isLive(station)
-        or station:getOwnerFarmId() ~= pallet:getOwnerFarmId() then
-        if isLive(pallet) then
-            pallet:delete()
+    local isComplete = not order.hasFailed and isLive(station)
+    local farmId = isComplete and station:getOwnerFarmId() or nil
+    for _, item in ipairs(order.items) do
+        isComplete = isComplete and isLive(item.pallet) and item.pallet:getOwnerFarmId() == farmId
+    end
+    if not isComplete then
+        for _, item in ipairs(order.items) do
+            if isLive(item.pallet) then
+                item.pallet:delete()
+            end
         end
         return
     end
-    -- Packing it up does not make it any newer.
-    pallet.price = station:getPrice()
-    pallet.age = station.age
+    -- Packing it up does not make it any newer. All pallets together are worth what the station cost.
+    local price = station:getPrice()
+    for i = #order.items, 1, -1 do
+        local pallet = order.items[i].pallet
+        pallet.price = i == 1 and price or math.min(pallet:getPrice(), price)
+        pallet.age = station.age
+        price = price - pallet.price
+    end
     removeStation(station)
 end
 
+function StationInventory:onPalletLoaded(vehicles, loadingState, args)
+    local order = args.order
+    args.item.pallet = vehicles ~= nil and vehicles[1] or nil
+    if loadingState ~= VehicleLoadingState.OK then
+        order.hasFailed = true
+    end
+    order.numLoading = order.numLoading - 1
+    if order.numLoading == 0 then
+        finishPacking(order)
+    end
+end
+
+--- Either every pallet of the station finds a place at the shop, or nothing happens.
 local function packStationServer(station)
-    local storeItem = g_storeManager:getItemByXMLFilename(station.fcsPallet)
-    if storeItem == nil then
-        Logging.error("StationInventory: pallet '%s' not found", tostring(station.fcsPallet))
-        return false
+    local order = {station = station, items = {{filename = station.fcsPallet, option = station.fcsPalletOption}}}
+    for _, extra in ipairs(station.fcsExtraPallets or {}) do
+        table.insert(order.items, {filename = extra.filename, option = extra.option})
     end
-    local configurations = {}
-    if station.fcsPalletOption ~= nil then
-        configurations.design = ConfigurationUtil.getConfigIdBySaveId(storeItem.xmlFilename, "design", station.fcsPalletOption)
-    end
-    local data = VehicleLoadingData.new()
-    data:setStoreItem(storeItem)
-    data:setConfigurations(configurations)
-    data:setPropertyState(VehiclePropertyState.OWNED)
-    data:setOwnerFarmId(station:getOwnerFarmId())
-    if not data:setLoadingPlace(g_currentMission.storeSpawnPlaces, {}) then
-        g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_INFO, g_i18n:getText("fcs_pallet_shopFull"))
-        return false
+    local usedPlaces = {}
+    for _, item in ipairs(order.items) do
+        local storeItem = g_storeManager:getItemByXMLFilename(item.filename)
+        if storeItem == nil then
+            Logging.error("StationInventory: pallet '%s' not found", tostring(item.filename))
+            return false
+        end
+        local configurations = {}
+        if item.option ~= nil then
+            configurations.design = ConfigurationUtil.getConfigIdBySaveId(storeItem.xmlFilename, "design", item.option)
+        end
+        local data = VehicleLoadingData.new()
+        data:setStoreItem(storeItem)
+        data:setConfigurations(configurations)
+        data:setPropertyState(VehiclePropertyState.OWNED)
+        data:setOwnerFarmId(station:getOwnerFarmId())
+        if not data:setLoadingPlace(g_currentMission.storeSpawnPlaces, usedPlaces) then
+            g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_INFO, g_i18n:getText("fcs_pallet_shopFull"))
+            return false
+        end
+        item.data = data
     end
     station.fcsIsBeingPacked = true
-    data:load(StationInventory.onPalletLoaded, StationInventory, station)
+    order.numLoading = #order.items
+    for _, item in ipairs(order.items) do
+        item.data:load(StationInventory.onPalletLoaded, StationInventory, {order = order, item = item})
+    end
     return true
 end
 

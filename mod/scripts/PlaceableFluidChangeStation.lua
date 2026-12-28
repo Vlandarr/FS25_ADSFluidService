@@ -148,6 +148,8 @@ function PlaceableFluidChangeStation.registerXMLPaths(schema, basePath)
     schema:register(XMLValueType.STRING, basePath .. ".stationDelivery#palletOption", "Design option (saveId) of that pallet")
     schema:register(XMLValueType.STRING, basePath .. ".stationDelivery#config", "Placeable configuration whose chosen saveId is the pallet's option, and that .box#options refers to")
     schema:register(XMLValueType.STRING, basePath .. ".stationDelivery.box(?)#options", "Only there with these options (saveIds of #config)")
+    schema:register(XMLValueType.STRING, basePath .. ".stationDelivery.extraPallet(?)#filename", "Another pallet XML the station needs when it is packed")
+    schema:register(XMLValueType.STRING, basePath .. ".stationDelivery.extraPallet(?)#option", "Design option (saveId) of that pallet")
     schema:register(XMLValueType.VECTOR_TRANS, basePath .. ".stationDelivery.platform#translation", "Where a dispenser row snaps to")
     schema:register(XMLValueType.VECTOR_TRANS, basePath .. ".stationDelivery.platform#min", "Deck, lowest corner")
     schema:register(XMLValueType.VECTOR_TRANS, basePath .. ".stationDelivery.platform#max", "Deck, highest corner")
@@ -225,6 +227,13 @@ function PlaceableFluidChangeStation:onLoad(savegame)
         and ConfigurationUtil.getConfigItemByConfigId(self.configFileName, configName, self.configurations[configName]) or nil
     local option = configItem ~= nil and configItem.saveId or nil
     self.fcsPalletOption = option or xmlFile:getValue("placeable.stationDelivery#palletOption")
+    self.fcsExtraPallets = {}
+    xmlFile:iterate("placeable.stationDelivery.extraPallet", function(_, key)
+        table.insert(self.fcsExtraPallets, {
+            filename = Utils.getFilename(xmlFile:getValue(key .. "#filename"), self.baseDirectory),
+            option = xmlFile:getValue(key .. "#option")
+        })
+    end)
     self.fcsDeliveryBoxes = {}
     xmlFile:iterate("placeable.stationDelivery.box", function(_, key)
         local options = xmlFile:getValue(key .. "#options")
@@ -464,6 +473,33 @@ function PlaceableFluidChangeStation.getStationOfVehicle(vehicle)
         end
     end
     return nil
+end
+
+--- The station's vehicles. Clients don't have their ids, so there they are found by their fixed places.
+function PlaceableFluidChangeStation.getVehicles(station)
+    local vehicles = {}
+    for _, entry in ipairs(station[SPEC].entries) do
+        if entry.isUsed then
+            local vehicle = PlaceableFluidChangeStation.getEntryVehicle(entry)
+            if vehicle == nil and not station.isServer then
+                local ex, ey, ez = getSpawnTransform(station, entry)
+                for _, other in ipairs(g_currentMission.vehicleSystem.vehicles) do
+                    if not other.isDeleted and not other.isDeleting and other.rootNode ~= nil
+                        and other.configFileName:lower() == entry.filename:lower() then
+                        local x, y, z = getWorldTranslation(other.rootNode)
+                        if MathUtil.vector3Length(x - ex, y - ey, z - ez) < 0.25 then
+                            vehicle = other
+                            break
+                        end
+                    end
+                end
+            end
+            if vehicle ~= nil then
+                table.insert(vehicles, vehicle)
+            end
+        end
+    end
+    return vehicles
 end
 
 --- Server: offers every spawned vehicle to takeOver. Those it takes are no longer the station's,
