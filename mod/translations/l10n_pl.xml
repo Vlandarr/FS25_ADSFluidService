@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<l10n>
+    <texts>
+        <text name="fcs_drum_to_station" text="Postaw beczkę na dystrybutorze"/>
+        <text name="fcs_drum_to_trolley" text="Postaw beczkę na wózku"/>
+        <text name="fcs_config_rampPlacement" text="Położenie ramp"/>
+        <text name="fcs_ramps_both" text="Obie strony"/>
+        <text name="fcs_ramps_leftOnly" text="Tylko lewa"/>
+        <text name="fcs_ramps_rightOnly" text="Tylko prawa"/>
+        <text name="fcs_config_dispenserSet" text="Dystrybutory"/>
+        <text name="fcs_dispensers_3" text="Olej silnikowy-UTTO-Płyn chłodniczy"/>
+        <text name="fcs_dispensers_4" text="Olej silnikowy-UTTO-Płyn chłodniczy-Olej hydrauliczny"/>
+        <text name="fcs_dispensers_5" text="Olej silnikowy-UTTO-Płyn chłodniczy-Olej hydrauliczny-Olej przekładniowy"/>
+        <text name="input_FCS_ROTATE_STATION" text="Obróć stację"/>
+        <text name="input_FCS_ROTATE_STATION_1" text="Obróć stację w lewo"/>
+        <text name="input_FCS_ROTATE_STATION_2" text="Obróć stację w prawo"/>
+        <text name="input_FCS_SNAP_STATION" text="Przyciągaj kąt stacji"/>
+        <text name="fcs_snap_turnOn" text="Przyciąganie kąta: włącz"/>
+        <text name="fcs_snap_turnOff" text="Przyciąganie kąta: wyłącz"/>
+        <text name="fcs_pallet_snap" text="Kroki co 15°"/>
+        <text name="fcs_pallet_install" text="Zamontuj"/>
+        <text name="fcs_pallet_confirm" text="Zamontuj tutaj"/>
+        <text name="fcs_pallet_cancel" text="Anuluj montaż"/>
+        <text name="fcs_pallet_noRoom" text="Nie mieści się tutaj"/>
+        <text name="fcs_pallet_blocked" text="Nie można tutaj zamontować stacji"/>
+        <text name="fcs_pallet_shopFull" text="Brak wolnego miejsca na paletę przy sklepie"/>
+        <text name="fcs_pallet_notEmpty" text="Nie można zwrócić do sklepu, dopóki w wannie jest zużyty płyn."/>
+        <text name="fcs_dismantle_noRoom" text="Brak miejsca na paletę w pobliżu stacji. Zrób miejsce w pobliżu."/>
+        <text name="fcs_dismantle_notNow" text="Stacji nie można teraz usunąć."/>
+        <text name="fcs_pallet_gunOut" text="Najpierw odwieś pistolet dystrybucyjny."/>
+        <text name="fcs_platform_inUse" text="Najpierw usuń dystrybutory z platformy."/>
+        <text name="fcs_drainPlatform_name" text="Stacja spustowa płynów z platformą"/>
+        <text name="fcs_drainPlatform_function" text="Tylna platforma na dystrybutory płynów. Rząd dystrybutorów z palety dopasowuje się do niej."/>
+        <text name="fcs_pallet_drain_name" text="Stacja spustowa płynów (Paleta)"/>
+        <text name="fcs_pallet_drain_function" text="Najazdowa wanna spustowa z rampami i zespołem pompującym na palecie. Przewieź ją na miejsce na widłach, a potem zamontuj pieszo, na zewnątrz lub w budynku."/>
+        <text name="fcs_pallet_platform_name" text="Stacja spustowa płynów z platformą (Paleta)"/>
+        <text name="fcs_pallet_platform_function" text="Najazdowa wanna spustowa z tylną platformą na dystrybutory na palecie. Dystrybutory nie są dołączone. Przewieź ją na miejsce na widłach, a potem zamontuj pieszo, na zewnątrz lub w budynku."/>
+        <text name="fcs_pallet_pit_name" text="Kanał spustowy płynów (Paleta)"/>
+        <text name="fcs_pallet_pit_function" text="Kanał spustowy na poziomie gruntu na palecie. Przewieź go na miejsce na widłach, a potem zamontuj pieszo. Jest wpuszczany w ziemię albo otwiera podłogę budynku."/>
+        <text name="fcs_pallet_row_name" text="Dystrybutory płynów (Paleta)"/>
+        <text name="fcs_pallet_row_function" text="Trzy, cztery lub pięć stałych dystrybutorów na palecie. Przewieź je na miejsce na widłach, a potem zamontuj pieszo: w jednym rzędzie na podłodze lub na platformie stacji spustowej."/>
+        <text name="fcs_pallet_fluid" text="Płyn"/>
+        <text name="fcs_fluid_motorOil" text="Olej silnikowy"/>
+        <text name="fcs_fluid_uttoOil" text="UTTO"/>
+        <text name="fcs_fluid_hydraulicOil" text="Olej hydrauliczny"/>
+        <text name="fcs_fluid_coolant" text="Płyn chłodniczy"/>
+        <text name="fcs_fluid_gearOil" text="Olej przekładniowy"/>
+        <text name="fcs_pallet_dispenser_name" text="Dystrybutor płynów (Paleta)"/>
+        <text name="fcs_pallet_dispenser_function" text="Stały dystrybutor płynów na palecie. Przewieź go na miejsce na widłach, a potem zamontuj pieszo, na zewnątrz lub w budynku."/>
+        <text name="fcs_drain_name" text="Stacja spustowa płynów"/>
+        <text name="fcs_drain_function" text="Najazdowa wanna zbierająca olej i płyn chłodniczy spuszczone za pomocą ADS. Opróżnij ją pistoletem do beczki na odpady."/>
+        <text name="fcs_pit_name" text="Kanał spustowy płynów"/>
+        <text name="fcs_pit_function" text="Kanał spustowy na poziomie gruntu zbierający olej i płyn chłodniczy spuszczone za pomocą ADS. Opróżnij go pistoletem do beczki na odpady."/>
+        <text name="fcs_service_name" text="Stacja obsługi płynów"/>
+        <text name="fcs_service_function" text="Cztery stałe dystrybutory (olej silnikowy, UTTO, olej hydrauliczny, płyn chłodniczy). Przywieź beczkę 200 l na przewoźnym dystrybutorze płynów ADS."/>
+        <text name="fcs_dispenser_function" text="Stały dystrybutor z własnym pistoletem dystrybucyjnym ADS. Przywieź beczkę 200 l na przewoźnym dystrybutorze płynów ADS."/>
+        <text name="fcs_row_function" text="Stałe dystrybutory w jednym rzędzie, każdy z własnym pistoletem dystrybucyjnym ADS. Przywieź beczki 200 l na przewoźnym dystrybutorze płynów ADS."/>
+        <text name="fcs_sump_name" text="Zespół pompujący"/>
+        <text name="fcs_dispenser_motorOil_name" text="Dystrybutor płynów (Olej silnikowy)"/>
+        <text name="fcs_dispenser_uttoOil_name" text="Dystrybutor płynów (UTTO)"/>
+        <text name="fcs_dispenser_hydraulicOil_name" text="Dystrybutor płynów (Olej hydrauliczny)"/>
+        <text name="fcs_dispenser_coolant_name" text="Dystrybutor płynów (Płyn chłodniczy)"/>
+        <text name="fcs_dispenser_gearOil_name" text="Dystrybutor płynów (Olej przekładniowy)"/>
+        <text name="fcs_row_name" text="Dystrybutor płynów (Wiele płynów)"/>
+    </texts>
+</l10n>

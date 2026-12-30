@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<l10n>
+    <texts>
+        <text name="fcs_drum_to_station" text="Poner el bidón en el dispensador"/>
+        <text name="fcs_drum_to_trolley" text="Poner el bidón en el carro"/>
+        <text name="fcs_config_rampPlacement" text="Posición de las rampas"/>
+        <text name="fcs_ramps_both" text="Ambos lados"/>
+        <text name="fcs_ramps_leftOnly" text="Solo izquierda"/>
+        <text name="fcs_ramps_rightOnly" text="Solo derecha"/>
+        <text name="fcs_config_dispenserSet" text="Dispensadores"/>
+        <text name="fcs_dispensers_3" text="Aceite del motor-UTTO-Refrigerante"/>
+        <text name="fcs_dispensers_4" text="Aceite del motor-UTTO-Refrigerante-Aceite hidráulico"/>
+        <text name="fcs_dispensers_5" text="Aceite del motor-UTTO-Refrigerante-Aceite hidráulico-Aceite de engranajes"/>
+        <text name="input_FCS_ROTATE_STATION" text="Girar la estación"/>
+        <text name="input_FCS_ROTATE_STATION_1" text="Girar la estación a la izquierda"/>
+        <text name="input_FCS_ROTATE_STATION_2" text="Girar la estación a la derecha"/>
+        <text name="input_FCS_SNAP_STATION" text="Ajustar el ángulo de la estación"/>
+        <text name="fcs_snap_turnOn" text="Ajuste de ángulo: activar"/>
+        <text name="fcs_snap_turnOff" text="Ajuste de ángulo: desactivar"/>
+        <text name="fcs_pallet_snap" text="Pasos de 15°"/>
+        <text name="fcs_pallet_install" text="Instalar"/>
+        <text name="fcs_pallet_confirm" text="Instalar aquí"/>
+        <text name="fcs_pallet_cancel" text="Cancelar montaje"/>
+        <text name="fcs_pallet_noRoom" text="No cabe aquí"/>
+        <text name="fcs_pallet_blocked" text="No se puede instalar la estación aquí"/>
+        <text name="fcs_pallet_shopFull" text="No hay espacio libre en la tienda para el palé"/>
+        <text name="fcs_pallet_notEmpty" text="No se puede devolver a la tienda mientras haya residuos en la bandeja."/>
+        <text name="fcs_dismantle_noRoom" text="No hay sitio para el palé cerca de la estación. Despeja un espacio cercano."/>
+        <text name="fcs_dismantle_notNow" text="La estación no se puede retirar ahora."/>
+        <text name="fcs_pallet_gunOut" text="Primero vuelve a colgar la pistola de suministro."/>
+        <text name="fcs_platform_inUse" text="Primero retira los dispensadores de la plataforma."/>
+        <text name="fcs_drainPlatform_name" text="Estación de drenaje de fluidos con plataforma"/>
+        <text name="fcs_drainPlatform_function" text="Plataforma trasera para dispensadores de fluidos. Una fila de dispensadores de un palé encaja en ella."/>
+        <text name="fcs_pallet_drain_name" text="Estación de drenaje de fluidos (Palé)"/>
+        <text name="fcs_pallet_drain_function" text="Bandeja de drenaje transitable con rampas y unidad de bombeo en un palé. Llévala al lugar con horquillas e instálala a pie, al aire libre o dentro de un edificio."/>
+        <text name="fcs_pallet_platform_name" text="Estación de drenaje de fluidos con plataforma (Palé)"/>
+        <text name="fcs_pallet_platform_function" text="Bandeja de drenaje transitable con plataforma trasera para dispensadores en un palé. Los dispensadores no están incluidos. Llévala al lugar con horquillas e instálala a pie, al aire libre o dentro de un edificio."/>
+        <text name="fcs_pallet_pit_name" text="Foso de drenaje de fluidos (Palé)"/>
+        <text name="fcs_pallet_pit_function" text="Foso de drenaje a ras de suelo en un palé. Llévalo al lugar con horquillas e instálalo a pie. Se entierra en el terreno o abre el suelo de un edificio."/>
+        <text name="fcs_pallet_row_name" text="Dispensadores de fluidos (Palé)"/>
+        <text name="fcs_pallet_row_function" text="Tres, cuatro o cinco dispensadores fijos en un palé. Llévalos al lugar con horquillas e instálalos a pie: en una fila en el suelo o en la plataforma de una estación de drenaje."/>
+        <text name="fcs_pallet_fluid" text="Fluido"/>
+        <text name="fcs_fluid_motorOil" text="Aceite del motor"/>
+        <text name="fcs_fluid_uttoOil" text="UTTO"/>
+        <text name="fcs_fluid_hydraulicOil" text="Aceite hidráulico"/>
+        <text name="fcs_fluid_coolant" text="Refrigerante"/>
+        <text name="fcs_fluid_gearOil" text="Aceite de engranajes"/>
+        <text name="fcs_pallet_dispenser_name" text="Dispensador de fluidos (Palé)"/>
+        <text name="fcs_pallet_dispenser_function" text="Dispensador de fluidos fijo en un palé. Llévalo al lugar con horquillas e instálalo a pie, al aire libre o dentro de un edificio."/>
+        <text name="fcs_drain_name" text="Estación de drenaje de fluidos"/>
+        <text name="fcs_drain_function" text="Bandeja transitable que recoge el aceite y el refrigerante drenados con ADS. Vacíala en un bidón de residuos con la pistola."/>
+        <text name="fcs_pit_name" text="Foso de drenaje de fluidos"/>
+        <text name="fcs_pit_function" text="Foso de drenaje a ras de suelo que recoge el aceite y el refrigerante drenados con ADS. Vacíalo en un bidón de residuos con la pistola."/>
+        <text name="fcs_service_name" text="Estación de servicio de fluidos"/>
+        <text name="fcs_service_function" text="Cuatro dispensadores fijos (aceite del motor, UTTO, aceite hidráulico, refrigerante). Trae un bidón de 200 l en un dispensador de fluidos móvil de ADS."/>
+        <text name="fcs_dispenser_function" text="Dispensador fijo con su propia pistola de suministro de ADS. Trae un bidón de 200 l en un dispensador de fluidos móvil de ADS."/>
+        <text name="fcs_row_function" text="Dispensadores fijos en una fila, cada uno con su propia pistola de suministro de ADS. Trae bidones de 200 l en un dispensador de fluidos móvil de ADS."/>
+        <text name="fcs_sump_name" text="Unidad de bombeo"/>
+        <text name="fcs_dispenser_motorOil_name" text="Dispensador de fluidos (Aceite del motor)"/>
+        <text name="fcs_dispenser_uttoOil_name" text="Dispensador de fluidos (UTTO)"/>
+        <text name="fcs_dispenser_hydraulicOil_name" text="Dispensador de fluidos (Aceite hidráulico)"/>
+        <text name="fcs_dispenser_coolant_name" text="Dispensador de fluidos (Refrigerante)"/>
+        <text name="fcs_dispenser_gearOil_name" text="Dispensador de fluidos (Aceite de engranajes)"/>
+        <text name="fcs_row_name" text="Dispensador de fluidos (Varios fluidos)"/>
+    </texts>
+</l10n>

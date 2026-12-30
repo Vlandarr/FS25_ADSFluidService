@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<l10n>
+    <texts>
+        <text name="fcs_drum_to_station" text="Поставить бочку на раздатчик"/>
+        <text name="fcs_drum_to_trolley" text="Поставить бочку на тележку"/>
+        <text name="fcs_config_rampPlacement" text="Расположение рамп"/>
+        <text name="fcs_ramps_both" text="С обеих сторон"/>
+        <text name="fcs_ramps_leftOnly" text="Только слева"/>
+        <text name="fcs_ramps_rightOnly" text="Только справа"/>
+        <text name="fcs_config_dispenserSet" text="Раздатчики"/>
+        <text name="fcs_dispensers_3" text="Моторное масло-UTTO-Охлаждающая жидкость"/>
+        <text name="fcs_dispensers_4" text="Моторное масло-UTTO-Охлаждающая жидкость-Гидравлическое масло"/>
+        <text name="fcs_dispensers_5" text="Моторное масло-UTTO-Охлаждающая жидкость-Гидравлическое масло-Редукторное масло"/>
+        <text name="input_FCS_ROTATE_STATION" text="Повернуть станцию"/>
+        <text name="input_FCS_ROTATE_STATION_1" text="Повернуть станцию влево"/>
+        <text name="input_FCS_ROTATE_STATION_2" text="Повернуть станцию вправо"/>
+        <text name="input_FCS_SNAP_STATION" text="Привязка угла станции"/>
+        <text name="fcs_snap_turnOn" text="Привязка угла: включить"/>
+        <text name="fcs_snap_turnOff" text="Привязка угла: выключить"/>
+        <text name="fcs_pallet_snap" text="Шаг 15°"/>
+        <text name="fcs_pallet_install" text="Установить"/>
+        <text name="fcs_pallet_confirm" text="Установить здесь"/>
+        <text name="fcs_pallet_cancel" text="Отменить монтаж"/>
+        <text name="fcs_pallet_noRoom" text="Здесь не помещается"/>
+        <text name="fcs_pallet_blocked" text="Здесь нельзя установить станцию"/>
+        <text name="fcs_pallet_shopFull" text="У магазина нет свободного места для палеты"/>
+        <text name="fcs_pallet_notEmpty" text="Нельзя вернуть в магазин, пока в поддоне есть отработка."/>
+        <text name="fcs_dismantle_noRoom" text="Рядом со станцией нет места для палеты. Освободите место поблизости."/>
+        <text name="fcs_dismantle_notNow" text="Сейчас станцию нельзя демонтировать."/>
+        <text name="fcs_pallet_gunOut" text="Сначала верните раздаточный пистолет на место."/>
+        <text name="fcs_platform_inUse" text="Сначала уберите раздатчики с платформы."/>
+        <text name="fcs_drainPlatform_name" text="Станция слива жидкостей с платформой"/>
+        <text name="fcs_drainPlatform_function" text="Задняя платформа для раздатчиков жидкостей. Ряд раздатчиков с палеты встаёт на неё по месту."/>
+        <text name="fcs_pallet_drain_name" text="Станция слива жидкостей (Палета)"/>
+        <text name="fcs_pallet_drain_function" text="Проездной сливной поддон с рампами и насосным блоком на палете. Доставьте его на место вилами, затем установите пешком, на улице или в здании."/>
+        <text name="fcs_pallet_platform_name" text="Станция слива жидкостей с платформой (Палета)"/>
+        <text name="fcs_pallet_platform_function" text="Проездной сливной поддон с задней платформой для раздатчиков на палете. Раздатчики не входят в комплект. Доставьте его на место вилами, затем установите пешком, на улице или в здании."/>
+        <text name="fcs_pallet_pit_name" text="Яма для слива жидкостей (Палета)"/>
+        <text name="fcs_pallet_pit_function" text="Сливная яма на уровне земли на палете. Доставьте её на место вилами, затем установите пешком. Она углубляется в грунт или вскрывает пол здания."/>
+        <text name="fcs_pallet_row_name" text="Раздатчики жидкостей (Палета)"/>
+        <text name="fcs_pallet_row_function" text="Три, четыре или пять стационарных раздатчиков на палете. Доставьте их на место вилами, затем установите пешком: в один ряд на полу или на платформе станции слива."/>
+        <text name="fcs_pallet_fluid" text="Жидкость"/>
+        <text name="fcs_fluid_motorOil" text="Моторное масло"/>
+        <text name="fcs_fluid_uttoOil" text="UTTO"/>
+        <text name="fcs_fluid_hydraulicOil" text="Гидравлическое масло"/>
+        <text name="fcs_fluid_coolant" text="Охлаждающая жидкость"/>
+        <text name="fcs_fluid_gearOil" text="Редукторное масло"/>
+        <text name="fcs_pallet_dispenser_name" text="Раздатчик жидкостей (Палета)"/>
+        <text name="fcs_pallet_dispenser_function" text="Стационарный раздатчик жидкостей на палете. Доставьте его на место вилами, затем установите пешком, на улице или в здании."/>
+        <text name="fcs_drain_name" text="Станция слива жидкостей"/>
+        <text name="fcs_drain_function" text="Проездной поддон, который собирает масло и охлаждающую жидкость, слитые с помощью ADS. Опорожните его пистолетом в бочку для отработки."/>
+        <text name="fcs_pit_name" text="Яма для слива жидкостей"/>
+        <text name="fcs_pit_function" text="Сливная яма на уровне земли, которая собирает масло и охлаждающую жидкость, слитые с помощью ADS. Опорожните её пистолетом в бочку для отработки."/>
+        <text name="fcs_service_name" text="Станция обслуживания жидкостей"/>
+        <text name="fcs_service_function" text="Четыре стационарных раздатчика (моторное масло, UTTO, гидравлическое масло, охлаждающая жидкость). Привезите бочку 200 л на передвижном раздатчике жидкостей ADS."/>
+        <text name="fcs_dispenser_function" text="Стационарный раздатчик с собственным раздаточным пистолетом ADS. Привезите бочку 200 л на передвижном раздатчике жидкостей ADS."/>
+        <text name="fcs_row_function" text="Стационарные раздатчики в один ряд, каждый с собственным раздаточным пистолетом ADS. Привезите бочки 200 л на передвижном раздатчике жидкостей ADS."/>
+        <text name="fcs_sump_name" text="Насосный блок"/>
+        <text name="fcs_dispenser_motorOil_name" text="Раздатчик жидкостей (Моторное масло)"/>
+        <text name="fcs_dispenser_uttoOil_name" text="Раздатчик жидкостей (UTTO)"/>
+        <text name="fcs_dispenser_hydraulicOil_name" text="Раздатчик жидкостей (Гидравлическое масло)"/>
+        <text name="fcs_dispenser_coolant_name" text="Раздатчик жидкостей (Охлаждающая жидкость)"/>
+        <text name="fcs_dispenser_gearOil_name" text="Раздатчик жидкостей (Редукторное масло)"/>
+        <text name="fcs_row_name" text="Раздатчик жидкостей (Несколько жидкостей)"/>
+    </texts>
+</l10n>

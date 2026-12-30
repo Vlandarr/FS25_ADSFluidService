@@ -4,9 +4,9 @@
      scripts/PlaceableFluidChangeStation.lua. -->
 <placeable type="fluidChangeStation">
     <storeData>
-        <name>Fluid Drain Station</name>
+        <name>$l10n_fcs_drain_name</name>
         <functions>
-            <function>Drive-over pan that catches ADS drained oil and coolant. Empty it into a waste drum with the oil gun.</function>
+            <function>$l10n_fcs_drain_function</function>
         </functions>
         <image>store/store_fluidDrainStation.dds</image>
         <price>40000</price>
@@ -75,7 +75,7 @@
 
     <!-- Installed from a pallet (scripts/StationDelivery.lua): only the solid parts have to be free.
          pallet: what it is packed in when it is reset to the shop (scripts/StationInventory.lua). -->
-    <stationDelivery pallet="pallets/drainStationPallet.xml" config="rampPlacement">
+    <stationDelivery pallet="pallets/drainStationPallet.xml" config="rampPlacement" wrenchPoint="3.7 1.35 2.9">
         <box min="-4.59 0 -2.07" max="4.59 0.55 2.07"/>
         <box min="-6.5 0 -2" max="-4.59 0.55 2" options="both leftOnly"/>
         <box min="4.59 0 -2" max="6.5 0.55 2" options="both rightOnly"/>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<l10n>
+    <texts>
+        <text name="fcs_drum_to_station" text="Fass auf Zapfstation stellen"/>
+        <text name="fcs_drum_to_trolley" text="Fass auf Fasswagen stellen"/>
+        <text name="fcs_config_rampPlacement" text="Rampenanordnung"/>
+        <text name="fcs_ramps_both" text="Beide"/>
+        <text name="fcs_ramps_leftOnly" text="Nur links"/>
+        <text name="fcs_ramps_rightOnly" text="Nur rechts"/>
+        <text name="fcs_config_dispenserSet" text="Zapfstationen"/>
+        <text name="fcs_dispensers_3" text="Motoröl-UTTO-Kühlmittel"/>
+        <text name="fcs_dispensers_4" text="Motoröl-UTTO-Kühlmittel-Hydrauliköl"/>
+        <text name="fcs_dispensers_5" text="Motoröl-UTTO-Kühlmittel-Hydrauliköl-Getriebeöl"/>
+        <text name="input_FCS_ROTATE_STATION" text="Station drehen"/>
+        <text name="input_FCS_ROTATE_STATION_1" text="Station nach links drehen"/>
+        <text name="input_FCS_ROTATE_STATION_2" text="Station nach rechts drehen"/>
+        <text name="input_FCS_SNAP_STATION" text="Stationswinkel einrasten"/>
+        <text name="fcs_snap_turnOn" text="Winkel einrasten: einschalten"/>
+        <text name="fcs_snap_turnOff" text="Winkel einrasten: ausschalten"/>
+        <text name="fcs_pallet_snap" text="15°-Schritte"/>
+        <text name="fcs_pallet_install" text="Aufstellen"/>
+        <text name="fcs_pallet_confirm" text="Hier aufstellen"/>
+        <text name="fcs_pallet_cancel" text="Aufstellen abbrechen"/>
+        <text name="fcs_pallet_noRoom" text="Passt hier nicht"/>
+        <text name="fcs_pallet_blocked" text="Die Station kann hier nicht aufgestellt werden"/>
+        <text name="fcs_pallet_shopFull" text="Am Shop ist kein Platz für die Palette frei"/>
+        <text name="fcs_pallet_notEmpty" text="Kann nicht zurückgesetzt werden, solange Altflüssigkeit in der Wanne ist."/>
+        <text name="fcs_dismantle_noRoom" text="In der Nähe der Station ist kein Platz für die Palette. Schaffe in der Nähe Platz."/>
+        <text name="fcs_dismantle_notNow" text="Die Station kann gerade nicht abgebaut werden."/>
+        <text name="fcs_pallet_gunOut" text="Zuerst die Ölpistole zurückhängen."/>
+        <text name="fcs_platform_inUse" text="Zuerst die Zapfstationen von der Plattform entfernen."/>
+        <text name="fcs_drainPlatform_name" text="Ablassstation mit Plattform"/>
+        <text name="fcs_drainPlatform_function" text="Hintere Plattform für Zapfstationen. Eine Zapfstationsreihe von der Palette rastet darauf ein."/>
+        <text name="fcs_pallet_drain_name" text="Ablassstation (Palette)"/>
+        <text name="fcs_pallet_drain_function" text="Eine überfahrbare Ablasswanne mit Rampen und Pumpeneinheit auf einer Palette. Mit der Gabel zum Platz bringen und zu Fuß aufstellen, im Freien oder in einem Gebäude."/>
+        <text name="fcs_pallet_platform_name" text="Ablassstation mit Plattform (Palette)"/>
+        <text name="fcs_pallet_platform_function" text="Eine überfahrbare Ablasswanne mit hinterer Plattform für Zapfstationen auf einer Palette. Zapfstationen sind nicht enthalten. Mit der Gabel zum Platz bringen und zu Fuß aufstellen, im Freien oder in einem Gebäude."/>
+        <text name="fcs_pallet_pit_name" text="Ablassgrube (Palette)"/>
+        <text name="fcs_pallet_pit_function" text="Eine ebenerdige Ablassgrube auf einer Palette. Mit der Gabel zum Platz bringen und zu Fuß einbauen. Sie wird in den Boden eingelassen oder öffnet den Boden eines Gebäudes."/>
+        <text name="fcs_pallet_row_name" text="Zapfstationsreihe (Palette)"/>
+        <text name="fcs_pallet_row_function" text="Drei, vier oder fünf feste Zapfstationen auf einer Palette. Mit der Gabel zum Platz bringen und zu Fuß aufstellen: in einer Reihe auf dem Boden oder auf der Plattform einer Ablassstation."/>
+        <text name="fcs_pallet_fluid" text="Flüssigkeit"/>
+        <text name="fcs_fluid_motorOil" text="Motoröl"/>
+        <text name="fcs_fluid_uttoOil" text="UTTO"/>
+        <text name="fcs_fluid_hydraulicOil" text="Hydrauliköl"/>
+        <text name="fcs_fluid_coolant" text="Kühlmittel"/>
+        <text name="fcs_fluid_gearOil" text="Getriebeöl"/>
+        <text name="fcs_pallet_dispenser_name" text="Zapfstation (Palette)"/>
+        <text name="fcs_pallet_dispenser_function" text="Eine feste Zapfstation auf einer Palette. Mit der Gabel zum Platz bringen und zu Fuß aufstellen, im Freien oder in einem Gebäude."/>
+        <text name="fcs_drain_name" text="Ablassstation"/>
+        <text name="fcs_drain_function" text="Überfahrbare Wanne, die mit ADS abgelassenes Öl und Kühlmittel auffängt. Mit der Ölpistole in ein Altflüssigkeitsfass entleeren."/>
+        <text name="fcs_pit_name" text="Ablassgrube"/>
+        <text name="fcs_pit_function" text="Ebenerdige Ablassgrube, die mit ADS abgelassenes Öl und Kühlmittel auffängt. Mit der Ölpistole in ein Altflüssigkeitsfass entleeren."/>
+        <text name="fcs_service_name" text="Flüssigkeits-Servicestation"/>
+        <text name="fcs_service_function" text="Vier feste Zapfstationen (Motoröl, UTTO, Hydrauliköl, Kühlmittel). Ein 200-l-Fass mit einem mobilen ADS-Zapfwagen heranbringen."/>
+        <text name="fcs_dispenser_function" text="Feste Zapfstation mit eigener ADS-Ölpistole. Ein 200-l-Fass mit einem mobilen ADS-Zapfwagen heranbringen."/>
+        <text name="fcs_row_function" text="Feste Zapfstationen in einer Reihe, jede mit eigener ADS-Ölpistole. 200-l-Fässer mit einem mobilen ADS-Zapfwagen heranbringen."/>
+        <text name="fcs_sump_name" text="Pumpeneinheit"/>
+        <text name="fcs_dispenser_motorOil_name" text="Zapfstation (Motoröl)"/>
+        <text name="fcs_dispenser_uttoOil_name" text="Zapfstation (UTTO)"/>
+        <text name="fcs_dispenser_hydraulicOil_name" text="Zapfstation (Hydrauliköl)"/>
+        <text name="fcs_dispenser_coolant_name" text="Zapfstation (Kühlmittel)"/>
+        <text name="fcs_dispenser_gearOil_name" text="Zapfstation (Getriebeöl)"/>
+        <text name="fcs_row_name" text="Zapfstation (Mehrere Flüssigkeiten)"/>
+    </texts>
+</l10n>

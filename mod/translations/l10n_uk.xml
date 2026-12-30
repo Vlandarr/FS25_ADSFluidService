@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<l10n>
+    <texts>
+        <text name="fcs_drum_to_station" text="Поставити бочку на роздавач"/>
+        <text name="fcs_drum_to_trolley" text="Поставити бочку на візок"/>
+        <text name="fcs_config_rampPlacement" text="Розташування рамп"/>
+        <text name="fcs_ramps_both" text="З обох боків"/>
+        <text name="fcs_ramps_leftOnly" text="Лише ліворуч"/>
+        <text name="fcs_ramps_rightOnly" text="Лише праворуч"/>
+        <text name="fcs_config_dispenserSet" text="Роздавачі"/>
+        <text name="fcs_dispensers_3" text="Моторна олива-UTTO-Антифриз"/>
+        <text name="fcs_dispensers_4" text="Моторна олива-UTTO-Антифриз-Гідравлічна олива"/>
+        <text name="fcs_dispensers_5" text="Моторна олива-UTTO-Антифриз-Гідравлічна олива-Редукторна олива"/>
+        <text name="input_FCS_ROTATE_STATION" text="Повернути станцію"/>
+        <text name="input_FCS_ROTATE_STATION_1" text="Повернути станцію ліворуч"/>
+        <text name="input_FCS_ROTATE_STATION_2" text="Повернути станцію праворуч"/>
+        <text name="input_FCS_SNAP_STATION" text="Прив’язка кута станції"/>
+        <text name="fcs_snap_turnOn" text="Прив’язка кута: увімкнути"/>
+        <text name="fcs_snap_turnOff" text="Прив’язка кута: вимкнути"/>
+        <text name="fcs_pallet_snap" text="Крок 15°"/>
+        <text name="fcs_pallet_install" text="Встановити"/>
+        <text name="fcs_pallet_confirm" text="Встановити тут"/>
+        <text name="fcs_pallet_cancel" text="Скасувати монтаж"/>
+        <text name="fcs_pallet_noRoom" text="Тут не вміщується"/>
+        <text name="fcs_pallet_blocked" text="Тут не можна встановити станцію"/>
+        <text name="fcs_pallet_shopFull" text="Біля магазину немає вільного місця для палети"/>
+        <text name="fcs_pallet_notEmpty" text="Не можна повернути до магазину, поки в піддоні є відпрацьована рідина."/>
+        <text name="fcs_dismantle_noRoom" text="Біля станції немає місця для палети. Звільніть місце поблизу."/>
+        <text name="fcs_dismantle_notNow" text="Зараз станцію не можна демонтувати."/>
+        <text name="fcs_pallet_gunOut" text="Спочатку поверніть роздавальний пістолет на місце."/>
+        <text name="fcs_platform_inUse" text="Спочатку приберіть роздавачі з платформи."/>
+        <text name="fcs_drainPlatform_name" text="Станція зливу рідин з платформою"/>
+        <text name="fcs_drainPlatform_function" text="Задня платформа для роздавачів рідин. Ряд роздавачів із палети стає на неї за місцем."/>
+        <text name="fcs_pallet_drain_name" text="Станція зливу рідин (Палета)"/>
+        <text name="fcs_pallet_drain_function" text="Проїзний зливний піддон із рампами та насосним блоком на палеті. Доставте його на місце вилами, потім установіть пішки, надворі або в будівлі."/>
+        <text name="fcs_pallet_platform_name" text="Станція зливу рідин з платформою (Палета)"/>
+        <text name="fcs_pallet_platform_function" text="Проїзний зливний піддон із задньою платформою для роздавачів на палеті. Роздавачі не входять до комплекту. Доставте його на місце вилами, потім установіть пішки, надворі або в будівлі."/>
+        <text name="fcs_pallet_pit_name" text="Яма для зливу рідин (Палета)"/>
+        <text name="fcs_pallet_pit_function" text="Зливна яма на рівні землі на палеті. Доставте її на місце вилами, потім установіть пішки. Вона заглиблюється в ґрунт або відкриває підлогу будівлі."/>
+        <text name="fcs_pallet_row_name" text="Роздавачі рідин (Палета)"/>
+        <text name="fcs_pallet_row_function" text="Три, чотири або п’ять стаціонарних роздавачів на палеті. Доставте їх на місце вилами, потім установіть пішки: в один ряд на підлозі або на платформі станції зливу."/>
+        <text name="fcs_pallet_fluid" text="Рідина"/>
+        <text name="fcs_fluid_motorOil" text="Моторна олива"/>
+        <text name="fcs_fluid_uttoOil" text="UTTO"/>
+        <text name="fcs_fluid_hydraulicOil" text="Гідравлічна олива"/>
+        <text name="fcs_fluid_coolant" text="Антифриз"/>
+        <text name="fcs_fluid_gearOil" text="Редукторна олива"/>
+        <text name="fcs_pallet_dispenser_name" text="Роздавач рідин (Палета)"/>
+        <text name="fcs_pallet_dispenser_function" text="Стаціонарний роздавач рідин на палеті. Доставте його на місце вилами, потім установіть пішки, надворі або в будівлі."/>
+        <text name="fcs_drain_name" text="Станція зливу рідин"/>
+        <text name="fcs_drain_function" text="Проїзний піддон, що збирає оливу та антифриз, злиті за допомогою ADS. Спорожніть його пістолетом у бочку для відпрацювання."/>
+        <text name="fcs_pit_name" text="Яма для зливу рідин"/>
+        <text name="fcs_pit_function" text="Зливна яма на рівні землі, що збирає оливу та антифриз, злиті за допомогою ADS. Спорожніть її пістолетом у бочку для відпрацювання."/>
+        <text name="fcs_service_name" text="Станція обслуговування рідин"/>
+        <text name="fcs_service_function" text="Чотири стаціонарні роздавачі (моторна олива, UTTO, гідравлічна олива, антифриз). Привезіть бочку 200 л на пересувному роздавачі рідин ADS."/>
+        <text name="fcs_dispenser_function" text="Стаціонарний роздавач із власним роздавальним пістолетом ADS. Привезіть бочку 200 л на пересувному роздавачі рідин ADS."/>
+        <text name="fcs_row_function" text="Стаціонарні роздавачі в один ряд, кожен із власним роздавальним пістолетом ADS. Привезіть бочки 200 л на пересувному роздавачі рідин ADS."/>
+        <text name="fcs_sump_name" text="Насосний блок"/>
+        <text name="fcs_dispenser_motorOil_name" text="Роздавач рідин (Моторна олива)"/>
+        <text name="fcs_dispenser_uttoOil_name" text="Роздавач рідин (UTTO)"/>
+        <text name="fcs_dispenser_hydraulicOil_name" text="Роздавач рідин (Гідравлічна олива)"/>
+        <text name="fcs_dispenser_coolant_name" text="Роздавач рідин (Антифриз)"/>
+        <text name="fcs_dispenser_gearOil_name" text="Роздавач рідин (Редукторна олива)"/>
+        <text name="fcs_row_name" text="Роздавач рідин (Кілька рідин)"/>
+    </texts>
+</l10n>

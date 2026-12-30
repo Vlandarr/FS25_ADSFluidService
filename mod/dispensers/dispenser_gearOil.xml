@@ -6,7 +6,7 @@
      Only spawned with an ADS version that has gear oil (dispensers/fluidDispenserRow.xml). -->
 <vehicle type="fluidChangeStationDispenser">
     <storeData>
-        <name>Fluid Change Station Dispenser (Gear Oil)</name>
+        <name>$l10n_fcs_dispenser_gearOil_name</name>
         <image>store_fluidChangeStation.dds</image>
         <price>0</price>
         <lifetime>1000</lifetime>

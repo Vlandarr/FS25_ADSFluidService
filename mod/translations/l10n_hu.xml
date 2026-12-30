@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<l10n>
+    <texts>
+        <text name="fcs_drum_to_station" text="Hordó felhelyezése az adagolóra"/>
+        <text name="fcs_drum_to_trolley" text="Hordó felhelyezése a kocsira"/>
+        <text name="fcs_config_rampPlacement" text="Rámpák elhelyezése"/>
+        <text name="fcs_ramps_both" text="Mindkét oldal"/>
+        <text name="fcs_ramps_leftOnly" text="Csak bal"/>
+        <text name="fcs_ramps_rightOnly" text="Csak jobb"/>
+        <text name="fcs_config_dispenserSet" text="Adagolók"/>
+        <text name="fcs_dispensers_3" text="Motorolaj-UTTO-Hűtőfolyadék"/>
+        <text name="fcs_dispensers_4" text="Motorolaj-UTTO-Hűtőfolyadék-Hidraulikaolaj"/>
+        <text name="fcs_dispensers_5" text="Motorolaj-UTTO-Hűtőfolyadék-Hidraulikaolaj-Hajtóműolaj"/>
+        <text name="input_FCS_ROTATE_STATION" text="Állomás forgatása"/>
+        <text name="input_FCS_ROTATE_STATION_1" text="Állomás forgatása balra"/>
+        <text name="input_FCS_ROTATE_STATION_2" text="Állomás forgatása jobbra"/>
+        <text name="input_FCS_SNAP_STATION" text="Állomás szögének igazítása"/>
+        <text name="fcs_snap_turnOn" text="Szögigazítás: bekapcsolás"/>
+        <text name="fcs_snap_turnOff" text="Szögigazítás: kikapcsolás"/>
+        <text name="fcs_pallet_snap" text="15°-os lépések"/>
+        <text name="fcs_pallet_install" text="Felszerelés"/>
+        <text name="fcs_pallet_confirm" text="Felszerelés ide"/>
+        <text name="fcs_pallet_cancel" text="Szerelés megszakítása"/>
+        <text name="fcs_pallet_noRoom" text="Itt nem fér el"/>
+        <text name="fcs_pallet_blocked" text="Az állomást ide nem lehet felszerelni"/>
+        <text name="fcs_pallet_shopFull" text="Nincs szabad hely a boltnál a raklap számára"/>
+        <text name="fcs_pallet_notEmpty" text="Nem küldhető vissza a boltba, amíg használt folyadék van a tálcában."/>
+        <text name="fcs_dismantle_noRoom" text="Nincs hely a raklapnak az állomás közelében. Szabadíts fel helyet a közelben."/>
+        <text name="fcs_dismantle_notNow" text="Az állomás most nem távolítható el."/>
+        <text name="fcs_pallet_gunOut" text="Először tedd vissza az adagolópisztolyt."/>
+        <text name="fcs_platform_inUse" text="Először távolítsd el az adagolókat a platformról."/>
+        <text name="fcs_drainPlatform_name" text="Folyadékleeresztő állomás platformmal"/>
+        <text name="fcs_drainPlatform_function" text="Hátsó platform folyadékadagolókhoz. A raklapról telepített adagolósor hozzáigazodik."/>
+        <text name="fcs_pallet_drain_name" text="Folyadékleeresztő állomás (Raklap)"/>
+        <text name="fcs_pallet_drain_function" text="Áthajtható leeresztő tálca rámpákkal és szivattyúegységgel, raklapon. Vidd a helyére villával, majd gyalogosan szereld fel, a szabadban vagy épületben."/>
+        <text name="fcs_pallet_platform_name" text="Folyadékleeresztő állomás platformmal (Raklap)"/>
+        <text name="fcs_pallet_platform_function" text="Áthajtható leeresztő tálca adagolóknak való hátsó platformmal, raklapon. Az adagolók nem tartozékok. Vidd a helyére villával, majd gyalogosan szereld fel, a szabadban vagy épületben."/>
+        <text name="fcs_pallet_pit_name" text="Folyadékleeresztő akna (Raklap)"/>
+        <text name="fcs_pallet_pit_function" text="Talajszinti leeresztő akna raklapon. Vidd a helyére villával, majd gyalogosan szereld be. A talajba süllyed, vagy megnyitja egy épület padlóját."/>
+        <text name="fcs_pallet_row_name" text="Folyadékadagolók (Raklap)"/>
+        <text name="fcs_pallet_row_function" text="Három, négy vagy öt rögzített adagoló raklapon. Vidd a helyükre villával, majd gyalogosan szereld fel őket: egy sorban a padlóra vagy egy leeresztő állomás platformjára."/>
+        <text name="fcs_pallet_fluid" text="Folyadék"/>
+        <text name="fcs_fluid_motorOil" text="Motorolaj"/>
+        <text name="fcs_fluid_uttoOil" text="UTTO"/>
+        <text name="fcs_fluid_hydraulicOil" text="Hidraulikaolaj"/>
+        <text name="fcs_fluid_coolant" text="Hűtőfolyadék"/>
+        <text name="fcs_fluid_gearOil" text="Hajtóműolaj"/>
+        <text name="fcs_pallet_dispenser_name" text="Folyadékadagoló (Raklap)"/>
+        <text name="fcs_pallet_dispenser_function" text="Rögzített folyadékadagoló raklapon. Vidd a helyére villával, majd gyalogosan szereld fel, a szabadban vagy épületben."/>
+        <text name="fcs_drain_name" text="Folyadékleeresztő állomás"/>
+        <text name="fcs_drain_function" text="Áthajtható tálca, amely felfogja az ADS-szel leeresztett olajat és hűtőfolyadékot. Ürítsd a pisztollyal egy hulladékos hordóba."/>
+        <text name="fcs_pit_name" text="Folyadékleeresztő akna"/>
+        <text name="fcs_pit_function" text="Talajszinti leeresztő akna, amely felfogja az ADS-szel leeresztett olajat és hűtőfolyadékot. Ürítsd a pisztollyal egy hulladékos hordóba."/>
+        <text name="fcs_service_name" text="Folyadékszerviz-állomás"/>
+        <text name="fcs_service_function" text="Négy rögzített adagoló (motorolaj, UTTO, hidraulikaolaj, hűtőfolyadék). Hozz egy 200 literes hordót egy mobil ADS folyadékadagolón."/>
+        <text name="fcs_dispenser_function" text="Rögzített adagoló saját ADS adagolópisztollyal. Hozz egy 200 literes hordót egy mobil ADS folyadékadagolón."/>
+        <text name="fcs_row_function" text="Rögzített adagolók egy sorban, mindegyik saját ADS adagolópisztollyal. Hozz 200 literes hordókat egy mobil ADS folyadékadagolón."/>
+        <text name="fcs_sump_name" text="Szivattyúegység"/>
+        <text name="fcs_dispenser_motorOil_name" text="Folyadékadagoló (Motorolaj)"/>
+        <text name="fcs_dispenser_uttoOil_name" text="Folyadékadagoló (UTTO)"/>
+        <text name="fcs_dispenser_hydraulicOil_name" text="Folyadékadagoló (Hidraulikaolaj)"/>
+        <text name="fcs_dispenser_coolant_name" text="Folyadékadagoló (Hűtőfolyadék)"/>
+        <text name="fcs_dispenser_gearOil_name" text="Folyadékadagoló (Hajtóműolaj)"/>
+        <text name="fcs_row_name" text="Folyadékadagoló (Több folyadék)"/>
+    </texts>
+</l10n>

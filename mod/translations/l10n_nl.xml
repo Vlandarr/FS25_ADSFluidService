@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<l10n>
+    <texts>
+        <text name="fcs_drum_to_station" text="Vat op de dispenser zetten"/>
+        <text name="fcs_drum_to_trolley" text="Vat op de wagen zetten"/>
+        <text name="fcs_config_rampPlacement" text="Plaatsing oprijplaten"/>
+        <text name="fcs_ramps_both" text="Beide zijden"/>
+        <text name="fcs_ramps_leftOnly" text="Alleen links"/>
+        <text name="fcs_ramps_rightOnly" text="Alleen rechts"/>
+        <text name="fcs_config_dispenserSet" text="Dispensers"/>
+        <text name="fcs_dispensers_3" text="Motorolie-UTTO-Koelvloeistof"/>
+        <text name="fcs_dispensers_4" text="Motorolie-UTTO-Koelvloeistof-Hydraulische olie"/>
+        <text name="fcs_dispensers_5" text="Motorolie-UTTO-Koelvloeistof-Hydraulische olie-Tandwielkastolie"/>
+        <text name="input_FCS_ROTATE_STATION" text="Station draaien"/>
+        <text name="input_FCS_ROTATE_STATION_1" text="Station naar links draaien"/>
+        <text name="input_FCS_ROTATE_STATION_2" text="Station naar rechts draaien"/>
+        <text name="input_FCS_SNAP_STATION" text="Stationshoek vastklikken"/>
+        <text name="fcs_snap_turnOn" text="Hoek vastklikken: inschakelen"/>
+        <text name="fcs_snap_turnOff" text="Hoek vastklikken: uitschakelen"/>
+        <text name="fcs_pallet_snap" text="Stappen van 15°"/>
+        <text name="fcs_pallet_install" text="Installeren"/>
+        <text name="fcs_pallet_confirm" text="Hier installeren"/>
+        <text name="fcs_pallet_cancel" text="Montage annuleren"/>
+        <text name="fcs_pallet_noRoom" text="Past hier niet"/>
+        <text name="fcs_pallet_blocked" text="Het station kan hier niet worden geïnstalleerd"/>
+        <text name="fcs_pallet_shopFull" text="Geen vrije plek bij de winkel voor de pallet"/>
+        <text name="fcs_pallet_notEmpty" text="Kan niet terug naar de winkel zolang er afgewerkte vloeistof in de bak zit."/>
+        <text name="fcs_dismantle_noRoom" text="Geen plek voor de pallet bij het station. Maak in de buurt ruimte vrij."/>
+        <text name="fcs_dismantle_notNow" text="Het station kan nu niet worden verwijderd."/>
+        <text name="fcs_pallet_gunOut" text="Hang eerst het tappistool terug."/>
+        <text name="fcs_platform_inUse" text="Verwijder eerst de dispensers van het platform."/>
+        <text name="fcs_drainPlatform_name" text="Vloeistofaftapstation met platform"/>
+        <text name="fcs_drainPlatform_function" text="Achterplatform voor vloeistofdispensers. Een rij dispensers van een pallet klikt erop vast."/>
+        <text name="fcs_pallet_drain_name" text="Vloeistofaftapstation (Pallet)"/>
+        <text name="fcs_pallet_drain_function" text="Een overrijdbare aftapbak met oprijplaten en pompunit op een pallet. Breng hem met vorken naar de plek en installeer hem te voet, buiten of in een gebouw."/>
+        <text name="fcs_pallet_platform_name" text="Vloeistofaftapstation met platform (Pallet)"/>
+        <text name="fcs_pallet_platform_function" text="Een overrijdbare aftapbak met achterplatform voor dispensers op een pallet. Dispensers zijn niet inbegrepen. Breng hem met vorken naar de plek en installeer hem te voet, buiten of in een gebouw."/>
+        <text name="fcs_pallet_pit_name" text="Vloeistofaftapput (Pallet)"/>
+        <text name="fcs_pallet_pit_function" text="Een aftapput op grondniveau op een pallet. Breng hem met vorken naar de plek en installeer hem te voet. Hij wordt in de grond verzonken of opent de vloer van een gebouw."/>
+        <text name="fcs_pallet_row_name" text="Vloeistofdispensers (Pallet)"/>
+        <text name="fcs_pallet_row_function" text="Drie, vier of vijf vaste dispensers op een pallet. Breng ze met vorken naar de plek en installeer ze te voet: in één rij op de vloer of op het platform van een aftapstation."/>
+        <text name="fcs_pallet_fluid" text="Vloeistof"/>
+        <text name="fcs_fluid_motorOil" text="Motorolie"/>
+        <text name="fcs_fluid_uttoOil" text="UTTO"/>
+        <text name="fcs_fluid_hydraulicOil" text="Hydraulische olie"/>
+        <text name="fcs_fluid_coolant" text="Koelvloeistof"/>
+        <text name="fcs_fluid_gearOil" text="Tandwielkastolie"/>
+        <text name="fcs_pallet_dispenser_name" text="Vloeistofdispenser (Pallet)"/>
+        <text name="fcs_pallet_dispenser_function" text="Een vaste vloeistofdispenser op een pallet. Breng hem met vorken naar de plek en installeer hem te voet, buiten of in een gebouw."/>
+        <text name="fcs_drain_name" text="Vloeistofaftapstation"/>
+        <text name="fcs_drain_function" text="Overrijdbare bak die met ADS afgetapte olie en koelvloeistof opvangt. Leeg hem met het pistool in een afvalvat."/>
+        <text name="fcs_pit_name" text="Vloeistofaftapput"/>
+        <text name="fcs_pit_function" text="Aftapput op grondniveau die met ADS afgetapte olie en koelvloeistof opvangt. Leeg hem met het pistool in een afvalvat."/>
+        <text name="fcs_service_name" text="Vloeistofservicestation"/>
+        <text name="fcs_service_function" text="Vier vaste dispensers (motorolie, UTTO, hydraulische olie, koelvloeistof). Breng een vat van 200 l op een mobiele ADS-vloeistofdispenser."/>
+        <text name="fcs_dispenser_function" text="Vaste dispenser met eigen ADS-tappistool. Breng een vat van 200 l op een mobiele ADS-vloeistofdispenser."/>
+        <text name="fcs_row_function" text="Vaste dispensers in één rij, elk met een eigen ADS-tappistool. Breng vaten van 200 l op een mobiele ADS-vloeistofdispenser."/>
+        <text name="fcs_sump_name" text="Pompunit"/>
+        <text name="fcs_dispenser_motorOil_name" text="Vloeistofdispenser (Motorolie)"/>
+        <text name="fcs_dispenser_uttoOil_name" text="Vloeistofdispenser (UTTO)"/>
+        <text name="fcs_dispenser_hydraulicOil_name" text="Vloeistofdispenser (Hydraulische olie)"/>
+        <text name="fcs_dispenser_coolant_name" text="Vloeistofdispenser (Koelvloeistof)"/>
+        <text name="fcs_dispenser_gearOil_name" text="Vloeistofdispenser (Tandwielkastolie)"/>
+        <text name="fcs_row_name" text="Vloeistofdispenser (Meerdere vloeistoffen)"/>
+    </texts>
+</l10n>

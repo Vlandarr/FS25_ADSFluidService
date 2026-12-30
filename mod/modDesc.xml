@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <modDesc descVersion="114">
     <author>Vlandarr</author>
-    <version>0.1.0.7</version>
+    <version>0.1.0.8</version>
     <title>
         <en>Fluid Service Stations (ADS)</en>
     </title>
@@ -24,6 +24,14 @@ Ramp Placement (Fluid Service Station and Fluid Drain Station): Both, Left Only 
 Requires FS25_AdvancedDamageSystem.
 
 Changelog
+0.1.0.8
+- New: with ADS 0.13.6.0 or newer, hold the impact wrench at an installed station to take it down and pack it back onto its pallet, as for the wall heaters. It needs free, level space nearby and an empty pan.
+- New: the four dispensers of the Fluid Service Station can be packed or sold on their own, with the impact wrench in front of them or on their own line in the ADS Inventory. The pan, platform and waste stay, and another row of dispensers can be installed on the platform.
+- New: all shop images are rendered again from the current models.
+- New: the hoses of the dispensers reach 50 m and lie on the ground.
+- New: texts in all 16 languages of ADS.
+- Change: all models switch to simpler versions at 24 and 70 m, for better performance.
+- Fix: a Fluid Drain Pit inside a building no longer cuts strips out of its sliding doors.
 0.1.0.7
 - Fix: stations can be installed from their pallets again with the newest ADS 0.13.6.0. Hold the impact wrench to see the Install marker, as for the wall heaters. With older ADS versions the hands stay empty.
 0.1.0.6
@@ -122,52 +130,7 @@ Changelog
         </actionBinding>
     </inputBinding>
 
-    <l10n>
-        <text name="fcs_drum_to_station"><en>Put drum on dispenser</en><de>Fass auf Zapfstation stellen</de></text>
-        <text name="fcs_drum_to_trolley"><en>Put drum on trolley</en><de>Fass auf Fasswagen stellen</de></text>
-        <text name="fcs_config_rampPlacement"><en>Ramp Placement</en><de>Rampenanordnung</de></text>
-        <text name="fcs_ramps_both"><en>Both</en><de>Beide</de></text>
-        <text name="fcs_ramps_leftOnly"><en>Left Only</en><de>Nur links</de></text>
-        <text name="fcs_ramps_rightOnly"><en>Right Only</en><de>Nur rechts</de></text>
-        <text name="fcs_config_dispenserSet"><en>Dispensers</en><de>Zapfstationen</de></text>
-        <text name="fcs_dispensers_3"><en>Motor-UTTO-Coolant</en><de>Motoröl-UTTO-Kühlmittel</de></text>
-        <text name="fcs_dispensers_4"><en>Motor-UTTO-Coolant-Hydraulic</en><de>Motoröl-UTTO-Kühlmittel-Hydrauliköl</de></text>
-        <text name="fcs_dispensers_5"><en>Motor-UTTO-Coolant-Hydraulic-Gear Oil</en><de>Motoröl-UTTO-Kühlmittel-Hydrauliköl-Getriebeöl</de></text>
-        <text name="input_FCS_ROTATE_STATION"><en>Turn station</en><de>Station drehen</de></text>
-        <text name="input_FCS_ROTATE_STATION_1"><en>Turn station left</en><de>Station nach links drehen</de></text>
-        <text name="input_FCS_ROTATE_STATION_2"><en>Turn station right</en><de>Station nach rechts drehen</de></text>
-        <text name="input_FCS_SNAP_STATION"><en>Snap station angle</en><de>Stationswinkel einrasten</de></text>
-        <text name="fcs_snap_turnOn"><en>Snap angle: turn on</en><de>Winkel einrasten: einschalten</de></text>
-        <text name="fcs_snap_turnOff"><en>Snap angle: turn off</en><de>Winkel einrasten: ausschalten</de></text>
-        <text name="fcs_pallet_snap"><en>15° steps</en><de>15°-Schritte</de></text>
-        <text name="fcs_pallet_install"><en>Install</en><de>Aufstellen</de></text>
-        <text name="fcs_pallet_confirm"><en>Install here</en><de>Hier aufstellen</de></text>
-        <text name="fcs_pallet_cancel"><en>Cancel installation</en><de>Aufstellen abbrechen</de></text>
-        <text name="fcs_pallet_noRoom"><en>Doesn't fit here</en><de>Passt hier nicht</de></text>
-        <text name="fcs_pallet_blocked"><en>The station can't be installed here</en><de>Die Station kann hier nicht aufgestellt werden</de></text>
-        <text name="fcs_pallet_shopFull"><en>No free space at the shop for the pallet</en><de>Am Shop ist kein Platz für die Palette frei</de></text>
-        <text name="fcs_pallet_notEmpty"><en>Can't be reset while there is waste in the pan.</en><de>Kann nicht zurückgesetzt werden, solange Altflüssigkeit in der Wanne ist.</de></text>
-        <text name="fcs_pallet_gunOut"><en>Put the oil gun back first.</en><de>Zuerst die Ölpistole zurückhängen.</de></text>
-        <text name="fcs_platform_inUse"><en>Remove the dispensers from the platform first.</en><de>Zuerst die Zapfstationen von der Plattform entfernen.</de></text>
-        <text name="fcs_drainPlatform_name"><en>Fluid Drain Station with Platform</en><de>Ablassstation mit Plattform</de></text>
-        <text name="fcs_drainPlatform_function"><en>Back platform for fluid dispensers. A row of dispensers from a pallet snaps onto it.</en><de>Hintere Plattform für Zapfstationen. Eine Zapfstationsreihe von der Palette rastet darauf ein.</de></text>
-        <text name="fcs_pallet_drain_name"><en>Fluid Drain Station (Pallet)</en><de>Ablassstation (Palette)</de></text>
-        <text name="fcs_pallet_drain_function"><en>A drive-over drain pan with ramps and sump unit on a pallet. Take it to the spot with forks, then install it on foot, outside or inside a building.</en><de>Eine überfahrbare Ablasswanne mit Rampen und Pumpeneinheit auf einer Palette. Mit der Gabel zum Platz bringen und zu Fuß aufstellen, im Freien oder in einem Gebäude.</de></text>
-        <text name="fcs_pallet_platform_name"><en>Fluid Drain Station with Platform (Pallet)</en><de>Ablassstation mit Plattform (Palette)</de></text>
-        <text name="fcs_pallet_platform_function"><en>A drive-over drain pan with a back platform for dispensers on a pallet. Dispensers are not included. Take it to the spot with forks, then install it on foot, outside or inside a building.</en><de>Eine überfahrbare Ablasswanne mit hinterer Plattform für Zapfstationen auf einer Palette. Zapfstationen sind nicht enthalten. Mit der Gabel zum Platz bringen und zu Fuß aufstellen, im Freien oder in einem Gebäude.</de></text>
-        <text name="fcs_pallet_pit_name"><en>Fluid Drain Pit (Pallet)</en><de>Ablassgrube (Palette)</de></text>
-        <text name="fcs_pallet_pit_function"><en>A ground-level drain pit on a pallet. Take it to the spot with forks, then install it on foot. It is dug into the ground, or opens the floor of a building.</en><de>Eine ebenerdige Ablassgrube auf einer Palette. Mit der Gabel zum Platz bringen und zu Fuß einbauen. Sie wird in den Boden eingelassen oder öffnet den Boden eines Gebäudes.</de></text>
-        <text name="fcs_pallet_row_name"><en>Fluid Dispensers (Pallet)</en><de>Zapfstationsreihe (Palette)</de></text>
-        <text name="fcs_pallet_row_function"><en>Three, four or five fixed dispensers on a pallet. Take them to the spot with forks, then install them on foot: in one row on the floor, or on the platform of a drain station.</en><de>Drei, vier oder fünf feste Zapfstationen auf einer Palette. Mit der Gabel zum Platz bringen und zu Fuß aufstellen: in einer Reihe auf dem Boden oder auf der Plattform einer Ablassstation.</de></text>
-        <text name="fcs_pallet_fluid"><en>Fluid</en><de>Flüssigkeit</de></text>
-        <text name="fcs_fluid_motorOil"><en>Motor Oil</en><de>Motoröl</de></text>
-        <text name="fcs_fluid_uttoOil"><en>UTTO</en><de>UTTO</de></text>
-        <text name="fcs_fluid_hydraulicOil"><en>Hydraulic Oil</en><de>Hydrauliköl</de></text>
-        <text name="fcs_fluid_coolant"><en>Coolant</en><de>Kühlmittel</de></text>
-        <text name="fcs_fluid_gearOil"><en>Gear Oil</en><de>Getriebeöl</de></text>
-        <text name="fcs_pallet_dispenser_name"><en>Fluid Dispenser (Pallet)</en><de>Zapfstation (Palette)</de></text>
-        <text name="fcs_pallet_dispenser_function"><en>A fixed fluid dispenser on a pallet. Take it to the spot with forks, then install it on foot, outside or inside a building.</en><de>Eine feste Zapfstation auf einer Palette. Mit der Gabel zum Platz bringen und zu Fuß aufstellen, im Freien oder in einem Gebäude.</de></text>
-    </l10n>
+    <l10n filenamePrefix="translations/l10n"/>
 
     <storeItems>
         <storeItem xmlFilename="fluidChangeStation.xml"/>

@@ -5,17 +5,34 @@ The copy draws exactly like buildingShader, but leaves out the pixels inside one
 Run it again when a game update changes buildingShader.xml:
     python make_pit_cut_shader.py <game>/data/shaders/buildingShader.xml ../mod/shaders/pitCutBuildingShader.xml
 
-A mesh may be turned inside its building (some mods export with Z up), so the box is given in
-mesh space with its own rotation, as a quaternion without its w, which is never negative.
-
-The parameters must stay small: no variation of the game's shaders has more than 208 bytes of
-parameters. With four boxes this one had 320, and the game crashed as soon as it was used.
+The box is in world space, compared with the final position of each vertex. Do not compare In.position:
+in a building whose doors are bound to the same mesh (skinBindNodeIds, e.g. garageBigService) every door
+has its own origin there, and the cut left strips in the doors.
+The parameters must stay small: no variation of the game's shaders has more than 208 bytes.
 """
 import re
 import sys
 
 MAX_PARAMETER_BYTES = 256
 HALF_HEIGHT = 0.28    # of the box, (CUT_BELOW + CUT_ABOVE) / 2 in PitFloorCut.lua
+
+# worldPosition is relative to the camera, whose position is in invViewMatrix
+VERTEX = """#if defined( PIT_CUT )
+    {
+        float3 mFromPit = worldPosition.xyz + (float3(invViewMatrix[0][3], invViewMatrix[1][3], invViewMatrix[2][3]) - object.pitCutPos.xyz);
+        float2 mAlong = object.pitCutBox.xy;
+        Out.pitCutOffset = float3(dot(mFromPit.xz, mAlong), mFromPit.y, mFromPit.z * mAlong.x - mFromPit.x * mAlong.y);
+    }
+#endif
+"""
+PIXEL = """#if defined( PIT_CUT )
+    {
+        float3 mInBox = abs(In.vs.pitCutOffset);
+        bool mIsCut = mInBox.x < object.pitCutPos.w && mInBox.y < %s && mInBox.z < object.pitCutBox.w;
+        alpha = mIsCut ? 0.0 : 1.0;
+    }
+#endif
+""" % HALF_HEIGHT
 
 
 def replace_once(text, old, new):
@@ -47,8 +64,8 @@ def make(source):
     )
     s = replace_once(
         s, "    </Parameters>",
-        parameter % ("pitCutPos", "pitCutPos", "0 0 0 0", "XYZ - centre in mesh space, W - half length; 0 = off")
-        + parameter % ("pitCutBox", "pitCutBox", "0 0 0 0", "XYZ - rotation in mesh space (quaternion without w), W - half width")
+        parameter % ("pitCutPos", "pitCutPos", "0 0 0 0", "XYZ - centre in the world, W - half length; 0 = off")
+        + parameter % ("pitCutBox", "pitCutBox", "0 0 0 0", "XY - world X and Z of the length direction, W - half width")
         + "    </Parameters>")
     variation = (
         '        <Variation name = "%s" groups="%s">\n<![CDATA[\n'
@@ -66,19 +83,14 @@ def make(source):
         s, "#if defined( VISIBILITY_CUT )\n    float visibilityCutThreshold;\n#endif\n",
         "#if defined( VISIBILITY_CUT )\n    float visibilityCutThreshold;\n#endif\n"
         "#if defined( PIT_CUT )\n    float4 pitCutPos;\n    float4 pitCutBox;\n#endif\n")
+    varying = "#if defined( VISIBILITY_CUT )\n    float2 visibilityTexCoords : TEXCOORDn;\n#endif\n"
+    s = replace_once(s, varying, varying + "#if defined( PIT_CUT )\n    float3 pitCutOffset : TEXCOORDn;\n#endif\n")
+    vertex = "    Out.localNormal = normalize(In.normal.xyz);\n"
+    s = replace_once(s, vertex, vertex + VERTEX)
     alpha = (
         "#if defined( VISIBILITY_CUT )\n"
         "    alpha *= float(In.vs.visibilityTexCoords.y > object.visibilityCutThreshold);\n#endif\n")
-    s = replace_once(
-        s, alpha,
-        alpha + "#if defined( PIT_CUT )\n    {\n"
-        "        float3 mCutOffset = In.vs.localPosition.xyz - object.pitCutPos.xyz;\n"
-        "        float3 mCutAxis = object.pitCutBox.xyz;\n"
-        "        float mCutW = sqrt(max(0.0, 1.0 - dot(mCutAxis, mCutAxis)));\n"
-        "        float3 mCutTurn = 2.0 * cross(mCutOffset, mCutAxis);\n"
-        "        float3 mInBox = abs(mCutOffset + mCutW * mCutTurn + cross(mCutTurn, mCutAxis));\n"
-        "        bool mIsCut = mInBox.x < object.pitCutPos.w && mInBox.y < %s && mInBox.z < object.pitCutBox.w;\n"
-        "        alpha = mIsCut ? 0.0 : 1.0;\n    }\n#endif\n" % HALF_HEIGHT)
+    s = replace_once(s, alpha, alpha + PIXEL)
     check_parameter_size(s)
     return s
 

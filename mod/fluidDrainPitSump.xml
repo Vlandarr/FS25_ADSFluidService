@@ -3,7 +3,7 @@
      but its i3d has the inlet pipe bent down into the ground and oilCatchArea / fluidSurface 0.5 m lower. -->
 <vehicle type="fluidChangeStationSump">
     <storeData>
-        <name>Fluid Drain Pit Sump</name>
+        <name>$l10n_fcs_sump_name</name>
         <image>store_fluidChangeStation.dds</image>
         <price>0</price>
         <lifetime>1000</lifetime>

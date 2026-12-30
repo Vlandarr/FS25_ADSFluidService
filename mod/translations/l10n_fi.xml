@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<l10n>
+    <texts>
+        <text name="fcs_drum_to_station" text="Laita tynnyri jakelulaitteeseen"/>
+        <text name="fcs_drum_to_trolley" text="Laita tynnyri kärryyn"/>
+        <text name="fcs_config_rampPlacement" text="Ramppien sijoitus"/>
+        <text name="fcs_ramps_both" text="Molemmat puolet"/>
+        <text name="fcs_ramps_leftOnly" text="Vain vasen"/>
+        <text name="fcs_ramps_rightOnly" text="Vain oikea"/>
+        <text name="fcs_config_dispenserSet" text="Jakelulaitteet"/>
+        <text name="fcs_dispensers_3" text="Moottoriöljy-UTTO-Jäähdytysneste"/>
+        <text name="fcs_dispensers_4" text="Moottoriöljy-UTTO-Jäähdytysneste-Hydrauliöljy"/>
+        <text name="fcs_dispensers_5" text="Moottoriöljy-UTTO-Jäähdytysneste-Hydrauliöljy-Vaihteistoöljy"/>
+        <text name="input_FCS_ROTATE_STATION" text="Käännä asemaa"/>
+        <text name="input_FCS_ROTATE_STATION_1" text="Käännä asemaa vasemmalle"/>
+        <text name="input_FCS_ROTATE_STATION_2" text="Käännä asemaa oikealle"/>
+        <text name="input_FCS_SNAP_STATION" text="Kohdista aseman kulma"/>
+        <text name="fcs_snap_turnOn" text="Kulman kohdistus: ota käyttöön"/>
+        <text name="fcs_snap_turnOff" text="Kulman kohdistus: poista käytöstä"/>
+        <text name="fcs_pallet_snap" text="15° askeleet"/>
+        <text name="fcs_pallet_install" text="Asenna"/>
+        <text name="fcs_pallet_confirm" text="Asenna tähän"/>
+        <text name="fcs_pallet_cancel" text="Peruuta asennus"/>
+        <text name="fcs_pallet_noRoom" text="Ei mahdu tähän"/>
+        <text name="fcs_pallet_blocked" text="Asemaa ei voi asentaa tähän"/>
+        <text name="fcs_pallet_shopFull" text="Kaupalla ei ole vapaata tilaa lavalle"/>
+        <text name="fcs_pallet_notEmpty" text="Ei voi palauttaa kauppaan, kun altaassa on jätenestettä."/>
+        <text name="fcs_dismantle_noRoom" text="Aseman lähellä ei ole tilaa lavalle. Raivaa tilaa läheltä."/>
+        <text name="fcs_dismantle_notNow" text="Asemaa ei voi poistaa juuri nyt."/>
+        <text name="fcs_pallet_gunOut" text="Laita jakelupistooli ensin takaisin."/>
+        <text name="fcs_platform_inUse" text="Poista ensin jakelulaitteet tasolta."/>
+        <text name="fcs_drainPlatform_name" text="Nesteiden tyhjennysasema ja taso"/>
+        <text name="fcs_drainPlatform_function" text="Takataso nesteiden jakelulaitteille. Lavalta asennettava jakelulaiterivi kohdistuu siihen."/>
+        <text name="fcs_pallet_drain_name" text="Nesteiden tyhjennysasema (Lava)"/>
+        <text name="fcs_pallet_drain_function" text="Yliajettava tyhjennysallas ramppeineen ja pumppuyksikköineen lavalla. Vie se paikalleen haarukoilla ja asenna jalan, ulos tai rakennuksen sisälle."/>
+        <text name="fcs_pallet_platform_name" text="Nesteiden tyhjennysasema ja taso (Lava)"/>
+        <text name="fcs_pallet_platform_function" text="Yliajettava tyhjennysallas ja takataso jakelulaitteille lavalla. Jakelulaitteet eivät sisälly. Vie se paikalleen haarukoilla ja asenna jalan, ulos tai rakennuksen sisälle."/>
+        <text name="fcs_pallet_pit_name" text="Nesteiden tyhjennyskuoppa (Lava)"/>
+        <text name="fcs_pallet_pit_function" text="Maan tasalla oleva tyhjennyskuoppa lavalla. Vie se paikalleen haarukoilla ja asenna jalan. Se upotetaan maahan tai avaa rakennuksen lattian."/>
+        <text name="fcs_pallet_row_name" text="Nesteiden jakelulaitteet (Lava)"/>
+        <text name="fcs_pallet_row_function" text="Kolme, neljä tai viisi kiinteää jakelulaitetta lavalla. Vie ne paikalleen haarukoilla ja asenna jalan: yhteen riviin lattialle tai tyhjennysaseman tasolle."/>
+        <text name="fcs_pallet_fluid" text="Neste"/>
+        <text name="fcs_fluid_motorOil" text="Moottoriöljy"/>
+        <text name="fcs_fluid_uttoOil" text="UTTO"/>
+        <text name="fcs_fluid_hydraulicOil" text="Hydrauliöljy"/>
+        <text name="fcs_fluid_coolant" text="Jäähdytysneste"/>
+        <text name="fcs_fluid_gearOil" text="Vaihteistoöljy"/>
+        <text name="fcs_pallet_dispenser_name" text="Nesteiden jakelulaite (Lava)"/>
+        <text name="fcs_pallet_dispenser_function" text="Kiinteä nesteiden jakelulaite lavalla. Vie se paikalleen haarukoilla ja asenna jalan, ulos tai rakennuksen sisälle."/>
+        <text name="fcs_drain_name" text="Nesteiden tyhjennysasema"/>
+        <text name="fcs_drain_function" text="Yliajettava allas, joka kerää ADS:llä tyhjennetyn öljyn ja jäähdytysnesteen. Tyhjennä se pistoolilla jätetynnyriin."/>
+        <text name="fcs_pit_name" text="Nesteiden tyhjennyskuoppa"/>
+        <text name="fcs_pit_function" text="Maan tasalla oleva tyhjennyskuoppa, joka kerää ADS:llä tyhjennetyn öljyn ja jäähdytysnesteen. Tyhjennä se pistoolilla jätetynnyriin."/>
+        <text name="fcs_service_name" text="Nesteiden huoltoasema"/>
+        <text name="fcs_service_function" text="Neljä kiinteää jakelulaitetta (moottoriöljy, UTTO, hydrauliöljy, jäähdytysneste). Tuo 200 l:n tynnyri siirrettävällä ADS-jakelulaitteella."/>
+        <text name="fcs_dispenser_function" text="Kiinteä jakelulaite, jolla on oma ADS-jakelupistooli. Tuo 200 l:n tynnyri siirrettävällä ADS-jakelulaitteella."/>
+        <text name="fcs_row_function" text="Kiinteät jakelulaitteet yhdessä rivissä, jokaisella oma ADS-jakelupistooli. Tuo 200 l:n tynnyrit siirrettävällä ADS-jakelulaitteella."/>
+        <text name="fcs_sump_name" text="Pumppuyksikkö"/>
+        <text name="fcs_dispenser_motorOil_name" text="Nesteiden jakelulaite (Moottoriöljy)"/>
+        <text name="fcs_dispenser_uttoOil_name" text="Nesteiden jakelulaite (UTTO)"/>
+        <text name="fcs_dispenser_hydraulicOil_name" text="Nesteiden jakelulaite (Hydrauliöljy)"/>
+        <text name="fcs_dispenser_coolant_name" text="Nesteiden jakelulaite (Jäähdytysneste)"/>
+        <text name="fcs_dispenser_gearOil_name" text="Nesteiden jakelulaite (Vaihteistoöljy)"/>
+        <text name="fcs_row_name" text="Nesteiden jakelulaite (Useita nesteitä)"/>
+    </texts>
+</l10n>

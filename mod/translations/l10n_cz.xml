@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<l10n>
+    <texts>
+        <text name="fcs_drum_to_station" text="Postavit sud na výdejník"/>
+        <text name="fcs_drum_to_trolley" text="Postavit sud na vozík"/>
+        <text name="fcs_config_rampPlacement" text="Umístění ramp"/>
+        <text name="fcs_ramps_both" text="Obě strany"/>
+        <text name="fcs_ramps_leftOnly" text="Jen vlevo"/>
+        <text name="fcs_ramps_rightOnly" text="Jen vpravo"/>
+        <text name="fcs_config_dispenserSet" text="Výdejníky"/>
+        <text name="fcs_dispensers_3" text="Motorový olej-UTTO-Chladicí kapalina"/>
+        <text name="fcs_dispensers_4" text="Motorový olej-UTTO-Chladicí kapalina-Hydraulický olej"/>
+        <text name="fcs_dispensers_5" text="Motorový olej-UTTO-Chladicí kapalina-Hydraulický olej-Převodový olej"/>
+        <text name="input_FCS_ROTATE_STATION" text="Otočit stanici"/>
+        <text name="input_FCS_ROTATE_STATION_1" text="Otočit stanici doleva"/>
+        <text name="input_FCS_ROTATE_STATION_2" text="Otočit stanici doprava"/>
+        <text name="input_FCS_SNAP_STATION" text="Přichytávat úhel stanice"/>
+        <text name="fcs_snap_turnOn" text="Přichytávání úhlu: zapnout"/>
+        <text name="fcs_snap_turnOff" text="Přichytávání úhlu: vypnout"/>
+        <text name="fcs_pallet_snap" text="Kroky po 15°"/>
+        <text name="fcs_pallet_install" text="Namontovat"/>
+        <text name="fcs_pallet_confirm" text="Namontovat sem"/>
+        <text name="fcs_pallet_cancel" text="Zrušit montáž"/>
+        <text name="fcs_pallet_noRoom" text="Sem se nevejde"/>
+        <text name="fcs_pallet_blocked" text="Stanici zde nelze namontovat"/>
+        <text name="fcs_pallet_shopFull" text="U obchodu není volné místo pro paletu"/>
+        <text name="fcs_pallet_notEmpty" text="Nelze vrátit do obchodu, dokud je ve vaně odpadní kapalina."/>
+        <text name="fcs_dismantle_noRoom" text="V blízkosti stanice není místo pro paletu. Uvolněte místo poblíž."/>
+        <text name="fcs_dismantle_notNow" text="Stanici teď nelze odstranit."/>
+        <text name="fcs_pallet_gunOut" text="Nejprve vraťte výdejní pistoli."/>
+        <text name="fcs_platform_inUse" text="Nejprve odstraňte výdejníky z plošiny."/>
+        <text name="fcs_drainPlatform_name" text="Stanice pro vypouštění kapalin s plošinou"/>
+        <text name="fcs_drainPlatform_function" text="Zadní plošina pro výdejníky kapalin. Řada výdejníků z palety se na ni přichytí."/>
+        <text name="fcs_pallet_drain_name" text="Stanice pro vypouštění kapalin (Paleta)"/>
+        <text name="fcs_pallet_drain_function" text="Přejezdná vypouštěcí vana s rampami a čerpací jednotkou na paletě. Dopravte ji na místo pomocí vidlí a pěšky ji namontujte, venku nebo uvnitř budovy."/>
+        <text name="fcs_pallet_platform_name" text="Stanice pro vypouštění kapalin s plošinou (Paleta)"/>
+        <text name="fcs_pallet_platform_function" text="Přejezdná vypouštěcí vana se zadní plošinou pro výdejníky na paletě. Výdejníky nejsou součástí. Dopravte ji na místo pomocí vidlí a pěšky ji namontujte, venku nebo uvnitř budovy."/>
+        <text name="fcs_pallet_pit_name" text="Jáma pro vypouštění kapalin (Paleta)"/>
+        <text name="fcs_pallet_pit_function" text="Vypouštěcí jáma v úrovni země na paletě. Dopravte ji na místo pomocí vidlí a pěšky ji namontujte. Zapustí se do země nebo otevře podlahu budovy."/>
+        <text name="fcs_pallet_row_name" text="Výdejníky kapalin (Paleta)"/>
+        <text name="fcs_pallet_row_function" text="Tři, čtyři nebo pět pevných výdejníků na paletě. Dopravte je na místo pomocí vidlí a pěšky je namontujte: v jedné řadě na podlahu nebo na plošinu vypouštěcí stanice."/>
+        <text name="fcs_pallet_fluid" text="Kapalina"/>
+        <text name="fcs_fluid_motorOil" text="Motorový olej"/>
+        <text name="fcs_fluid_uttoOil" text="UTTO"/>
+        <text name="fcs_fluid_hydraulicOil" text="Hydraulický olej"/>
+        <text name="fcs_fluid_coolant" text="Chladicí kapalina"/>
+        <text name="fcs_fluid_gearOil" text="Převodový olej"/>
+        <text name="fcs_pallet_dispenser_name" text="Výdejník kapalin (Paleta)"/>
+        <text name="fcs_pallet_dispenser_function" text="Pevný výdejník kapalin na paletě. Dopravte ho na místo pomocí vidlí a pěšky ho namontujte, venku nebo uvnitř budovy."/>
+        <text name="fcs_drain_name" text="Stanice pro vypouštění kapalin"/>
+        <text name="fcs_drain_function" text="Přejezdná vana, která zachytává olej a chladicí kapalinu vypuštěné pomocí ADS. Vyprázdněte ji pistolí do sudu na odpad."/>
+        <text name="fcs_pit_name" text="Jáma pro vypouštění kapalin"/>
+        <text name="fcs_pit_function" text="Vypouštěcí jáma v úrovni země, která zachytává olej a chladicí kapalinu vypuštěné pomocí ADS. Vyprázdněte ji pistolí do sudu na odpad."/>
+        <text name="fcs_service_name" text="Servisní stanice kapalin"/>
+        <text name="fcs_service_function" text="Čtyři pevné výdejníky (motorový olej, UTTO, hydraulický olej, chladicí kapalina). Přivezte 200l sud na pojízdném výdejníku kapalin ADS."/>
+        <text name="fcs_dispenser_function" text="Pevný výdejník s vlastní výdejní pistolí ADS. Přivezte 200l sud na pojízdném výdejníku kapalin ADS."/>
+        <text name="fcs_row_function" text="Pevné výdejníky v jedné řadě, každý s vlastní výdejní pistolí ADS. Přivezte 200l sudy na pojízdném výdejníku kapalin ADS."/>
+        <text name="fcs_sump_name" text="Čerpací jednotka"/>
+        <text name="fcs_dispenser_motorOil_name" text="Výdejník kapalin (Motorový olej)"/>
+        <text name="fcs_dispenser_uttoOil_name" text="Výdejník kapalin (UTTO)"/>
+        <text name="fcs_dispenser_hydraulicOil_name" text="Výdejník kapalin (Hydraulický olej)"/>
+        <text name="fcs_dispenser_coolant_name" text="Výdejník kapalin (Chladicí kapalina)"/>
+        <text name="fcs_dispenser_gearOil_name" text="Výdejník kapalin (Převodový olej)"/>
+        <text name="fcs_row_name" text="Výdejník kapalin (Více kapalin)"/>
+    </texts>
+</l10n>

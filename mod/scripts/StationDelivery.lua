@@ -35,6 +35,7 @@
 StationDelivery = {}
 
 source(g_currentModDirectory .. "scripts/StationInventory.lua")
+source(g_currentModDirectory .. "scripts/StationDismantle.lua")
 
 local ADS_MOD = "FS25_AdvancedDamageSystem"
 local MOD_NAME = g_currentModName

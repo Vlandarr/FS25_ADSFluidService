@@ -5,7 +5,7 @@
      adsOilDispenser spec shows the drum, label and litre display and feeds the ADS oil gun. -->
 <vehicle type="fluidChangeStationDispenser">
     <storeData>
-        <name>Fluid Change Station Dispenser (Motor Oil)</name>
+        <name>$l10n_fcs_dispenser_motorOil_name</name>
         <image>store_fluidChangeStation.dds</image>
         <price>0</price>
         <lifetime>1000</lifetime>

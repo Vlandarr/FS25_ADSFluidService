@@ -5,9 +5,9 @@
      realignAfterLeveling is off so the pit is not dropped onto the lowered terrain. -->
 <placeable type="fluidChangeStation">
     <storeData>
-        <name>Fluid Drain Pit</name>
+        <name>$l10n_fcs_pit_name</name>
         <functions>
-            <function>Ground-level drain pit that catches ADS drained oil and coolant. Empty it into a waste drum with the oil gun.</function>
+            <function>$l10n_fcs_pit_function</function>
         </functions>
         <image>store/store_fluidDrainPit.dds</image>
         <price>40000</price>
@@ -71,7 +71,7 @@
 
     <!-- Installed from a pallet (scripts/StationDelivery.lua): only the solid parts have to be free.
          pallet: what it is packed in when it is reset to the shop (scripts/StationInventory.lua). -->
-    <stationDelivery pallet="pallets/drainPitPallet.xml">
+    <stationDelivery pallet="pallets/drainPitPallet.xml" wrenchPoint="3.7 1.35 2.9">
         <box min="-6 0 -3.52" max="6 1.95 3.52"/>
     </stationDelivery>
 

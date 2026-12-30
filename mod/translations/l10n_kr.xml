@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<l10n>
+    <texts>
+        <text name="fcs_drum_to_station" text="드럼을 분배기에 올리기"/>
+        <text name="fcs_drum_to_trolley" text="드럼을 카트에 올리기"/>
+        <text name="fcs_config_rampPlacement" text="경사로 위치"/>
+        <text name="fcs_ramps_both" text="양쪽"/>
+        <text name="fcs_ramps_leftOnly" text="왼쪽만"/>
+        <text name="fcs_ramps_rightOnly" text="오른쪽만"/>
+        <text name="fcs_config_dispenserSet" text="분배기"/>
+        <text name="fcs_dispensers_3" text="엔진오일-UTTO-냉각수"/>
+        <text name="fcs_dispensers_4" text="엔진오일-UTTO-냉각수-유압유"/>
+        <text name="fcs_dispensers_5" text="엔진오일-UTTO-냉각수-유압유-기어 오일"/>
+        <text name="input_FCS_ROTATE_STATION" text="스테이션 회전"/>
+        <text name="input_FCS_ROTATE_STATION_1" text="스테이션 왼쪽으로 회전"/>
+        <text name="input_FCS_ROTATE_STATION_2" text="스테이션 오른쪽으로 회전"/>
+        <text name="input_FCS_SNAP_STATION" text="스테이션 각도 맞춤"/>
+        <text name="fcs_snap_turnOn" text="각도 맞춤: 켜기"/>
+        <text name="fcs_snap_turnOff" text="각도 맞춤: 끄기"/>
+        <text name="fcs_pallet_snap" text="15° 단위"/>
+        <text name="fcs_pallet_install" text="설치"/>
+        <text name="fcs_pallet_confirm" text="여기에 설치"/>
+        <text name="fcs_pallet_cancel" text="설치 취소"/>
+        <text name="fcs_pallet_noRoom" text="여기에는 공간이 부족합니다"/>
+        <text name="fcs_pallet_blocked" text="여기에는 스테이션을 설치할 수 없습니다"/>
+        <text name="fcs_pallet_shopFull" text="상점에 팔레트를 놓을 빈 공간이 없습니다"/>
+        <text name="fcs_pallet_notEmpty" text="받이에 폐액이 남아 있으면 상점으로 되돌릴 수 없습니다."/>
+        <text name="fcs_dismantle_noRoom" text="스테이션 근처에 팔레트를 놓을 공간이 없습니다. 근처 공간을 비우세요."/>
+        <text name="fcs_dismantle_notNow" text="지금은 스테이션을 철거할 수 없습니다."/>
+        <text name="fcs_pallet_gunOut" text="먼저 분배건을 제자리에 거세요."/>
+        <text name="fcs_platform_inUse" text="먼저 플랫폼에서 분배기를 제거하세요."/>
+        <text name="fcs_drainPlatform_name" text="유체 배출 스테이션(플랫폼 포함)"/>
+        <text name="fcs_drainPlatform_function" text="유체 분배기용 뒤쪽 플랫폼입니다. 팔레트의 분배기 세트가 이 위에 맞춰집니다."/>
+        <text name="fcs_pallet_drain_name" text="유체 배출 스테이션 (팔레트)"/>
+        <text name="fcs_pallet_drain_function" text="경사로와 펌프 장치가 있는 통과형 배출 받이가 팔레트에 실려 있습니다. 포크로 설치 장소까지 옮긴 뒤 내려서 실외나 건물 안에 설치하세요."/>
+        <text name="fcs_pallet_platform_name" text="유체 배출 스테이션(플랫폼 포함) (팔레트)"/>
+        <text name="fcs_pallet_platform_function" text="분배기용 뒤쪽 플랫폼이 있는 통과형 배출 받이가 팔레트에 실려 있습니다. 분배기는 포함되지 않습니다. 포크로 설치 장소까지 옮긴 뒤 내려서 실외나 건물 안에 설치하세요."/>
+        <text name="fcs_pallet_pit_name" text="유체 배출 피트 (팔레트)"/>
+        <text name="fcs_pallet_pit_function" text="지면 높이의 배출 피트가 팔레트에 실려 있습니다. 포크로 설치 장소까지 옮긴 뒤 내려서 설치하세요. 땅에 묻히거나 건물 바닥을 열고 설치됩니다."/>
+        <text name="fcs_pallet_row_name" text="유체 분배기 세트 (팔레트)"/>
+        <text name="fcs_pallet_row_function" text="고정식 분배기 3개, 4개 또는 5개가 팔레트에 실려 있습니다. 포크로 설치 장소까지 옮긴 뒤 내려서 바닥에 한 줄로 설치하거나 배출 스테이션의 플랫폼에 설치하세요."/>
+        <text name="fcs_pallet_fluid" text="유체"/>
+        <text name="fcs_fluid_motorOil" text="엔진오일"/>
+        <text name="fcs_fluid_uttoOil" text="UTTO"/>
+        <text name="fcs_fluid_hydraulicOil" text="유압유"/>
+        <text name="fcs_fluid_coolant" text="냉각수"/>
+        <text name="fcs_fluid_gearOil" text="기어 오일"/>
+        <text name="fcs_pallet_dispenser_name" text="유체 분배기 (팔레트)"/>
+        <text name="fcs_pallet_dispenser_function" text="고정식 유체 분배기가 팔레트에 실려 있습니다. 포크로 설치 장소까지 옮긴 뒤 내려서 실외나 건물 안에 설치하세요."/>
+        <text name="fcs_drain_name" text="유체 배출 스테이션"/>
+        <text name="fcs_drain_function" text="ADS로 배출한 오일과 냉각수를 받는 통과형 받이입니다. 분배건으로 폐액 드럼에 비우세요."/>
+        <text name="fcs_pit_name" text="유체 배출 피트"/>
+        <text name="fcs_pit_function" text="ADS로 배출한 오일과 냉각수를 받는 지면 높이의 배출 피트입니다. 분배건으로 폐액 드럼에 비우세요."/>
+        <text name="fcs_service_name" text="유체 정비 스테이션"/>
+        <text name="fcs_service_function" text="고정식 분배기 4개(엔진오일, UTTO, 유압유, 냉각수). ADS 이동식 유체 분배기로 200 l 드럼을 가져오세요."/>
+        <text name="fcs_dispenser_function" text="전용 ADS 분배건이 있는 고정식 분배기입니다. ADS 이동식 유체 분배기로 200 l 드럼을 가져오세요."/>
+        <text name="fcs_row_function" text="한 줄로 놓인 고정식 분배기이며 각각 전용 ADS 분배건이 있습니다. ADS 이동식 유체 분배기로 200 l 드럼을 가져오세요."/>
+        <text name="fcs_sump_name" text="펌프 장치"/>
+        <text name="fcs_dispenser_motorOil_name" text="유체 분배기 (엔진오일)"/>
+        <text name="fcs_dispenser_uttoOil_name" text="유체 분배기 (UTTO)"/>
+        <text name="fcs_dispenser_hydraulicOil_name" text="유체 분배기 (유압유)"/>
+        <text name="fcs_dispenser_coolant_name" text="유체 분배기 (냉각수)"/>
+        <text name="fcs_dispenser_gearOil_name" text="유체 분배기 (기어 오일)"/>
+        <text name="fcs_row_name" text="유체 분배기 (여러 유체)"/>
+    </texts>
+</l10n>

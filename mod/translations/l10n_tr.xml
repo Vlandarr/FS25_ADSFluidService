@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<l10n>
+    <texts>
+        <text name="fcs_drum_to_station" text="Varili dağıtıcıya koy"/>
+        <text name="fcs_drum_to_trolley" text="Varili arabaya koy"/>
+        <text name="fcs_config_rampPlacement" text="Rampa yerleşimi"/>
+        <text name="fcs_ramps_both" text="Her iki taraf"/>
+        <text name="fcs_ramps_leftOnly" text="Yalnızca sol"/>
+        <text name="fcs_ramps_rightOnly" text="Yalnızca sağ"/>
+        <text name="fcs_config_dispenserSet" text="Dağıtıcılar"/>
+        <text name="fcs_dispensers_3" text="Motor Yağı-UTTO-Soğutma Sıvısı"/>
+        <text name="fcs_dispensers_4" text="Motor Yağı-UTTO-Soğutma Sıvısı-Hidrolik Yağ"/>
+        <text name="fcs_dispensers_5" text="Motor Yağı-UTTO-Soğutma Sıvısı-Hidrolik Yağ-Dişli Yağı"/>
+        <text name="input_FCS_ROTATE_STATION" text="İstasyonu döndür"/>
+        <text name="input_FCS_ROTATE_STATION_1" text="İstasyonu sola döndür"/>
+        <text name="input_FCS_ROTATE_STATION_2" text="İstasyonu sağa döndür"/>
+        <text name="input_FCS_SNAP_STATION" text="İstasyon açısını hizala"/>
+        <text name="fcs_snap_turnOn" text="Açı hizalama: aç"/>
+        <text name="fcs_snap_turnOff" text="Açı hizalama: kapat"/>
+        <text name="fcs_pallet_snap" text="15° adımlar"/>
+        <text name="fcs_pallet_install" text="Monte et"/>
+        <text name="fcs_pallet_confirm" text="Buraya monte et"/>
+        <text name="fcs_pallet_cancel" text="Montajı iptal et"/>
+        <text name="fcs_pallet_noRoom" text="Buraya sığmıyor"/>
+        <text name="fcs_pallet_blocked" text="İstasyon buraya monte edilemez"/>
+        <text name="fcs_pallet_shopFull" text="Mağazada palet için boş yer yok"/>
+        <text name="fcs_pallet_notEmpty" text="Tavada atık sıvı varken mağazaya geri gönderilemez."/>
+        <text name="fcs_dismantle_noRoom" text="İstasyonun yakınında palet için yer yok. Yakında yer aç."/>
+        <text name="fcs_dismantle_notNow" text="İstasyon şu anda sökülemez."/>
+        <text name="fcs_pallet_gunOut" text="Önce dağıtım tabancasını yerine koy."/>
+        <text name="fcs_platform_inUse" text="Önce dağıtıcıları platformdan kaldır."/>
+        <text name="fcs_drainPlatform_name" text="Platformlu Sıvı Boşaltma İstasyonu"/>
+        <text name="fcs_drainPlatform_function" text="Sıvı dağıtıcılar için arka platform. Paletten gelen dağıtıcı sırası üzerine hizalanır."/>
+        <text name="fcs_pallet_drain_name" text="Sıvı Boşaltma İstasyonu (Palet)"/>
+        <text name="fcs_pallet_drain_function" text="Palet üzerinde rampalı ve pompa üniteli, üzerinden geçilebilen boşaltma tavası. Çatalla yerine götür, sonra araçtan inip dışarıda veya bir binanın içinde monte et."/>
+        <text name="fcs_pallet_platform_name" text="Platformlu Sıvı Boşaltma İstasyonu (Palet)"/>
+        <text name="fcs_pallet_platform_function" text="Palet üzerinde, dağıtıcılar için arka platformu olan, üzerinden geçilebilen boşaltma tavası. Dağıtıcılar dahil değildir. Çatalla yerine götür, sonra araçtan inip dışarıda veya bir binanın içinde monte et."/>
+        <text name="fcs_pallet_pit_name" text="Sıvı Boşaltma Çukuru (Palet)"/>
+        <text name="fcs_pallet_pit_function" text="Palet üzerinde zemin seviyesinde boşaltma çukuru. Çatalla yerine götür, sonra araçtan inip monte et. Toprağa gömülür veya bir binanın zeminini açar."/>
+        <text name="fcs_pallet_row_name" text="Sıvı Dağıtıcılar (Palet)"/>
+        <text name="fcs_pallet_row_function" text="Palet üzerinde üç, dört veya beş sabit dağıtıcı. Çatalla yerine götür, sonra araçtan inip monte et: zeminde tek sıra halinde veya bir boşaltma istasyonunun platformunda."/>
+        <text name="fcs_pallet_fluid" text="Sıvı"/>
+        <text name="fcs_fluid_motorOil" text="Motor Yağı"/>
+        <text name="fcs_fluid_uttoOil" text="UTTO"/>
+        <text name="fcs_fluid_hydraulicOil" text="Hidrolik Yağ"/>
+        <text name="fcs_fluid_coolant" text="Soğutma Sıvısı"/>
+        <text name="fcs_fluid_gearOil" text="Dişli Yağı"/>
+        <text name="fcs_pallet_dispenser_name" text="Sıvı Dağıtıcı (Palet)"/>
+        <text name="fcs_pallet_dispenser_function" text="Palet üzerinde sabit sıvı dağıtıcı. Çatalla yerine götür, sonra araçtan inip dışarıda veya bir binanın içinde monte et."/>
+        <text name="fcs_drain_name" text="Sıvı Boşaltma İstasyonu"/>
+        <text name="fcs_drain_function" text="ADS ile boşaltılan yağı ve soğutma sıvısını toplayan, üzerinden geçilebilen tava. Tabancayla bir atık variline boşalt."/>
+        <text name="fcs_pit_name" text="Sıvı Boşaltma Çukuru"/>
+        <text name="fcs_pit_function" text="ADS ile boşaltılan yağı ve soğutma sıvısını toplayan, zemin seviyesinde boşaltma çukuru. Tabancayla bir atık variline boşalt."/>
+        <text name="fcs_service_name" text="Sıvı Servis İstasyonu"/>
+        <text name="fcs_service_function" text="Dört sabit dağıtıcı (motor yağı, UTTO, hidrolik yağ, soğutma sıvısı). 200 l varili mobil bir ADS sıvı dağıtıcısıyla getir."/>
+        <text name="fcs_dispenser_function" text="Kendi ADS dağıtım tabancası olan sabit dağıtıcı. 200 l varili mobil bir ADS sıvı dağıtıcısıyla getir."/>
+        <text name="fcs_row_function" text="Tek sıra halinde sabit dağıtıcılar, her birinin kendi ADS dağıtım tabancası var. 200 l varilleri mobil bir ADS sıvı dağıtıcısıyla getir."/>
+        <text name="fcs_sump_name" text="Pompa Ünitesi"/>
+        <text name="fcs_dispenser_motorOil_name" text="Sıvı Dağıtıcı (Motor Yağı)"/>
+        <text name="fcs_dispenser_uttoOil_name" text="Sıvı Dağıtıcı (UTTO)"/>
+        <text name="fcs_dispenser_hydraulicOil_name" text="Sıvı Dağıtıcı (Hidrolik Yağ)"/>
+        <text name="fcs_dispenser_coolant_name" text="Sıvı Dağıtıcı (Soğutma Sıvısı)"/>
+        <text name="fcs_dispenser_gearOil_name" text="Sıvı Dağıtıcı (Dişli Yağı)"/>
+        <text name="fcs_row_name" text="Sıvı Dağıtıcı (Çoklu Sıvı)"/>
+    </texts>
+</l10n>

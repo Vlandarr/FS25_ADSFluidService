@@ -2,7 +2,7 @@
 Finishes a pallet i3d after the GIANTS export:
   python patch_pallet_i3d.py <mod folder> <folder with <name>Wood_diffuse.png> <name> [name ...]
 
-  * visual_lod0/1 go into one group with lodDistance (the exporter has no setting for it)
+  * visual_lod0/1/2 and the fluid parts go into one group with lodDistance (the exporter has no setting for it)
   * the baked wood texture is written as .dds with mipmaps and referenced as such
   * no glow: the exporter takes Blender's white emission colour although its strength is 0
   * friction and continuous collision as on ADS's own packages, which the fork handling expects
@@ -19,8 +19,8 @@ import xml.etree.ElementTree as ET
 from PIL import Image
 
 MOD_DIR, SOURCE_DIR = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
-LOD_DISTANCE = "0 25"
-CLIP_DISTANCE = "150"
+LOD_DISTANCE = "0 24 70"          # twice the distances of the ADS service cart
+CLIP_DISTANCE = "200"
 DEFAULT_VISIBLE = {"dispenserPallet": "fluid_motorOil", "dispenserRowPallet": "set4"}
 MAPPED = ("fluid_", "set", "dynamicMountTrigger", "beltPackage", "mountPoint")
 ROW_FLUIDS = ["motorOil", "uttoOil", "coolant", "hydraulicOil", "gearOil"]   # left to right
@@ -62,7 +62,7 @@ class NodeIds:
 
 
 def make_lod_group(name, shapes, node_id):
-    group = ET.Element("TransformGroup", name=name, lodDistance=LOD_DISTANCE, nodeId=node_id())
+    group = ET.Element("TransformGroup", name=name, lodDistance=LOD_DISTANCE, lodBlending="false", nodeId=node_id())
     for shape in shapes:
         copy = ET.SubElement(group, "Shape", shape.attrib)
         copy.set("nodeId", node_id())
@@ -76,18 +76,26 @@ def build_rows(component, node_id):
         component.remove(part)
     for size in (3, 4, 5):
         row = ET.SubElement(component, "TransformGroup", name="set%d" % size, nodeId=node_id())
-        row.append(make_lod_group("pack", [parts["pack%d_lod%d" % (size, i)] for i in range(2)], node_id))
+        row.append(make_lod_group("pack", [parts["pack%d_lod%d" % (size, i)] for i in range(3)], node_id))
         for i in range(size):
             x = (i - (size - 1) / 2) * ROW_PITCH
             place = ET.SubElement(row, "TransformGroup", name="dispenser%d" % (i + 1), translation="%g 0 0" % x, nodeId=node_id())
-            place.append(make_lod_group("body", [parts["dispenser_lod%d" % k] for k in range(2)], node_id))
-            ET.SubElement(place, "Shape", parts["fluid_" + ROW_FLUIDS[i]].attrib).set("nodeId", node_id())
+            place.append(make_lod_group("body", [parts["dispenser_lod%d" % k] for k in range(3)], node_id))
+            fluid = "fluid_" + ROW_FLUIDS[i]
+            place.append(make_lod_group(fluid, [parts[fluid + k] for k in ("", "_lod1", "_lod2")], node_id))
 
 
 def fix_cement(root):
     files, material = root.find("Files"), root.find("Materials/Material[@name='FS25 | Cement bags']")
     if material is None:
-        return
+        # exported without the texture files at hand: the bags then use the helper material (id 1)
+        shapes = [n for n in root.iter("Shape") if n.get("name").startswith("visual_lod") and "1" in n.get("materialIds").split(",")]
+        if not shapes:
+            return
+        new_id = str(max(int(m.get("materialId")) for m in root.iter("Material")) + 1)
+        material = ET.SubElement(root.find("Materials"), "Material", materialId=new_id)
+        for shape in shapes:
+            shape.set("materialIds", ",".join(new_id if i == "1" else i for i in shape.get("materialIds").split(",")))
     for file in list(files):
         if "cementBagsPallet" in file.get("filename"):
             files.remove(file)
@@ -117,12 +125,19 @@ def patch(name):
     if component.find("Shape[@name='pack3_lod0']") is not None:
         build_rows(component, node_id)
     else:
-        parts = [component.find("Shape[@name='visual_lod%d']" % i) for i in range(2)]
+        parts = [component.find("Shape[@name='visual_lod%d']" % i) for i in range(3)]
         index = list(component).index(parts[0])
         group = make_lod_group("visual", parts, node_id)
         for part in parts:
             component.remove(part)
         component.insert(index, group)
+        for first in [n for n in component if n.get("name").startswith("fluid_") and "_lod" not in n.get("name")]:
+            key, index = first.get("name"), list(component).index(first)
+            parts = [first] + [component.find("Shape[@name='%s_lod%d']" % (key, i)) for i in (1, 2)]
+            group = make_lod_group(key, parts, node_id)
+            for part in parts:
+                component.remove(part)
+            component.insert(index, group)
 
     fix_cement(root)
     for material in root.find("Materials"):

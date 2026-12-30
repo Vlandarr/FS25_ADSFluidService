@@ -4,7 +4,7 @@
      oil gun on gunNode pumps it into a purchased ADS waste drum (FluidChangeStationSump.lua). -->
 <vehicle type="fluidChangeStationSump">
     <storeData>
-        <name>Fluid Change Station Sump</name>
+        <name>$l10n_fcs_sump_name</name>
         <image>store_fluidChangeStation.dds</image>
         <price>0</price>
         <lifetime>1000</lifetime>

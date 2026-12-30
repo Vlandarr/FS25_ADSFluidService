@@ -146,10 +146,14 @@ function PlaceableFluidChangeStation.registerXMLPaths(schema, basePath)
     schema:register(XMLValueType.NODE_INDEX, basePath .. ".fluidChangeStationVehicles.hideOnPlacement(?)#node", "Placement guide node, hidden once placed")
     schema:register(XMLValueType.STRING, basePath .. ".stationDelivery#pallet", "Pallet XML the station can be packed in")
     schema:register(XMLValueType.STRING, basePath .. ".stationDelivery#palletOption", "Design option (saveId) of that pallet")
+    schema:register(XMLValueType.VECTOR_TRANS, basePath .. ".stationDelivery#wrenchPoint", "Marker for taking the station down with the impact wrench")
     schema:register(XMLValueType.STRING, basePath .. ".stationDelivery#config", "Placeable configuration whose chosen saveId is the pallet's option, and that .box#options refers to")
     schema:register(XMLValueType.STRING, basePath .. ".stationDelivery.box(?)#options", "Only there with these options (saveIds of #config)")
     schema:register(XMLValueType.STRING, basePath .. ".stationDelivery.extraPallet(?)#filename", "Another pallet XML the station needs when it is packed")
     schema:register(XMLValueType.STRING, basePath .. ".stationDelivery.extraPallet(?)#option", "Design option (saveId) of that pallet")
+    schema:register(XMLValueType.STRING, basePath .. ".stationDelivery.extraPallet(?)#remainder", "Placeable XML the station becomes when only this pallet's part is taken off")
+    schema:register(XMLValueType.STRING, basePath .. ".stationDelivery.extraPallet(?)#placeable", "Placeable XML with name, image and price of that part")
+    schema:register(XMLValueType.VECTOR_TRANS, basePath .. ".stationDelivery.extraPallet(?)#wrenchPoint", "Marker for taking only that part off with the impact wrench")
     schema:register(XMLValueType.VECTOR_TRANS, basePath .. ".stationDelivery.platform#translation", "Where a dispenser row snaps to")
     schema:register(XMLValueType.VECTOR_TRANS, basePath .. ".stationDelivery.platform#min", "Deck, lowest corner")
     schema:register(XMLValueType.VECTOR_TRANS, basePath .. ".stationDelivery.platform#max", "Deck, highest corner")
@@ -229,10 +233,18 @@ function PlaceableFluidChangeStation:onLoad(savegame)
     self.fcsPalletOption = option or xmlFile:getValue("placeable.stationDelivery#palletOption")
     self.fcsExtraPallets = {}
     xmlFile:iterate("placeable.stationDelivery.extraPallet", function(_, key)
-        table.insert(self.fcsExtraPallets, {
+        local remainder, placeable = xmlFile:getValue(key .. "#remainder"), xmlFile:getValue(key .. "#placeable")
+        local extra = {
             filename = Utils.getFilename(xmlFile:getValue(key .. "#filename"), self.baseDirectory),
             option = xmlFile:getValue(key .. "#option")
-        })
+        }
+        table.insert(self.fcsExtraPallets, extra)
+        if remainder ~= nil and placeable ~= nil then
+            extra.remainder = Utils.getFilename(remainder, self.baseDirectory)
+            extra.placeable = Utils.getFilename(placeable, self.baseDirectory)
+            extra.wrenchPoint = {xmlFile:getValue(key .. "#wrenchPoint")}
+            self.fcsPart = extra
+        end
     end)
     self.fcsDeliveryBoxes = {}
     xmlFile:iterate("placeable.stationDelivery.box", function(_, key)
@@ -453,21 +465,26 @@ end
 
 --- Station a vehicle was spawned by, if it is the station's first one. Clients are not told which
 --- vehicle belongs to which station, so it is found by its fixed place.
+--- The second one stands for the part that comes off alone (station.fcsPart): then that is returned too.
 function PlaceableFluidChangeStation.getStationOfVehicle(vehicle)
     local filename = vehicle.configFileName:lower()
     local x, y, z = getWorldTranslation(vehicle.rootNode)
     for _, placeable in ipairs(g_currentMission.placeableSystem.placeables) do
         local spec = placeable[SPEC]
         if spec ~= nil and not placeable.isDeleted and not placeable.isDeleting then
+            local part
             for _, entry in ipairs(spec.entries) do
                 if entry.isUsed then
                     if entry.filename:lower() == filename then
                         local ex, ey, ez = getSpawnTransform(placeable, entry)
                         if MathUtil.vector3Length(x - ex, y - ey, z - ez) < 0.25 then
-                            return placeable
+                            return placeable, part
                         end
                     end
-                    break
+                    if part ~= nil or placeable.fcsPart == nil then
+                        break
+                    end
+                    part = placeable.fcsPart
                 end
             end
         end
@@ -476,8 +493,10 @@ function PlaceableFluidChangeStation.getStationOfVehicle(vehicle)
 end
 
 --- The station's vehicles. Clients don't have their ids, so there they are found by their fixed places.
-function PlaceableFluidChangeStation.getVehicles(station)
+--- With part (station.fcsPart) only those that come off with it: all but the first.
+function PlaceableFluidChangeStation.getVehicles(station, part)
     local vehicles = {}
+    local isFirst = true
     for _, entry in ipairs(station[SPEC].entries) do
         if entry.isUsed then
             local vehicle = PlaceableFluidChangeStation.getEntryVehicle(entry)
@@ -494,12 +513,20 @@ function PlaceableFluidChangeStation.getVehicles(station)
                     end
                 end
             end
-            if vehicle ~= nil then
+            if vehicle ~= nil and not (isFirst and part ~= nil) then
                 table.insert(vehicles, vehicle)
             end
+            isFirst = false
         end
     end
     return vehicles
+end
+
+--- Server: the station's first vehicle (the sump unit, with what is in it) goes on with another station.
+function PlaceableFluidChangeStation.moveFirstVehicle(station, other)
+    local from, to = station[SPEC].entries[1], other[SPEC].entries[1]
+    to.vehicle, to.uniqueId = PlaceableFluidChangeStation.getEntryVehicle(from), from.uniqueId
+    from.vehicle, from.uniqueId = nil, nil
 end
 
 --- Server: offers every spawned vehicle to takeOver. Those it takes are no longer the station's,
@@ -524,6 +551,7 @@ function PlaceableFluidChangeStation:onFinalizePlacement()
     for _, node in ipairs(spec.hideNodes or {}) do
         setVisibility(node, false)
     end
+    StationDismantle.register(self)
     if not self.isServer then
         return
     end
@@ -584,6 +612,7 @@ end
 
 function PlaceableFluidChangeStation:onDelete()
     PlaceableFluidChangeStation.removePreviews(self)
+    StationDismantle.unregister(self)
     -- The vehicles are saved on their own, so they are not removed here
     -- (that would also happen when the game exits). Selling removes them.
     local spec = self[SPEC]

@@ -5,10 +5,10 @@
      spawned by scripts/PlaceableFluidChangeStation.lua. -->
 <placeable type="fluidChangeStation">
     <storeData>
-        <name>Fluid Service Station</name>
+        <name>$l10n_fcs_service_name</name>
         <functions>
-            <function>Drive-over pan that catches ADS drained oil and coolant. Empty it into a waste drum with the oil gun.</function>
-            <function>Four fixed fluid dispensers (motor oil, UTTO, hydraulic oil, coolant). Bring a 200 l drum over on an ADS oil dispenser trolley.</function>
+            <function>$l10n_fcs_drain_function</function>
+            <function>$l10n_fcs_service_function</function>
         </functions>
         <image>store/store_fluidServiceStation.dds</image>
         <price>90000</price>
@@ -86,9 +86,12 @@
     </fluidChangeStationVehicles>
 
     <!-- Not installed from a pallet itself. When it is reset to the shop (scripts/StationInventory.lua) it is
-         packed on two: the drain station with platform and the row of the same four dispensers. -->
-    <stationDelivery pallet="pallets/drainPlatformPallet.xml" config="rampPlacement">
-        <extraPallet filename="pallets/dispenserRowPallet.xml" option="motorUttoCoolantHydraulic"/>
+         packed on two: the drain station with platform and the row of the same four dispensers.
+         The dispensers can also be taken off alone (wrenchPoint in front of them): the station then becomes
+         the drain station with platform (remainder), and another row fits on it. -->
+    <stationDelivery pallet="pallets/drainPlatformPallet.xml" config="rampPlacement" wrenchPoint="3.7 1.35 2.9">
+        <extraPallet filename="pallets/dispenserRowPallet.xml" option="motorUttoCoolantHydraulic"
+                     placeable="dispensers/fluidDispenserRowPlatform.xml" wrenchPoint="0 1.8 -2.9" remainder="fluidDrainStationPlatform.xml"/>
     </stationDelivery>
 
     <!-- Exporter writes children in alphabetical order. Re-check in Giants Editor after export. -->

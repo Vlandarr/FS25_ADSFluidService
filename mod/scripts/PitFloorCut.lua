@@ -152,29 +152,6 @@ local function getGeneratedColor(filename)
     return byte(0), byte(1), byte(2), byte(3)
 end
 
---- World vectors of the mesh's x, y and z axis. Their length is the mesh's scale.
-local function getMeshAxes(node)
-    local x0, y0, z0 = localToWorld(node, 0, 0, 0)
-    local axes = {}
-    for i, a in ipairs({{1, 0, 0}, {0, 1, 0}, {0, 0, 1}}) do
-        local x, y, z = localToWorld(node, a[1], a[2], a[3])
-        axes[i] = {x - x0, y - y0, z - z0}
-    end
-    return axes
-end
-
-local function getLength(v)
-    return math.sqrt(v[1] ^ 2 + v[2] ^ 2 + v[3] ^ 2)
-end
-
---- The box in pitCutBuildingShader has a fixed height and right angles, so a stretched
---- mesh or one with a very different scale needs the fallback.
-local function getIsStretched(node)
-    local axes = getMeshAxes(node)
-    local a, b, c = getLength(axes[1]), getLength(axes[2]), getLength(axes[3])
-    return math.min(a, b, c) < 0.87 or math.max(a, b, c) > 1.3 or math.max(a, b, c) > 1.02 * math.min(a, b, c)
-end
-
 --- Index of the cut version of this material, nil if there is none.
 local function getMaterialIndex(node, slot)
     local material = getMaterial(node, slot)
@@ -182,12 +159,12 @@ local function getMaterialIndex(node, slot)
         return nil
     end
     local shader = getMaterialCustomShaderFilename(material)
-    if shader == nil or shader:find("/buildingShader.xml", 1, true) == nil
+    -- pitCutBuildingShader: a building that had an indoor pit of another mod before
+    if shader == nil or (shader:find("/buildingShader.xml", 1, true) == nil and shader:find("/pitCutBuildingShader.xml", 1, true) == nil)
         or not getIsTextureFile(getMaterialDiffuseMapFilename(material)) then
         return nil
     end
-    local index = MATERIAL_INDEX[getMaterialCustomShaderVariation(material) or ""]
-    return index ~= nil and not getIsStretched(node) and index or nil
+    return MATERIAL_INDEX[((getMaterialCustomShaderVariation(material) or ""):gsub("_?pitCut$", ""))]
 end
 
 local function getCanBeFloor(node, slot)
@@ -222,7 +199,7 @@ local function getIsCutShape(node)
         return false
     end
     if getHasClassId(node, ClassIds.SHAPE)
-        and (getHasShaderParameter(node, "pitCutBox") or getHasShaderParameter(node, "pitCutX")) then
+        and getHasShaderParameter(node, "pitCutPos") then
         return true
     end
     cutShapes[node], cutMaterials[node] = nil, nil
@@ -453,69 +430,15 @@ local function replaceMaterial(node, slot, index)
     return true
 end
 
---- Quaternion of the rotation with these axes, without its w, which is made positive.
-local function getQuaternion(ax, ay, az, bx, by, bz)
-    local cx, cy, cz = ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx
-    local w = math.sqrt(math.max(0, 1 + ax + by + cz)) * 0.5
-    local x = math.sqrt(math.max(0, 1 + ax - by - cz)) * 0.5
-    local y = math.sqrt(math.max(0, 1 - ax + by - cz)) * 0.5
-    local z = math.sqrt(math.max(0, 1 - ax - by + cz)) * 0.5
-    -- the largest one is safe to divide by
-    if w >= x and w >= y and w >= z then
-        x, y, z = (bz - cy) / (4 * w), (cx - az) / (4 * w), (ay - bx) / (4 * w)
-    elseif x >= y and x >= z then
-        w, y, z = (bz - cy) / (4 * x), (bx + ay) / (4 * x), (cx + az) / (4 * x)
-    elseif y >= z then
-        w, x, z = (cx - az) / (4 * y), (bx + ay) / (4 * y), (cy + bz) / (4 * y)
-    else
-        w, x, y = (ay - bx) / (4 * z), (cx + az) / (4 * z), (cy + bz) / (4 * z)
-    end
-    if w < 0 then
-        return -x, -y, -z
-    end
-    return x, y, z
-end
-
-local function dot(a, b)
-    return a[1] * b[1] + a[2] * b[2] + a[3] * b[3]
-end
-
---- The shaders compare in mesh space, which does not depend on the camera.
+--- Both shaders compare with the final position in the world. A mesh can hold parts with an
+--- origin of their own, like the sliding doors of the game's garageBigService.
 local function setCut(node, cut)
-    if cut == nil then
-        for slot, index in pairs(cutMaterials[node]) do
-            if index == FALLBACK_INDEX then
-                setShaderParameter(node, "pitCutX", 0, 0, 0, 2, false, slot)
-            else
-                setShaderParameter(node, "pitCutPos", 0, 0, 0, 0, false, slot)
-            end
-        end
-        return
-    end
-
-    local mesh = getMeshAxes(node)
-    local center = {cut.x, cut.y + (CUT_ABOVE - CUT_BELOW) * 0.5, cut.z}
-    local along, up, across = {cut.dirX, 0, cut.dirZ}, {0, 1, 0}, {-cut.dirZ, 0, cut.dirX}
-    for slot, index in pairs(cutMaterials[node]) do
-        if index == FALLBACK_INDEX then
-            local x0, y0, z0 = localToWorld(node, 0, 0, 0)
-            local offset = {x0 - center[1], y0 - center[2], z0 - center[3]}
-            local box = {pitCutX = {along, cut.halfX}, pitCutY = {up, (CUT_ABOVE + CUT_BELOW) * 0.5}, pitCutZ = {across, cut.halfZ}}
-            for name, side in pairs(box) do
-                local axis, half = side[1], side[2]
-                setShaderParameter(node, name, dot(mesh[1], axis) / half, dot(mesh[2], axis) / half, dot(mesh[3], axis) / half,
-                    dot(offset, axis) / half, false, slot)
-            end
+    for slot in pairs(cutMaterials[node]) do
+        if cut == nil then
+            setShaderParameter(node, "pitCutPos", 0, 0, 0, 0, false, slot)
         else
-            local scale = getLength(mesh[1])
-            local x, y, z = worldToLocal(node, center[1], center[2], center[3])
-            local function toMesh(axis)
-                return dot(mesh[1], axis) / scale, dot(mesh[2], axis) / scale, dot(mesh[3], axis) / scale
-            end
-            local ax, ay, az = toMesh(along)
-            local qx, qy, qz = getQuaternion(ax, ay, az, toMesh(up))
-            setShaderParameter(node, "pitCutPos", x, y, z, cut.halfX / scale, false, slot)
-            setShaderParameter(node, "pitCutBox", qx, qy, qz, cut.halfZ / scale, false, slot)
+            setShaderParameter(node, "pitCutPos", cut.x, cut.y + (CUT_ABOVE - CUT_BELOW) * 0.5, cut.z, cut.halfX, false, slot)
+            setShaderParameter(node, "pitCutBox", cut.dirX, cut.dirZ, 0, cut.halfZ, false, slot)
         end
     end
 end

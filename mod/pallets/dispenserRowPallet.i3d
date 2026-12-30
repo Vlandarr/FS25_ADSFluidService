@@ -238,130 +238,193 @@
   <Shapes externalShapesFile="dispenserRowPallet.i3d.shapes">
   </Shapes>
   <Scene>
-    <Shape name="dispenserRowPalletComponent" shapeId="1" dynamic="true" compound="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="74" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" ccd="true" staticFriction="1" dynamicFriction="1" solverIterationCount="10" clipDistance="150">
-      <Shape name="beltPackage3" shapeId="2" nodeId="75" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" />
-      <Shape name="beltPackage4" shapeId="3" nodeId="76" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" />
-      <Shape name="beltPackage5" shapeId="4" nodeId="77" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" />
-      <Shape name="col_bridge_3" shapeId="5" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="78" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
-      <Shape name="col_cap_3" shapeId="6" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="79" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
-      <Shape name="col_cap_4" shapeId="7" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="80" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
-      <Shape name="col_cap_5" shapeId="8" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="81" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
-      <Shape name="col_cheek_001_3" shapeId="9" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="82" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
-      <Shape name="col_cheek_001_4" shapeId="10" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="83" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
-      <Shape name="col_cheek_001_5" shapeId="11" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="84" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
-      <Shape name="col_cheek_3" shapeId="12" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="85" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
-      <Shape name="col_cheek_4" shapeId="13" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="86" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
-      <Shape name="col_cheek_5" shapeId="14" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="87" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
-      <Shape name="col_deck_3" shapeId="15" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="88" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
-      <Shape name="col_deck_4" shapeId="16" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="89" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
-      <Shape name="col_deck_5" shapeId="17" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="90" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
-      <Shape name="col_load_3" shapeId="18" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="91" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
-      <Shape name="col_load_4" shapeId="19" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="92" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
-      <Shape name="col_load_5" shapeId="20" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="93" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
-      <Shape name="dynamicMountTrigger" shapeId="23" kinematic="true" trigger="true" collisionFilterGroup="0x20000000" collisionFilterMask="0x20000" nodeId="96" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" />
-      <Shape name="floorCollision01" shapeId="24" compoundChild="true" collisionFilterGroup="0x10000" collisionFilterMask="0xfe3dfb83" nodeId="97" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" staticFriction="1" dynamicFriction="1" />
-      <Shape name="floorCollision02" shapeId="25" compoundChild="true" collisionFilterGroup="0x10000" collisionFilterMask="0xfe3dfb83" nodeId="98" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" staticFriction="1" dynamicFriction="1" />
-      <TransformGroup name="mountPoint" translation="0 1.25 0.6" nodeId="104" />
-      <TransformGroup name="set3" nodeId="111" visibility="false">
-        <TransformGroup name="pack" lodDistance="0 25" nodeId="112">
-          <Shape name="pack3_lod0" shapeId="31" nodeId="113" castsShadows="true" receiveShadows="true" materialIds="28,29,30,31,32,33,34,35,36" />
-          <Shape name="pack3_lod1" shapeId="32" nodeId="114" castsShadows="true" receiveShadows="true" materialIds="29,28,32,31,34,35,33,36,30" />
+    <Shape name="dispenserRowPalletComponent" shapeId="1" dynamic="true" compound="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="88" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" ccd="true" staticFriction="1" dynamicFriction="1" solverIterationCount="10" clipDistance="200">
+      <Shape name="beltPackage3" shapeId="2" nodeId="89" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" />
+      <Shape name="beltPackage4" shapeId="3" nodeId="90" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" />
+      <Shape name="beltPackage5" shapeId="4" nodeId="91" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" />
+      <Shape name="col_bridge_3" shapeId="5" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="92" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_cap_3" shapeId="6" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="93" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_cap_4" shapeId="7" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="94" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_cap_5" shapeId="8" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="95" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_cheek_001_3" shapeId="9" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="96" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_cheek_001_4" shapeId="10" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="97" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_cheek_001_5" shapeId="11" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="98" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_cheek_3" shapeId="12" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="99" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_cheek_4" shapeId="13" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="100" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_cheek_5" shapeId="14" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="101" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_deck_3" shapeId="15" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="102" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_deck_4" shapeId="16" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="103" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_deck_5" shapeId="17" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="104" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_load_3" shapeId="18" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="105" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_load_4" shapeId="19" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="106" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="col_load_5" shapeId="20" compoundChild="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" nodeId="107" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" />
+      <Shape name="dynamicMountTrigger" shapeId="24" kinematic="true" trigger="true" collisionFilterGroup="0x20000000" collisionFilterMask="0x20000" nodeId="111" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" />
+      <Shape name="floorCollision01" shapeId="25" compoundChild="true" collisionFilterGroup="0x10000" collisionFilterMask="0xfe3dfb83" nodeId="112" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" staticFriction="1" dynamicFriction="1" />
+      <Shape name="floorCollision02" shapeId="26" compoundChild="true" collisionFilterGroup="0x10000" collisionFilterMask="0xfe3dfb83" nodeId="113" castsShadows="false" receiveShadows="false" nonRenderable="true" materialIds="1" density="0.001" staticFriction="1" dynamicFriction="1" />
+      <TransformGroup name="mountPoint" translation="0 1.25 0.6" nodeId="129" />
+      <TransformGroup name="set3" nodeId="139" visibility="false">
+        <TransformGroup name="pack" lodDistance="0 24 70" lodBlending="false" nodeId="140">
+          <Shape name="pack3_lod0" shapeId="42" nodeId="141" castsShadows="true" receiveShadows="true" materialIds="28,29,30,31,32,33,34,35,36" />
+          <Shape name="pack3_lod1" shapeId="43" nodeId="142" castsShadows="true" receiveShadows="true" materialIds="29,28,32,31,34,35,33,36,30" />
+          <Shape name="pack3_lod2" shapeId="44" nodeId="143" castsShadows="true" receiveShadows="true" materialIds="28,32,34,35,33,31,36" />
         </TransformGroup>
-        <TransformGroup name="dispenser1" translation="-1.082 0 0" nodeId="115">
-          <TransformGroup name="body" lodDistance="0 25" nodeId="116">
-            <Shape name="dispenser_lod0" shapeId="21" nodeId="117" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
-            <Shape name="dispenser_lod1" shapeId="22" nodeId="118" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
-          </TransformGroup>
-          <Shape name="fluid_motorOil" shapeId="29" nodeId="119" castsShadows="true" receiveShadows="true" materialIds="24,12,25" />
-        </TransformGroup>
-        <TransformGroup name="dispenser2" translation="0 0 0" nodeId="120">
-          <TransformGroup name="body" lodDistance="0 25" nodeId="121">
-            <Shape name="dispenser_lod0" shapeId="21" nodeId="122" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
-            <Shape name="dispenser_lod1" shapeId="22" nodeId="123" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
-          </TransformGroup>
-          <Shape name="fluid_uttoOil" shapeId="30" nodeId="124" castsShadows="true" receiveShadows="true" materialIds="26,12,27" />
-        </TransformGroup>
-        <TransformGroup name="dispenser3" translation="1.082 0 0" nodeId="125">
-          <TransformGroup name="body" lodDistance="0 25" nodeId="126">
-            <Shape name="dispenser_lod0" shapeId="21" nodeId="127" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
-            <Shape name="dispenser_lod1" shapeId="22" nodeId="128" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
-          </TransformGroup>
-          <Shape name="fluid_coolant" shapeId="26" nodeId="129" castsShadows="true" receiveShadows="true" materialIds="18,12,19" />
-        </TransformGroup>
-      </TransformGroup>
-      <TransformGroup name="set4" nodeId="130">
-        <TransformGroup name="pack" lodDistance="0 25" nodeId="131">
-          <Shape name="pack4_lod0" shapeId="33" nodeId="132" castsShadows="true" receiveShadows="true" materialIds="28,29,30,31,32,33,34,35,36" />
-          <Shape name="pack4_lod1" shapeId="34" nodeId="133" castsShadows="true" receiveShadows="true" materialIds="29,28,32,31,34,35,33,36,30" />
-        </TransformGroup>
-        <TransformGroup name="dispenser1" translation="-1.623 0 0" nodeId="134">
-          <TransformGroup name="body" lodDistance="0 25" nodeId="135">
-            <Shape name="dispenser_lod0" shapeId="21" nodeId="136" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
-            <Shape name="dispenser_lod1" shapeId="22" nodeId="137" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
-          </TransformGroup>
-          <Shape name="fluid_motorOil" shapeId="29" nodeId="138" castsShadows="true" receiveShadows="true" materialIds="24,12,25" />
-        </TransformGroup>
-        <TransformGroup name="dispenser2" translation="-0.541 0 0" nodeId="139">
-          <TransformGroup name="body" lodDistance="0 25" nodeId="140">
-            <Shape name="dispenser_lod0" shapeId="21" nodeId="141" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
-            <Shape name="dispenser_lod1" shapeId="22" nodeId="142" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
-          </TransformGroup>
-          <Shape name="fluid_uttoOil" shapeId="30" nodeId="143" castsShadows="true" receiveShadows="true" materialIds="26,12,27" />
-        </TransformGroup>
-        <TransformGroup name="dispenser3" translation="0.541 0 0" nodeId="144">
-          <TransformGroup name="body" lodDistance="0 25" nodeId="145">
+        <TransformGroup name="dispenser1" translation="-1.082 0 0" nodeId="144">
+          <TransformGroup name="body" lodDistance="0 24 70" lodBlending="false" nodeId="145">
             <Shape name="dispenser_lod0" shapeId="21" nodeId="146" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
             <Shape name="dispenser_lod1" shapeId="22" nodeId="147" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+            <Shape name="dispenser_lod2" shapeId="23" nodeId="148" castsShadows="true" receiveShadows="true" materialIds="5,2,8,11,15,7,3,9,6,13,16" />
           </TransformGroup>
-          <Shape name="fluid_coolant" shapeId="26" nodeId="148" castsShadows="true" receiveShadows="true" materialIds="18,12,19" />
+          <TransformGroup name="fluid_motorOil" lodDistance="0 24 70" lodBlending="false" nodeId="149">
+            <Shape name="fluid_motorOil" shapeId="36" nodeId="150" castsShadows="true" receiveShadows="true" materialIds="24,12,25" />
+            <Shape name="fluid_motorOil_lod1" shapeId="37" nodeId="151" castsShadows="true" receiveShadows="true" materialIds="24,12,25" />
+            <Shape name="fluid_motorOil_lod2" shapeId="38" nodeId="152" castsShadows="true" receiveShadows="true" materialIds="24,12,25" />
+          </TransformGroup>
         </TransformGroup>
-        <TransformGroup name="dispenser4" translation="1.623 0 0" nodeId="149">
-          <TransformGroup name="body" lodDistance="0 25" nodeId="150">
-            <Shape name="dispenser_lod0" shapeId="21" nodeId="151" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
-            <Shape name="dispenser_lod1" shapeId="22" nodeId="152" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+        <TransformGroup name="dispenser2" translation="0 0 0" nodeId="153">
+          <TransformGroup name="body" lodDistance="0 24 70" lodBlending="false" nodeId="154">
+            <Shape name="dispenser_lod0" shapeId="21" nodeId="155" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
+            <Shape name="dispenser_lod1" shapeId="22" nodeId="156" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+            <Shape name="dispenser_lod2" shapeId="23" nodeId="157" castsShadows="true" receiveShadows="true" materialIds="5,2,8,11,15,7,3,9,6,13,16" />
           </TransformGroup>
-          <Shape name="fluid_hydraulicOil" shapeId="28" nodeId="153" castsShadows="true" receiveShadows="true" materialIds="22,13,23" />
+          <TransformGroup name="fluid_uttoOil" lodDistance="0 24 70" lodBlending="false" nodeId="158">
+            <Shape name="fluid_uttoOil" shapeId="39" nodeId="159" castsShadows="true" receiveShadows="true" materialIds="26,12,27" />
+            <Shape name="fluid_uttoOil_lod1" shapeId="40" nodeId="160" castsShadows="true" receiveShadows="true" materialIds="26,12,27" />
+            <Shape name="fluid_uttoOil_lod2" shapeId="41" nodeId="161" castsShadows="true" receiveShadows="true" materialIds="26,12,27" />
+          </TransformGroup>
+        </TransformGroup>
+        <TransformGroup name="dispenser3" translation="1.082 0 0" nodeId="162">
+          <TransformGroup name="body" lodDistance="0 24 70" lodBlending="false" nodeId="163">
+            <Shape name="dispenser_lod0" shapeId="21" nodeId="164" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
+            <Shape name="dispenser_lod1" shapeId="22" nodeId="165" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+            <Shape name="dispenser_lod2" shapeId="23" nodeId="166" castsShadows="true" receiveShadows="true" materialIds="5,2,8,11,15,7,3,9,6,13,16" />
+          </TransformGroup>
+          <TransformGroup name="fluid_coolant" lodDistance="0 24 70" lodBlending="false" nodeId="167">
+            <Shape name="fluid_coolant" shapeId="27" nodeId="168" castsShadows="true" receiveShadows="true" materialIds="18,12,19" />
+            <Shape name="fluid_coolant_lod1" shapeId="28" nodeId="169" castsShadows="true" receiveShadows="true" materialIds="18,12,19" />
+            <Shape name="fluid_coolant_lod2" shapeId="29" nodeId="170" castsShadows="true" receiveShadows="true" materialIds="18,12,19" />
+          </TransformGroup>
         </TransformGroup>
       </TransformGroup>
-      <TransformGroup name="set5" nodeId="154" visibility="false">
-        <TransformGroup name="pack" lodDistance="0 25" nodeId="155">
-          <Shape name="pack5_lod0" shapeId="35" nodeId="156" castsShadows="true" receiveShadows="true" materialIds="28,29,30,31,32,33,34,35,36" />
-          <Shape name="pack5_lod1" shapeId="36" nodeId="157" castsShadows="true" receiveShadows="true" materialIds="29,28,32,33,31,34,35,36,30" />
+      <TransformGroup name="set4" nodeId="171">
+        <TransformGroup name="pack" lodDistance="0 24 70" lodBlending="false" nodeId="172">
+          <Shape name="pack4_lod0" shapeId="45" nodeId="173" castsShadows="true" receiveShadows="true" materialIds="28,29,30,31,32,33,34,35,36" />
+          <Shape name="pack4_lod1" shapeId="46" nodeId="174" castsShadows="true" receiveShadows="true" materialIds="29,28,32,31,34,35,33,36,30" />
+          <Shape name="pack4_lod2" shapeId="47" nodeId="175" castsShadows="true" receiveShadows="true" materialIds="28,32,34,35,33,31,36" />
         </TransformGroup>
-        <TransformGroup name="dispenser1" translation="-2.164 0 0" nodeId="158">
-          <TransformGroup name="body" lodDistance="0 25" nodeId="159">
-            <Shape name="dispenser_lod0" shapeId="21" nodeId="160" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
-            <Shape name="dispenser_lod1" shapeId="22" nodeId="161" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+        <TransformGroup name="dispenser1" translation="-1.623 0 0" nodeId="176">
+          <TransformGroup name="body" lodDistance="0 24 70" lodBlending="false" nodeId="177">
+            <Shape name="dispenser_lod0" shapeId="21" nodeId="178" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
+            <Shape name="dispenser_lod1" shapeId="22" nodeId="179" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+            <Shape name="dispenser_lod2" shapeId="23" nodeId="180" castsShadows="true" receiveShadows="true" materialIds="5,2,8,11,15,7,3,9,6,13,16" />
           </TransformGroup>
-          <Shape name="fluid_motorOil" shapeId="29" nodeId="162" castsShadows="true" receiveShadows="true" materialIds="24,12,25" />
+          <TransformGroup name="fluid_motorOil" lodDistance="0 24 70" lodBlending="false" nodeId="181">
+            <Shape name="fluid_motorOil" shapeId="36" nodeId="182" castsShadows="true" receiveShadows="true" materialIds="24,12,25" />
+            <Shape name="fluid_motorOil_lod1" shapeId="37" nodeId="183" castsShadows="true" receiveShadows="true" materialIds="24,12,25" />
+            <Shape name="fluid_motorOil_lod2" shapeId="38" nodeId="184" castsShadows="true" receiveShadows="true" materialIds="24,12,25" />
+          </TransformGroup>
         </TransformGroup>
-        <TransformGroup name="dispenser2" translation="-1.082 0 0" nodeId="163">
-          <TransformGroup name="body" lodDistance="0 25" nodeId="164">
-            <Shape name="dispenser_lod0" shapeId="21" nodeId="165" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
-            <Shape name="dispenser_lod1" shapeId="22" nodeId="166" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+        <TransformGroup name="dispenser2" translation="-0.541 0 0" nodeId="185">
+          <TransformGroup name="body" lodDistance="0 24 70" lodBlending="false" nodeId="186">
+            <Shape name="dispenser_lod0" shapeId="21" nodeId="187" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
+            <Shape name="dispenser_lod1" shapeId="22" nodeId="188" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+            <Shape name="dispenser_lod2" shapeId="23" nodeId="189" castsShadows="true" receiveShadows="true" materialIds="5,2,8,11,15,7,3,9,6,13,16" />
           </TransformGroup>
-          <Shape name="fluid_uttoOil" shapeId="30" nodeId="167" castsShadows="true" receiveShadows="true" materialIds="26,12,27" />
+          <TransformGroup name="fluid_uttoOil" lodDistance="0 24 70" lodBlending="false" nodeId="190">
+            <Shape name="fluid_uttoOil" shapeId="39" nodeId="191" castsShadows="true" receiveShadows="true" materialIds="26,12,27" />
+            <Shape name="fluid_uttoOil_lod1" shapeId="40" nodeId="192" castsShadows="true" receiveShadows="true" materialIds="26,12,27" />
+            <Shape name="fluid_uttoOil_lod2" shapeId="41" nodeId="193" castsShadows="true" receiveShadows="true" materialIds="26,12,27" />
+          </TransformGroup>
         </TransformGroup>
-        <TransformGroup name="dispenser3" translation="0 0 0" nodeId="168">
-          <TransformGroup name="body" lodDistance="0 25" nodeId="169">
-            <Shape name="dispenser_lod0" shapeId="21" nodeId="170" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
-            <Shape name="dispenser_lod1" shapeId="22" nodeId="171" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+        <TransformGroup name="dispenser3" translation="0.541 0 0" nodeId="194">
+          <TransformGroup name="body" lodDistance="0 24 70" lodBlending="false" nodeId="195">
+            <Shape name="dispenser_lod0" shapeId="21" nodeId="196" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
+            <Shape name="dispenser_lod1" shapeId="22" nodeId="197" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+            <Shape name="dispenser_lod2" shapeId="23" nodeId="198" castsShadows="true" receiveShadows="true" materialIds="5,2,8,11,15,7,3,9,6,13,16" />
           </TransformGroup>
-          <Shape name="fluid_coolant" shapeId="26" nodeId="172" castsShadows="true" receiveShadows="true" materialIds="18,12,19" />
+          <TransformGroup name="fluid_coolant" lodDistance="0 24 70" lodBlending="false" nodeId="199">
+            <Shape name="fluid_coolant" shapeId="27" nodeId="200" castsShadows="true" receiveShadows="true" materialIds="18,12,19" />
+            <Shape name="fluid_coolant_lod1" shapeId="28" nodeId="201" castsShadows="true" receiveShadows="true" materialIds="18,12,19" />
+            <Shape name="fluid_coolant_lod2" shapeId="29" nodeId="202" castsShadows="true" receiveShadows="true" materialIds="18,12,19" />
+          </TransformGroup>
         </TransformGroup>
-        <TransformGroup name="dispenser4" translation="1.082 0 0" nodeId="173">
-          <TransformGroup name="body" lodDistance="0 25" nodeId="174">
-            <Shape name="dispenser_lod0" shapeId="21" nodeId="175" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
-            <Shape name="dispenser_lod1" shapeId="22" nodeId="176" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+        <TransformGroup name="dispenser4" translation="1.623 0 0" nodeId="203">
+          <TransformGroup name="body" lodDistance="0 24 70" lodBlending="false" nodeId="204">
+            <Shape name="dispenser_lod0" shapeId="21" nodeId="205" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
+            <Shape name="dispenser_lod1" shapeId="22" nodeId="206" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+            <Shape name="dispenser_lod2" shapeId="23" nodeId="207" castsShadows="true" receiveShadows="true" materialIds="5,2,8,11,15,7,3,9,6,13,16" />
           </TransformGroup>
-          <Shape name="fluid_hydraulicOil" shapeId="28" nodeId="177" castsShadows="true" receiveShadows="true" materialIds="22,13,23" />
+          <TransformGroup name="fluid_hydraulicOil" lodDistance="0 24 70" lodBlending="false" nodeId="208">
+            <Shape name="fluid_hydraulicOil" shapeId="33" nodeId="209" castsShadows="true" receiveShadows="true" materialIds="22,13,23" />
+            <Shape name="fluid_hydraulicOil_lod1" shapeId="34" nodeId="210" castsShadows="true" receiveShadows="true" materialIds="22,13,23" />
+            <Shape name="fluid_hydraulicOil_lod2" shapeId="35" nodeId="211" castsShadows="true" receiveShadows="true" materialIds="22,13,23" />
+          </TransformGroup>
         </TransformGroup>
-        <TransformGroup name="dispenser5" translation="2.164 0 0" nodeId="178">
-          <TransformGroup name="body" lodDistance="0 25" nodeId="179">
-            <Shape name="dispenser_lod0" shapeId="21" nodeId="180" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
-            <Shape name="dispenser_lod1" shapeId="22" nodeId="181" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+      </TransformGroup>
+      <TransformGroup name="set5" nodeId="212" visibility="false">
+        <TransformGroup name="pack" lodDistance="0 24 70" lodBlending="false" nodeId="213">
+          <Shape name="pack5_lod0" shapeId="48" nodeId="214" castsShadows="true" receiveShadows="true" materialIds="28,29,30,31,32,33,34,35,36" />
+          <Shape name="pack5_lod1" shapeId="49" nodeId="215" castsShadows="true" receiveShadows="true" materialIds="29,28,32,33,31,34,35,36,30" />
+          <Shape name="pack5_lod2" shapeId="50" nodeId="216" castsShadows="true" receiveShadows="true" materialIds="28,32,34,35,33,31,36" />
+        </TransformGroup>
+        <TransformGroup name="dispenser1" translation="-2.164 0 0" nodeId="217">
+          <TransformGroup name="body" lodDistance="0 24 70" lodBlending="false" nodeId="218">
+            <Shape name="dispenser_lod0" shapeId="21" nodeId="219" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
+            <Shape name="dispenser_lod1" shapeId="22" nodeId="220" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+            <Shape name="dispenser_lod2" shapeId="23" nodeId="221" castsShadows="true" receiveShadows="true" materialIds="5,2,8,11,15,7,3,9,6,13,16" />
           </TransformGroup>
-          <Shape name="fluid_gearOil" shapeId="27" nodeId="182" castsShadows="true" receiveShadows="true" materialIds="20,12,21" />
+          <TransformGroup name="fluid_motorOil" lodDistance="0 24 70" lodBlending="false" nodeId="222">
+            <Shape name="fluid_motorOil" shapeId="36" nodeId="223" castsShadows="true" receiveShadows="true" materialIds="24,12,25" />
+            <Shape name="fluid_motorOil_lod1" shapeId="37" nodeId="224" castsShadows="true" receiveShadows="true" materialIds="24,12,25" />
+            <Shape name="fluid_motorOil_lod2" shapeId="38" nodeId="225" castsShadows="true" receiveShadows="true" materialIds="24,12,25" />
+          </TransformGroup>
+        </TransformGroup>
+        <TransformGroup name="dispenser2" translation="-1.082 0 0" nodeId="226">
+          <TransformGroup name="body" lodDistance="0 24 70" lodBlending="false" nodeId="227">
+            <Shape name="dispenser_lod0" shapeId="21" nodeId="228" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
+            <Shape name="dispenser_lod1" shapeId="22" nodeId="229" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+            <Shape name="dispenser_lod2" shapeId="23" nodeId="230" castsShadows="true" receiveShadows="true" materialIds="5,2,8,11,15,7,3,9,6,13,16" />
+          </TransformGroup>
+          <TransformGroup name="fluid_uttoOil" lodDistance="0 24 70" lodBlending="false" nodeId="231">
+            <Shape name="fluid_uttoOil" shapeId="39" nodeId="232" castsShadows="true" receiveShadows="true" materialIds="26,12,27" />
+            <Shape name="fluid_uttoOil_lod1" shapeId="40" nodeId="233" castsShadows="true" receiveShadows="true" materialIds="26,12,27" />
+            <Shape name="fluid_uttoOil_lod2" shapeId="41" nodeId="234" castsShadows="true" receiveShadows="true" materialIds="26,12,27" />
+          </TransformGroup>
+        </TransformGroup>
+        <TransformGroup name="dispenser3" translation="0 0 0" nodeId="235">
+          <TransformGroup name="body" lodDistance="0 24 70" lodBlending="false" nodeId="236">
+            <Shape name="dispenser_lod0" shapeId="21" nodeId="237" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
+            <Shape name="dispenser_lod1" shapeId="22" nodeId="238" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+            <Shape name="dispenser_lod2" shapeId="23" nodeId="239" castsShadows="true" receiveShadows="true" materialIds="5,2,8,11,15,7,3,9,6,13,16" />
+          </TransformGroup>
+          <TransformGroup name="fluid_coolant" lodDistance="0 24 70" lodBlending="false" nodeId="240">
+            <Shape name="fluid_coolant" shapeId="27" nodeId="241" castsShadows="true" receiveShadows="true" materialIds="18,12,19" />
+            <Shape name="fluid_coolant_lod1" shapeId="28" nodeId="242" castsShadows="true" receiveShadows="true" materialIds="18,12,19" />
+            <Shape name="fluid_coolant_lod2" shapeId="29" nodeId="243" castsShadows="true" receiveShadows="true" materialIds="18,12,19" />
+          </TransformGroup>
+        </TransformGroup>
+        <TransformGroup name="dispenser4" translation="1.082 0 0" nodeId="244">
+          <TransformGroup name="body" lodDistance="0 24 70" lodBlending="false" nodeId="245">
+            <Shape name="dispenser_lod0" shapeId="21" nodeId="246" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
+            <Shape name="dispenser_lod1" shapeId="22" nodeId="247" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+            <Shape name="dispenser_lod2" shapeId="23" nodeId="248" castsShadows="true" receiveShadows="true" materialIds="5,2,8,11,15,7,3,9,6,13,16" />
+          </TransformGroup>
+          <TransformGroup name="fluid_hydraulicOil" lodDistance="0 24 70" lodBlending="false" nodeId="249">
+            <Shape name="fluid_hydraulicOil" shapeId="33" nodeId="250" castsShadows="true" receiveShadows="true" materialIds="22,13,23" />
+            <Shape name="fluid_hydraulicOil_lod1" shapeId="34" nodeId="251" castsShadows="true" receiveShadows="true" materialIds="22,13,23" />
+            <Shape name="fluid_hydraulicOil_lod2" shapeId="35" nodeId="252" castsShadows="true" receiveShadows="true" materialIds="22,13,23" />
+          </TransformGroup>
+        </TransformGroup>
+        <TransformGroup name="dispenser5" translation="2.164 0 0" nodeId="253">
+          <TransformGroup name="body" lodDistance="0 24 70" lodBlending="false" nodeId="254">
+            <Shape name="dispenser_lod0" shapeId="21" nodeId="255" castsShadows="true" receiveShadows="true" materialIds="2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17" />
+            <Shape name="dispenser_lod1" shapeId="22" nodeId="256" castsShadows="true" receiveShadows="true" materialIds="4,5,2,6,8,9,7,11,10,3,12,14,15,16,17,13" />
+            <Shape name="dispenser_lod2" shapeId="23" nodeId="257" castsShadows="true" receiveShadows="true" materialIds="5,2,8,11,15,7,3,9,6,13,16" />
+          </TransformGroup>
+          <TransformGroup name="fluid_gearOil" lodDistance="0 24 70" lodBlending="false" nodeId="258">
+            <Shape name="fluid_gearOil" shapeId="30" nodeId="259" castsShadows="true" receiveShadows="true" materialIds="20,12,21" />
+            <Shape name="fluid_gearOil_lod1" shapeId="31" nodeId="260" castsShadows="true" receiveShadows="true" materialIds="20,12,21" />
+            <Shape name="fluid_gearOil_lod2" shapeId="32" nodeId="261" castsShadows="true" receiveShadows="true" materialIds="20,12,21" />
+          </TransformGroup>
         </TransformGroup>
       </TransformGroup>
     </Shape>

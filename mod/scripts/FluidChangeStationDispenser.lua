@@ -14,7 +14,7 @@
 --  * ADS barrel pallets never pair with a station (James's choice: drums only
 --    come from the trolley). ADS_OilBarrels.getTransferMode is wrapped for that.
 --  * The sign above the drum shows the station's fluid (#fluid in the XML).
---  * Guns on the station (dispensers and sump) reach 3 m further than on the trolley.
+--  * Guns of the dispensers reach 50 m, the sump's gun 3 m further than on the trolley.
 --  * The hose from a dispenser's reel to its gun has the colour of the reel.
 --  * The drum is ADS's own trolley drum (oilDispenserDrum.i3d, loaded from the
 --    ADS mod), so paint and quality label match the drum on the trolley.
@@ -28,6 +28,9 @@ local ADS_MOD = "FS25_AdvancedDamageSystem"
 local MOD_NAME = g_currentModName
 local MOD_DIR = g_currentModDirectory
 local SPEC = "spec_" .. MOD_NAME .. ".fluidChangeStationDispenser"
+
+source(MOD_DIR .. "scripts/StationHose.lua")
+
 local ADS_DISPENSER_SPEC = "spec_" .. ADS_MOD .. ".adsOilDispenser"
 
 local LOAD_RANGE = 3.0          -- station root -> trolley root (horizontal), metres
@@ -387,27 +390,40 @@ end
 -- ==========================================================
 --              LONGER GUN HOSES ON THE STATION
 -- ==========================================================
--- The ADS oil gun XML sets <tethered actionRange="6" range="8"/>. Guns hanging
--- on the station's dispensers or sump get HOSE_EXTRA metres more. FS25's
--- HandToolTethered keeps these as spec.actionRange / spec.maximumRange.
-local HOSE_EXTRA = 3.0
+-- The ADS oil gun XML sets <tethered actionRange="6" range="8"/>: the warning
+-- starts at the first, the gun goes back to its holder at the second. Guns of
+-- the dispensers reach DISPENSER_RANGE metres, the sump's gun gets
+-- SUMP_HOSE_EXTRA metres more. FS25's HandToolTethered keeps both as
+-- spec.actionRange / spec.maximumRange. StationHose.lua draws the long hose.
+local DISPENSER_RANGE = 50.0
+local DISPENSER_WARNING = 3.0       -- m before the end
+local SUMP_HOSE_EXTRA = 3.0
 local SUMP_SPEC = "spec_" .. MOD_NAME .. ".fluidChangeStationSump"
 
-local function isStationHolder(handTool)
+--- "dispenser", "sump" or nil for guns of other vehicles
+local function getStationKind(handTool)
     local tethered = handTool ~= nil and handTool.spec_tethered or nil
     local holder = tethered ~= nil and tethered.attachedHolder or nil
     local parent = holder ~= nil and holder.parent or nil
-    return parent ~= nil and type(parent) == "table" and (parent[SPEC] ~= nil or parent[SUMP_SPEC] ~= nil)
+    if type(parent) ~= "table" then return nil end
+    return parent[SPEC] ~= nil and "dispenser" or parent[SUMP_SPEC] ~= nil and "sump" or nil
 end
 
 local function extendHose(handTool)
     local spec = handTool.spec_tethered
-    if spec == nil or spec.fcsHoseExtended or not isStationHolder(handTool) then
+    if spec == nil or spec.fcsHoseExtended or spec.actionRange == nil or spec.maximumRange == nil then
         return
     end
+    local kind = getStationKind(handTool)
+    if kind == nil then return end
     spec.fcsHoseExtended = true
-    if spec.actionRange ~= nil then spec.actionRange = spec.actionRange + HOSE_EXTRA end
-    if spec.maximumRange ~= nil then spec.maximumRange = spec.maximumRange + HOSE_EXTRA end
+    if kind == "dispenser" then
+        spec.actionRange = math.max(spec.actionRange, DISPENSER_RANGE - DISPENSER_WARNING)
+        spec.maximumRange = math.max(spec.maximumRange, DISPENSER_RANGE)
+    else
+        spec.actionRange = spec.actionRange + SUMP_HOSE_EXTRA
+        spec.maximumRange = spec.maximumRange + SUMP_HOSE_EXTRA
+    end
 end
 
 if HandToolTethered ~= nil and HandToolTethered.onPreUpdate ~= nil then
@@ -501,6 +517,7 @@ local function installHoseHook()
             local color = x ~= nil and getReelColor(x, y, z) or nil
             if color ~= nil then
                 tintHose(cable, color)
+                StationHose.add(cable, color)
             end
         end
         return cable
@@ -509,7 +526,16 @@ local function installHoseHook()
     local origDelete = cables.deleteCable
     cables.deleteCable = function(cable, ...)
         origDelete(cable, ...)
+        StationHose.remove(cable)
         releaseHoseMaterial(cable)
+    end
+
+    if cables.update ~= nil then
+        local origUpdate = cables.update
+        cables.update = function(dt, ...)
+            origUpdate(dt, ...)
+            StationHose.update(dt)
+        end
     end
 end
 

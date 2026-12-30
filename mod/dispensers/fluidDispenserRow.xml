@@ -5,9 +5,9 @@
      scripts/PlaceableFluidChangeStation.lua and locked in place (kinematic, no reset, no pick-up). -->
 <placeable type="fluidChangeStation">
     <storeData>
-        <name>Fluid Dispensing Station (Multi-Fluid)</name>
+        <name>$l10n_fcs_row_name</name>
         <functions>
-            <function>Fixed dispensers in one row, each with its own ADS oil gun. Bring 200 l drums over on an ADS oil dispenser trolley.</function>
+            <function>$l10n_fcs_row_function</function>
         </functions>
         <image>store/store_fluidDispenserRow.dds</image>
         <price>20000</price>
@@ -107,7 +107,7 @@
 
     <!-- Installed from a pallet (scripts/StationDelivery.lua): only the solid parts have to be free.
          pallet: what it is packed in when it is reset to the shop (scripts/StationInventory.lua). -->
-    <stationDelivery pallet="pallets/dispenserRowPallet.xml" config="dispenserSet">
+    <stationDelivery pallet="pallets/dispenserRowPallet.xml" config="dispenserSet" wrenchPoint="0 1.3 0.6">
         <box min="-1.58 0 -0.41" max="1.58 1.9 0.41" options="motorUttoCoolant"/>
         <box min="-2.12 0 -0.41" max="2.12 1.9 0.41" options="motorUttoCoolantHydraulic"/>
         <box min="-2.66 0 -0.41" max="2.66 1.9 0.41" options="motorUttoCoolantHydraulicGear"/>
