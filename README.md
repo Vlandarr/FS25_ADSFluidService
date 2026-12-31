@@ -18,13 +18,13 @@ Stations on pallets, in the shop with the ADS vehicle maintenance items (needs A
 | Item | Price | What it is |
 |---|---|---|
 | Fluid Drain Station (Pallet) | 40,000 | The drain station, ramps on both sides, left or right |
-| Fluid Drain Station with Platform (Pallet) | 70,000 | The drain station with a back platform for dispensers (dispensers not included) |
+| Fluid Drain Station with Platform (Pallet) | 70,000 / 85,000 / 90,000 / 95,000 | The drain station with a back platform, without dispensers or with three, four or five on top of the same pallet |
 | Fluid Drain Pit (Pallet) | 40,000 | The drain pit, dug into the ground or into the floor of a building |
 | Fluid Dispenser (Pallet) | 5,000 | One dispenser, fluid of your choice |
 | Fluid Dispensers (Pallet) | 15,000 / 20,000 / 25,000 | Three, four or five dispensers, for the floor or the platform of a drain station |
 
 - Take a pallet to the spot with forks and install it on foot, outside or inside a building. Comma and semicolon turn the station, the apostrophe key switches the 15 degree steps. With the newest ADS 0.13.6.0, hold the impact wrench to see the Install marker. With older ADS versions, keep your hands empty.
-- With the newest ADS 0.13.6.0, hold the impact wrench at an installed station to take it down and pack it onto its pallet again.
+- With the newest ADS 0.13.6.0, hold the impact wrench at an installed station to take it down and pack it onto its pallet again. At the sump unit, a row of dispensers on the platform comes along on the same pallet. At the dispensers, only they come off.
 - Dispensers pack separately from the platform they stand on, also those of the Fluid Service Station: use the impact wrench in front of the dispensers, or their own line in the ADS Inventory. The pan, platform and waste stay, so a row can be swapped for a larger one.
 - Sell the pallets and the installed stations, or reset them to the shop, in the ADS menu under Inventory, Tools & Equipment.
 - The pans catch oil and coolant drained with ADS. Empty the sump into an ADS waste drum with the oil gun on the sump unit.
@@ -36,7 +36,7 @@ Stations on pallets, in the shop with the ADS vehicle maintenance items (needs A
 
 - `mod/` - the mod as it goes into `FS25_ADSFluidService.zip` (modDesc, XMLs, Lua, i3d, store images).
 - `blender/` - source .blend files for the pan variants, sumps and dispenser; `blender/pallets/` holds the pallets.
-- `blender_scripts/` - Blender helper and build scripts (GIANTS I3D Exporter 10.0.2). `add_lods.py` adds the LOD1 and LOD2 meshes to the .blends, `fcs_export.py` exports a .blend without opening the user interface, and `patch_lods.py` finishes the station, sump and dispenser i3ds (LOD groups at 24 and 70 m, paint slot, pit concrete, meter digits). `add_sump_reel.py` put the hose reel and the power supply on the sumps. `add_gear_oil_dispenser.py` made the gear oil variant in the dispenser .blend. After exporting the dispenser, check that the `shapeId` in `mod/dispensers/hoseMaterial.i3d` is still the one of `hoseWindings_*`. The pallets are made by `make_dispenser_pallet.py` and `make_station_pallets.py`; run `patch_pallet_i3d.py` after exporting them. `render_store_images.py` and `make_store_dds.py` make the shop images.
+- `blender_scripts/` - Blender helper and build scripts (GIANTS I3D Exporter 10.0.2). `add_lods.py` adds the LOD1 and LOD2 meshes to the .blends, `fcs_export.py` exports a .blend without opening the user interface, and `patch_lods.py` finishes the station, sump and dispenser i3ds (LOD groups at 24 and 70 m, paint slot, pit concrete, meter digits). `add_sump_reel.py` put the hose reel and the power supply on the sumps. `add_gear_oil_dispenser.py` made the gear oil variant in the dispenser .blend. After exporting the dispenser, check that the `shapeId` in `mod/dispensers/hoseMaterial.i3d` is still the one of `hoseWindings_*`. The pallets are made by `make_dispenser_pallet.py` and `make_station_pallets.py` (`platform_stack.py` says how the dispensers lie on the platform pallet); run `patch_pallet_i3d.py` after exporting them. `render_store_images.py` and `make_store_dds.py` make the shop images.
 
 ## Install
 

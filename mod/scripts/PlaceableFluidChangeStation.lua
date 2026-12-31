@@ -149,11 +149,12 @@ function PlaceableFluidChangeStation.registerXMLPaths(schema, basePath)
     schema:register(XMLValueType.VECTOR_TRANS, basePath .. ".stationDelivery#wrenchPoint", "Marker for taking the station down with the impact wrench")
     schema:register(XMLValueType.STRING, basePath .. ".stationDelivery#config", "Placeable configuration whose chosen saveId is the pallet's option, and that .box#options refers to")
     schema:register(XMLValueType.STRING, basePath .. ".stationDelivery.box(?)#options", "Only there with these options (saveIds of #config)")
-    schema:register(XMLValueType.STRING, basePath .. ".stationDelivery.extraPallet(?)#filename", "Another pallet XML the station needs when it is packed")
-    schema:register(XMLValueType.STRING, basePath .. ".stationDelivery.extraPallet(?)#option", "Design option (saveId) of that pallet")
-    schema:register(XMLValueType.STRING, basePath .. ".stationDelivery.extraPallet(?)#remainder", "Placeable XML the station becomes when only this pallet's part is taken off")
-    schema:register(XMLValueType.STRING, basePath .. ".stationDelivery.extraPallet(?)#placeable", "Placeable XML with name, image and price of that part")
-    schema:register(XMLValueType.VECTOR_TRANS, basePath .. ".stationDelivery.extraPallet(?)#wrenchPoint", "Marker for taking only that part off with the impact wrench")
+    schema:register(XMLValueType.STRING, basePath .. ".stationDelivery.dispensers#pallet", "Pallet XML the station's dispensers come on when they are taken off alone")
+    schema:register(XMLValueType.STRING, basePath .. ".stationDelivery.dispensers#palletOption", "Option (saveId) of the dispensers, on that pallet and on the one of the whole station")
+    schema:register(XMLValueType.STRING, basePath .. ".stationDelivery.dispensers#remainder", "Placeable XML the station becomes without them")
+    schema:register(XMLValueType.STRING, basePath .. ".stationDelivery.dispensers#placeable", "Placeable XML with their name, image and price")
+    schema:register(XMLValueType.VECTOR_TRANS, basePath .. ".stationDelivery.dispensers#wrenchPoint", "Marker for taking only them off with the impact wrench")
+    schema:register(XMLValueType.STRING, basePath .. ".stationDelivery.platform#dispensers", "Placeable XML of the row that is packed with the station when it stands on the platform")
     schema:register(XMLValueType.VECTOR_TRANS, basePath .. ".stationDelivery.platform#translation", "Where a dispenser row snaps to")
     schema:register(XMLValueType.VECTOR_TRANS, basePath .. ".stationDelivery.platform#min", "Deck, lowest corner")
     schema:register(XMLValueType.VECTOR_TRANS, basePath .. ".stationDelivery.platform#max", "Deck, highest corner")
@@ -231,21 +232,16 @@ function PlaceableFluidChangeStation:onLoad(savegame)
         and ConfigurationUtil.getConfigItemByConfigId(self.configFileName, configName, self.configurations[configName]) or nil
     local option = configItem ~= nil and configItem.saveId or nil
     self.fcsPalletOption = option or xmlFile:getValue("placeable.stationDelivery#palletOption")
-    self.fcsExtraPallets = {}
-    xmlFile:iterate("placeable.stationDelivery.extraPallet", function(_, key)
-        local remainder, placeable = xmlFile:getValue(key .. "#remainder"), xmlFile:getValue(key .. "#placeable")
-        local extra = {
-            filename = Utils.getFilename(xmlFile:getValue(key .. "#filename"), self.baseDirectory),
-            option = xmlFile:getValue(key .. "#option")
+    if xmlFile:hasProperty("placeable.stationDelivery.dispensers") then
+        local key = "placeable.stationDelivery.dispensers"
+        self.fcsPart = {
+            pallet = Utils.getFilename(xmlFile:getValue(key .. "#pallet"), self.baseDirectory),
+            option = xmlFile:getValue(key .. "#palletOption"),
+            remainder = Utils.getFilename(xmlFile:getValue(key .. "#remainder"), self.baseDirectory),
+            placeable = Utils.getFilename(xmlFile:getValue(key .. "#placeable"), self.baseDirectory),
+            wrenchPoint = {xmlFile:getValue(key .. "#wrenchPoint")}
         }
-        table.insert(self.fcsExtraPallets, extra)
-        if remainder ~= nil and placeable ~= nil then
-            extra.remainder = Utils.getFilename(remainder, self.baseDirectory)
-            extra.placeable = Utils.getFilename(placeable, self.baseDirectory)
-            extra.wrenchPoint = {xmlFile:getValue(key .. "#wrenchPoint")}
-            self.fcsPart = extra
-        end
-    end)
+    end
     self.fcsDeliveryBoxes = {}
     xmlFile:iterate("placeable.stationDelivery.box", function(_, key)
         local options = xmlFile:getValue(key .. "#options")
@@ -257,7 +253,9 @@ function PlaceableFluidChangeStation:onLoad(savegame)
         end
     end)
     if xmlFile:hasProperty("placeable.stationDelivery.platform") then
+        local dispensers = xmlFile:getValue("placeable.stationDelivery.platform#dispensers")
         self.fcsPlatform = {
+            dispensers = dispensers ~= nil and Utils.getFilename(dispensers, self.baseDirectory) or nil,
             translation = {xmlFile:getValue("placeable.stationDelivery.platform#translation", "0 0 0")},
             min = {xmlFile:getValue("placeable.stationDelivery.platform#min", "0 0 0")},
             max = {xmlFile:getValue("placeable.stationDelivery.platform#max", "0 0 0")}
@@ -439,25 +437,45 @@ function PlaceableFluidChangeStation.getPlatformPose(station)
     return x, y, z, MathUtil.getYRotationFromDirection(dx, dz)
 end
 
---- Dispensers standing on the platform, or nil.
+--- Dispensers standing on the platform, or nil. And whether they are the row that is packed with the station.
 function PlaceableFluidChangeStation.getStationOnPlatform(station)
     if station.fcsPlatform == nil then
         return nil
     end
+    local found
     for _, other in ipairs(g_currentMission.placeableSystem.placeables) do
         if other ~= station and other[SPEC] ~= nil and not other.isDeleted and not other.isDeleting and not other.markedForDeletion then
             local x, y, z = getWorldTranslation(other.rootNode)
             if PlaceableFluidChangeStation.getIsOnPlatform(station, x, y, z) then
-                return other
+                if found ~= nil then
+                    return found, false     -- more than the one row
+                end
+                found = other
             end
         end
     end
-    return nil
+    local row = station.fcsPlatform.dispensers
+    return found, found ~= nil and row ~= nil and found.configFileName:lower() == row:lower()
+        and found:getOwnerFarmId() == station:getOwnerFarmId()
+end
+
+--- The row that goes on the same pallet when this station is packed, or nil.
+function PlaceableFluidChangeStation.getDispensersToPack(station)
+    local dispensers, isRow = PlaceableFluidChangeStation.getStationOnPlatform(station)
+    return isRow and dispensers or nil
+end
+
+--- canBeSold for a station that takes the dispensers on its platform along.
+function PlaceableFluidChangeStation.getCanBePacked(station)
+    station.fcsTakesDispensers = PlaceableFluidChangeStation.getDispensersToPack(station) ~= nil
+    local canBeSold, text = station:canBeSold()
+    station.fcsTakesDispensers = nil
+    return canBeSold, text
 end
 
 --- Selling a platform would leave the dispensers on it in the air.
 function PlaceableFluidChangeStation:canBeSold(superFunc)
-    if PlaceableFluidChangeStation.getStationOnPlatform(self) ~= nil then
+    if not self.fcsTakesDispensers and PlaceableFluidChangeStation.getStationOnPlatform(self) ~= nil then
         return false, g_i18n:getText("fcs_platform_inUse")
     end
     return superFunc(self)

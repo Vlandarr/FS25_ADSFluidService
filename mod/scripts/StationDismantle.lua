@@ -6,8 +6,8 @@
 --
 --  XML (placeable): placeable.stationDelivery
 --    #wrenchPoint    where the marker is, local to the root. Only then it is offered.
---    .extraPallet(?)#wrenchPoint
---                    marker for only this part (the dispensers of the Fluid Service Station).
+--    .dispensers#wrenchPoint
+--                    marker for only the dispensers (of the Fluid Service Station).
 --                    ADS has one marker per station: it is the one nearest to the player.
 --
 --  * ADS keeps everything the wrench can take down in ADS_WallMount.instances.
@@ -19,7 +19,7 @@
 --  * A pallet needs room: flat floor and nothing in the way, in sight of the
 --    player. The nearest such place is taken. Without one the station stays.
 --  * What keeps a station from being reset in the Inventory (waste in the pan,
---    a gun that is out, dispensers on the platform) also applies here.
+--    a gun that is out) also applies here. Dispensers on the platform come along.
 -- ==========================================================
 
 StationDismantle = {}
@@ -50,7 +50,7 @@ local function isLive(object)
 end
 
 -- ----------------------------------------------------------
---  Room for the pallets
+--  Room for the pallet
 -- ----------------------------------------------------------
 local function getHasAncestor(node, ancestor)
     while node ~= nil and node ~= 0 do
@@ -136,8 +136,8 @@ local function getIsInSight(x, y, z, px, feet, pz)
     return not probe.isBlocked
 end
 
---- Nearest free places for pallets of these sizes ({width, length, height}), or nil if one has none.
-function StationDismantle.findPlaces(station, player, sizes)
+--- Nearest free place for a pallet of this size (width, length, height), or nil.
+function StationDismantle.findPlace(station, player, size)
     local px, feet, pz = getWorldTranslation(player.rootNode)
     local dirX, _, dirZ = localDirectionToWorld(station.rootNode, 0, 0, 1)
     local stationYaw = MathUtil.getYRotationFromDirection(dirX, dirZ)
@@ -158,35 +158,18 @@ function StationDismantle.findPlaces(station, player, sizes)
     end)
 
     probe.root = station.rootNode
-    local places = {}
-    for _, size in ipairs(sizes) do
-        local halfX, halfZ = size.width * 0.5 + MARGIN, size.length * 0.5 + MARGIN
-        local radius = math.sqrt(halfX * halfX + halfZ * halfZ)
-        local place
-        for _, spot in ipairs(spots) do
-            local isApart = spot.distance >= math.min(halfX, halfZ) + PLAYER_ROOM
-            for _, other in ipairs(places) do
-                isApart = isApart and MathUtil.vector2Length(spot.x - other.x, spot.z - other.z) >= radius + other.radius
-            end
-            for turn = 0, isApart and 1 or -1 do
-                local yaw = stationYaw + turn * math.pi * 0.5
-                local y = getFloor(spot.x, spot.z, yaw, halfX, halfZ, feet)
-                if y ~= nil and getIsFree(spot.x, y, spot.z, yaw, halfX, halfZ, size.height)
-                    and getIsInSight(spot.x, y, spot.z, px, feet, pz) then
-                    place = {x = spot.x, y = y + 0.03, z = spot.z, yaw = yaw, radius = radius}
-                    break
-                end
-            end
-            if place ~= nil then
-                break
+    local halfX, halfZ = size.width * 0.5 + MARGIN, size.length * 0.5 + MARGIN
+    for _, spot in ipairs(spots) do
+        for turn = 0, spot.distance >= math.min(halfX, halfZ) + PLAYER_ROOM and 1 or -1 do
+            local yaw = stationYaw + turn * math.pi * 0.5
+            local y = getFloor(spot.x, spot.z, yaw, halfX, halfZ, feet)
+            if y ~= nil and getIsFree(spot.x, y, spot.z, yaw, halfX, halfZ, size.height)
+                and getIsInSight(spot.x, y, spot.z, px, feet, pz) then
+                return {x = spot.x, y = y + 0.03, z = spot.z, yaw = yaw}
             end
         end
-        if place == nil then
-            return nil
-        end
-        table.insert(places, place)
     end
-    return places
+    return nil
 end
 
 -- ----------------------------------------------------------
@@ -280,11 +263,11 @@ local function finishServer(job)
     if text ~= nil then
         return fail(text)
     end
-    local hasPlaces = true
-    local isStarted = StationInventory.packStationServer(job.station, function(sizes)
-        local places = StationDismantle.findPlaces(job.station, job.player, sizes)
-        hasPlaces = places ~= nil
-        return places
+    local hasPlace = true
+    local isStarted = StationInventory.packStationServer(job.station, function(size)
+        local place = StationDismantle.findPlace(job.station, job.player, size)
+        hasPlace = place ~= nil
+        return place
     end, function(isPacked)
         if isPacked then
             notify(job, status.DONE)
@@ -293,7 +276,7 @@ local function finishServer(job)
         end
     end, job.part)
     if not isStarted then
-        fail(not hasPlaces and g_i18n:getText("fcs_dismantle_noRoom") or nil)
+        fail(not hasPlace and g_i18n:getText("fcs_dismantle_noRoom") or nil)
     end
 end
 

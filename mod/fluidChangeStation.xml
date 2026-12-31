@@ -86,12 +86,12 @@
     </fluidChangeStationVehicles>
 
     <!-- Not installed from a pallet itself. When it is reset to the shop (scripts/StationInventory.lua) it is
-         packed on two: the drain station with platform and the row of the same four dispensers.
+         packed on the pallet of the drain station with platform, with the row of the same four dispensers on top.
          The dispensers can also be taken off alone (wrenchPoint in front of them): the station then becomes
          the drain station with platform (remainder), and another row fits on it. -->
     <stationDelivery pallet="pallets/drainPlatformPallet.xml" config="rampPlacement" wrenchPoint="3.7 1.35 2.9">
-        <extraPallet filename="pallets/dispenserRowPallet.xml" option="motorUttoCoolantHydraulic"
-                     placeable="dispensers/fluidDispenserRowPlatform.xml" wrenchPoint="0 1.8 -2.9" remainder="fluidDrainStationPlatform.xml"/>
+        <dispensers pallet="pallets/dispenserRowPallet.xml" palletOption="motorUttoCoolantHydraulic"
+                    placeable="dispensers/fluidDispenserRowPlatform.xml" wrenchPoint="0 1.8 -2.9" remainder="fluidDrainStationPlatform.xml"/>
     </stationDelivery>
 
     <!-- Exporter writes children in alphabetical order. Re-check in Giants Editor after export. -->

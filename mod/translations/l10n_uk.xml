@@ -8,6 +8,7 @@
         <text name="fcs_ramps_leftOnly" text="Лише ліворуч"/>
         <text name="fcs_ramps_rightOnly" text="Лише праворуч"/>
         <text name="fcs_config_dispenserSet" text="Роздавачі"/>
+        <text name="fcs_dispensers_none" text="Немає"/>
         <text name="fcs_dispensers_3" text="Моторна олива-UTTO-Антифриз"/>
         <text name="fcs_dispensers_4" text="Моторна олива-UTTO-Антифриз-Гідравлічна олива"/>
         <text name="fcs_dispensers_5" text="Моторна олива-UTTO-Антифриз-Гідравлічна олива-Редукторна олива"/>
@@ -28,13 +29,13 @@
         <text name="fcs_dismantle_noRoom" text="Біля станції немає місця для палети. Звільніть місце поблизу."/>
         <text name="fcs_dismantle_notNow" text="Зараз станцію не можна демонтувати."/>
         <text name="fcs_pallet_gunOut" text="Спочатку поверніть роздавальний пістолет на місце."/>
-        <text name="fcs_platform_inUse" text="Спочатку приберіть роздавачі з платформи."/>
+        <text name="fcs_platform_inUse" text="Щоб продати, спочатку приберіть роздавачі з платформи."/>
         <text name="fcs_drainPlatform_name" text="Станція зливу рідин з платформою"/>
         <text name="fcs_drainPlatform_function" text="Задня платформа для роздавачів рідин. Ряд роздавачів із палети стає на неї за місцем."/>
         <text name="fcs_pallet_drain_name" text="Станція зливу рідин (Палета)"/>
         <text name="fcs_pallet_drain_function" text="Проїзний зливний піддон із рампами та насосним блоком на палеті. Доставте його на місце вилами, потім установіть пішки, надворі або в будівлі."/>
         <text name="fcs_pallet_platform_name" text="Станція зливу рідин з платформою (Палета)"/>
-        <text name="fcs_pallet_platform_function" text="Проїзний зливний піддон із задньою платформою для роздавачів на палеті. Роздавачі не входять до комплекту. Доставте його на місце вилами, потім установіть пішки, надворі або в будівлі."/>
+        <text name="fcs_pallet_platform_function" text="Проїзний зливний піддон із задньою платформою для роздавачів на палеті. Без роздавачів або з трьома, чотирма чи п’ятьма роздавачами. Доставте його на місце вилами, потім установіть пішки, надворі або в будівлі."/>
         <text name="fcs_pallet_pit_name" text="Яма для зливу рідин (Палета)"/>
         <text name="fcs_pallet_pit_function" text="Зливна яма на рівні землі на палеті. Доставте її на місце вилами, потім установіть пішки. Вона заглиблюється в ґрунт або відкриває підлогу будівлі."/>
         <text name="fcs_pallet_row_name" text="Роздавачі рідин (Палета)"/>

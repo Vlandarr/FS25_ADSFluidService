@@ -36,7 +36,7 @@ MODELS = {
     "dispensers/fluidChangeStationDispenser": ("body", ("pumpBox",), ("hoseWindings_",)),
     "pallets/dispenserPallet": ("pallet", ("visual", "fluid_"), ()),
     "pallets/drainStationPallet": ("pallet", ("visual",), ()),
-    "pallets/drainPlatformPallet": ("pallet", ("visual",), ()),
+    "pallets/drainPlatformPallet": ("pallet", ("visual", "kit", "rack", "dispenser", "fluid_"), ()),
     "pallets/drainPitPallet": ("pallet", ("visual",), ()),
     "pallets/dispenserRowPallet": ("pallet", ("pack3", "pack4", "pack5", "dispenser", "fluid_"), ()),
 }

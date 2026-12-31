@@ -8,6 +8,7 @@
         <text name="fcs_ramps_leftOnly" text="Gauche uniquement"/>
         <text name="fcs_ramps_rightOnly" text="Droite uniquement"/>
         <text name="fcs_config_dispenserSet" text="Distributeurs"/>
+        <text name="fcs_dispensers_none" text="Aucun"/>
         <text name="fcs_dispensers_3" text="Huile moteur-UTTO-Liquide de refroidissement"/>
         <text name="fcs_dispensers_4" text="Huile moteur-UTTO-Liquide de refroidissement-Huile hydraulique"/>
         <text name="fcs_dispensers_5" text="Huile moteur-UTTO-Liquide de refroidissement-Huile hydraulique-Huile des engrenages"/>
@@ -28,13 +29,13 @@
         <text name="fcs_dismantle_noRoom" text="Pas de place pour la palette près de la station. Libérez un emplacement à proximité."/>
         <text name="fcs_dismantle_notNow" text="La station ne peut pas être retirée pour le moment."/>
         <text name="fcs_pallet_gunOut" text="Raccrochez d’abord le pistolet distributeur."/>
-        <text name="fcs_platform_inUse" text="Retirez d’abord les distributeurs de la plateforme."/>
+        <text name="fcs_platform_inUse" text="Pour la vendre, retirez d’abord les distributeurs de la plateforme."/>
         <text name="fcs_drainPlatform_name" text="Station de vidange avec plateforme"/>
         <text name="fcs_drainPlatform_function" text="Plateforme arrière pour distributeurs de fluides. Une rangée de distributeurs livrée sur palette s’y aligne."/>
         <text name="fcs_pallet_drain_name" text="Station de vidange (Palette)"/>
         <text name="fcs_pallet_drain_function" text="Bac de vidange carrossable avec rampes et unité de pompage, sur palette. Amenez-le sur place avec des fourches, puis installez-le à pied, à l’extérieur ou dans un bâtiment."/>
         <text name="fcs_pallet_platform_name" text="Station de vidange avec plateforme (Palette)"/>
-        <text name="fcs_pallet_platform_function" text="Bac de vidange carrossable avec plateforme arrière pour distributeurs, sur palette. Les distributeurs ne sont pas inclus. Amenez-le sur place avec des fourches, puis installez-le à pied, à l’extérieur ou dans un bâtiment."/>
+        <text name="fcs_pallet_platform_function" text="Bac de vidange carrossable avec plateforme arrière pour distributeurs, sur palette. Sans distributeur, ou avec trois, quatre ou cinq distributeurs. Amenez-le sur place avec des fourches, puis installez-le à pied, à l’extérieur ou dans un bâtiment."/>
         <text name="fcs_pallet_pit_name" text="Fosse de vidange (Palette)"/>
         <text name="fcs_pallet_pit_function" text="Fosse de vidange au niveau du sol, sur palette. Amenez-la sur place avec des fourches, puis installez-la à pied. Elle est enterrée dans le sol ou ouvre le plancher d’un bâtiment."/>
         <text name="fcs_pallet_row_name" text="Distributeurs de fluides (Palette)"/>

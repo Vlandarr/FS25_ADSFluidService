@@ -8,6 +8,7 @@
         <text name="fcs_ramps_leftOnly" text="Csak bal"/>
         <text name="fcs_ramps_rightOnly" text="Csak jobb"/>
         <text name="fcs_config_dispenserSet" text="Adagolók"/>
+        <text name="fcs_dispensers_none" text="Nincs"/>
         <text name="fcs_dispensers_3" text="Motorolaj-UTTO-Hűtőfolyadék"/>
         <text name="fcs_dispensers_4" text="Motorolaj-UTTO-Hűtőfolyadék-Hidraulikaolaj"/>
         <text name="fcs_dispensers_5" text="Motorolaj-UTTO-Hűtőfolyadék-Hidraulikaolaj-Hajtóműolaj"/>
@@ -28,13 +29,13 @@
         <text name="fcs_dismantle_noRoom" text="Nincs hely a raklapnak az állomás közelében. Szabadíts fel helyet a közelben."/>
         <text name="fcs_dismantle_notNow" text="Az állomás most nem távolítható el."/>
         <text name="fcs_pallet_gunOut" text="Először tedd vissza az adagolópisztolyt."/>
-        <text name="fcs_platform_inUse" text="Először távolítsd el az adagolókat a platformról."/>
+        <text name="fcs_platform_inUse" text="Az eladáshoz először távolítsd el az adagolókat a platformról."/>
         <text name="fcs_drainPlatform_name" text="Folyadékleeresztő állomás platformmal"/>
         <text name="fcs_drainPlatform_function" text="Hátsó platform folyadékadagolókhoz. A raklapról telepített adagolósor hozzáigazodik."/>
         <text name="fcs_pallet_drain_name" text="Folyadékleeresztő állomás (Raklap)"/>
         <text name="fcs_pallet_drain_function" text="Áthajtható leeresztő tálca rámpákkal és szivattyúegységgel, raklapon. Vidd a helyére villával, majd gyalogosan szereld fel, a szabadban vagy épületben."/>
         <text name="fcs_pallet_platform_name" text="Folyadékleeresztő állomás platformmal (Raklap)"/>
-        <text name="fcs_pallet_platform_function" text="Áthajtható leeresztő tálca adagolóknak való hátsó platformmal, raklapon. Az adagolók nem tartozékok. Vidd a helyére villával, majd gyalogosan szereld fel, a szabadban vagy épületben."/>
+        <text name="fcs_pallet_platform_function" text="Áthajtható leeresztő tálca adagolóknak való hátsó platformmal, raklapon. Adagolók nélkül, vagy három, négy, illetve öt adagolóval. Vidd a helyére villával, majd gyalogosan szereld fel, a szabadban vagy épületben."/>
         <text name="fcs_pallet_pit_name" text="Folyadékleeresztő akna (Raklap)"/>
         <text name="fcs_pallet_pit_function" text="Talajszinti leeresztő akna raklapon. Vidd a helyére villával, majd gyalogosan szereld be. A talajba süllyed, vagy megnyitja egy épület padlóját."/>
         <text name="fcs_pallet_row_name" text="Folyadékadagolók (Raklap)"/>

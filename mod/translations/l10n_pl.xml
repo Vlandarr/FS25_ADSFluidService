@@ -8,6 +8,7 @@
         <text name="fcs_ramps_leftOnly" text="Tylko lewa"/>
         <text name="fcs_ramps_rightOnly" text="Tylko prawa"/>
         <text name="fcs_config_dispenserSet" text="Dystrybutory"/>
+        <text name="fcs_dispensers_none" text="Brak"/>
         <text name="fcs_dispensers_3" text="Olej silnikowy-UTTO-Płyn chłodniczy"/>
         <text name="fcs_dispensers_4" text="Olej silnikowy-UTTO-Płyn chłodniczy-Olej hydrauliczny"/>
         <text name="fcs_dispensers_5" text="Olej silnikowy-UTTO-Płyn chłodniczy-Olej hydrauliczny-Olej przekładniowy"/>
@@ -28,13 +29,13 @@
         <text name="fcs_dismantle_noRoom" text="Brak miejsca na paletę w pobliżu stacji. Zrób miejsce w pobliżu."/>
         <text name="fcs_dismantle_notNow" text="Stacji nie można teraz usunąć."/>
         <text name="fcs_pallet_gunOut" text="Najpierw odwieś pistolet dystrybucyjny."/>
-        <text name="fcs_platform_inUse" text="Najpierw usuń dystrybutory z platformy."/>
+        <text name="fcs_platform_inUse" text="Aby ją sprzedać, najpierw usuń dystrybutory z platformy."/>
         <text name="fcs_drainPlatform_name" text="Stacja spustowa płynów z platformą"/>
         <text name="fcs_drainPlatform_function" text="Tylna platforma na dystrybutory płynów. Rząd dystrybutorów z palety dopasowuje się do niej."/>
         <text name="fcs_pallet_drain_name" text="Stacja spustowa płynów (Paleta)"/>
         <text name="fcs_pallet_drain_function" text="Najazdowa wanna spustowa z rampami i zespołem pompującym na palecie. Przewieź ją na miejsce na widłach, a potem zamontuj pieszo, na zewnątrz lub w budynku."/>
         <text name="fcs_pallet_platform_name" text="Stacja spustowa płynów z platformą (Paleta)"/>
-        <text name="fcs_pallet_platform_function" text="Najazdowa wanna spustowa z tylną platformą na dystrybutory na palecie. Dystrybutory nie są dołączone. Przewieź ją na miejsce na widłach, a potem zamontuj pieszo, na zewnątrz lub w budynku."/>
+        <text name="fcs_pallet_platform_function" text="Najazdowa wanna spustowa z tylną platformą na dystrybutory na palecie. Bez dystrybutorów albo z trzema, czterema lub pięcioma. Przewieź ją na miejsce na widłach, a potem zamontuj pieszo, na zewnątrz lub w budynku."/>
         <text name="fcs_pallet_pit_name" text="Kanał spustowy płynów (Paleta)"/>
         <text name="fcs_pallet_pit_function" text="Kanał spustowy na poziomie gruntu na palecie. Przewieź go na miejsce na widłach, a potem zamontuj pieszo. Jest wpuszczany w ziemię albo otwiera podłogę budynku."/>
         <text name="fcs_pallet_row_name" text="Dystrybutory płynów (Paleta)"/>

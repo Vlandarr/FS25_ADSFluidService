@@ -8,6 +8,7 @@
         <text name="fcs_ramps_leftOnly" text="Solo izquierda"/>
         <text name="fcs_ramps_rightOnly" text="Solo derecha"/>
         <text name="fcs_config_dispenserSet" text="Dispensadores"/>
+        <text name="fcs_dispensers_none" text="Ninguno"/>
         <text name="fcs_dispensers_3" text="Aceite del motor-UTTO-Refrigerante"/>
         <text name="fcs_dispensers_4" text="Aceite del motor-UTTO-Refrigerante-Aceite hidráulico"/>
         <text name="fcs_dispensers_5" text="Aceite del motor-UTTO-Refrigerante-Aceite hidráulico-Aceite de engranajes"/>
@@ -28,13 +29,13 @@
         <text name="fcs_dismantle_noRoom" text="No hay sitio para el palé cerca de la estación. Despeja un espacio cercano."/>
         <text name="fcs_dismantle_notNow" text="La estación no se puede retirar ahora."/>
         <text name="fcs_pallet_gunOut" text="Primero vuelve a colgar la pistola de suministro."/>
-        <text name="fcs_platform_inUse" text="Primero retira los dispensadores de la plataforma."/>
+        <text name="fcs_platform_inUse" text="Para venderla, primero retira los dispensadores de la plataforma."/>
         <text name="fcs_drainPlatform_name" text="Estación de drenaje de fluidos con plataforma"/>
         <text name="fcs_drainPlatform_function" text="Plataforma trasera para dispensadores de fluidos. Una fila de dispensadores de un palé encaja en ella."/>
         <text name="fcs_pallet_drain_name" text="Estación de drenaje de fluidos (Palé)"/>
         <text name="fcs_pallet_drain_function" text="Bandeja de drenaje transitable con rampas y unidad de bombeo en un palé. Llévala al lugar con horquillas e instálala a pie, al aire libre o dentro de un edificio."/>
         <text name="fcs_pallet_platform_name" text="Estación de drenaje de fluidos con plataforma (Palé)"/>
-        <text name="fcs_pallet_platform_function" text="Bandeja de drenaje transitable con plataforma trasera para dispensadores en un palé. Los dispensadores no están incluidos. Llévala al lugar con horquillas e instálala a pie, al aire libre o dentro de un edificio."/>
+        <text name="fcs_pallet_platform_function" text="Bandeja de drenaje transitable con plataforma trasera para dispensadores en un palé. Sin dispensadores, o con tres, cuatro o cinco. Llévala al lugar con horquillas e instálala a pie, al aire libre o dentro de un edificio."/>
         <text name="fcs_pallet_pit_name" text="Foso de drenaje de fluidos (Palé)"/>
         <text name="fcs_pallet_pit_function" text="Foso de drenaje a ras de suelo en un palé. Llévalo al lugar con horquillas e instálalo a pie. Se entierra en el terreno o abre el suelo de un edificio."/>
         <text name="fcs_pallet_row_name" text="Dispensadores de fluidos (Palé)"/>

@@ -8,6 +8,7 @@
         <text name="fcs_ramps_leftOnly" text="Solo sinistra"/>
         <text name="fcs_ramps_rightOnly" text="Solo destra"/>
         <text name="fcs_config_dispenserSet" text="Distributori"/>
+        <text name="fcs_dispensers_none" text="Nessuno"/>
         <text name="fcs_dispensers_3" text="Olio motore-UTTO-Liquido refrigerante"/>
         <text name="fcs_dispensers_4" text="Olio motore-UTTO-Liquido refrigerante-Olio idraulico"/>
         <text name="fcs_dispensers_5" text="Olio motore-UTTO-Liquido refrigerante-Olio idraulico-Olio dei riduttori"/>
@@ -28,13 +29,13 @@
         <text name="fcs_dismantle_noRoom" text="Nessuno spazio per il pallet vicino alla stazione. Libera un posto nelle vicinanze."/>
         <text name="fcs_dismantle_notNow" text="La stazione non può essere rimossa adesso."/>
         <text name="fcs_pallet_gunOut" text="Prima riaggancia la pistola distributrice."/>
-        <text name="fcs_platform_inUse" text="Prima rimuovi i distributori dalla piattaforma."/>
+        <text name="fcs_platform_inUse" text="Per venderla, prima rimuovi i distributori dalla piattaforma."/>
         <text name="fcs_drainPlatform_name" text="Stazione di scarico fluidi con piattaforma"/>
         <text name="fcs_drainPlatform_function" text="Piattaforma posteriore per distributori di fluidi. Una fila di distributori da un pallet vi si aggancia."/>
         <text name="fcs_pallet_drain_name" text="Stazione di scarico fluidi (Pallet)"/>
         <text name="fcs_pallet_drain_function" text="Vasca di scarico carrabile con rampe e unità di pompaggio su pallet. Portala sul posto con le forche e installala a piedi, all’aperto o in un edificio."/>
         <text name="fcs_pallet_platform_name" text="Stazione di scarico fluidi con piattaforma (Pallet)"/>
-        <text name="fcs_pallet_platform_function" text="Vasca di scarico carrabile con piattaforma posteriore per distributori su pallet. I distributori non sono inclusi. Portala sul posto con le forche e installala a piedi, all’aperto o in un edificio."/>
+        <text name="fcs_pallet_platform_function" text="Vasca di scarico carrabile con piattaforma posteriore per distributori su pallet. Senza distributori, oppure con tre, quattro o cinque. Portala sul posto con le forche e installala a piedi, all’aperto o in un edificio."/>
         <text name="fcs_pallet_pit_name" text="Fossa di scarico fluidi (Pallet)"/>
         <text name="fcs_pallet_pit_function" text="Fossa di scarico a livello del suolo su pallet. Portala sul posto con le forche e installala a piedi. Viene interrata nel terreno o apre il pavimento di un edificio."/>
         <text name="fcs_pallet_row_name" text="Distributori di fluidi (Pallet)"/>

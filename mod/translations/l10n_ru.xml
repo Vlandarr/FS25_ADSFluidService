@@ -8,6 +8,7 @@
         <text name="fcs_ramps_leftOnly" text="Только слева"/>
         <text name="fcs_ramps_rightOnly" text="Только справа"/>
         <text name="fcs_config_dispenserSet" text="Раздатчики"/>
+        <text name="fcs_dispensers_none" text="Нет"/>
         <text name="fcs_dispensers_3" text="Моторное масло-UTTO-Охлаждающая жидкость"/>
         <text name="fcs_dispensers_4" text="Моторное масло-UTTO-Охлаждающая жидкость-Гидравлическое масло"/>
         <text name="fcs_dispensers_5" text="Моторное масло-UTTO-Охлаждающая жидкость-Гидравлическое масло-Редукторное масло"/>
@@ -28,13 +29,13 @@
         <text name="fcs_dismantle_noRoom" text="Рядом со станцией нет места для палеты. Освободите место поблизости."/>
         <text name="fcs_dismantle_notNow" text="Сейчас станцию нельзя демонтировать."/>
         <text name="fcs_pallet_gunOut" text="Сначала верните раздаточный пистолет на место."/>
-        <text name="fcs_platform_inUse" text="Сначала уберите раздатчики с платформы."/>
+        <text name="fcs_platform_inUse" text="Чтобы продать, сначала уберите раздатчики с платформы."/>
         <text name="fcs_drainPlatform_name" text="Станция слива жидкостей с платформой"/>
         <text name="fcs_drainPlatform_function" text="Задняя платформа для раздатчиков жидкостей. Ряд раздатчиков с палеты встаёт на неё по месту."/>
         <text name="fcs_pallet_drain_name" text="Станция слива жидкостей (Палета)"/>
         <text name="fcs_pallet_drain_function" text="Проездной сливной поддон с рампами и насосным блоком на палете. Доставьте его на место вилами, затем установите пешком, на улице или в здании."/>
         <text name="fcs_pallet_platform_name" text="Станция слива жидкостей с платформой (Палета)"/>
-        <text name="fcs_pallet_platform_function" text="Проездной сливной поддон с задней платформой для раздатчиков на палете. Раздатчики не входят в комплект. Доставьте его на место вилами, затем установите пешком, на улице или в здании."/>
+        <text name="fcs_pallet_platform_function" text="Проездной сливной поддон с задней платформой для раздатчиков на палете. Без раздатчиков либо с тремя, четырьмя или пятью раздатчиками. Доставьте его на место вилами, затем установите пешком, на улице или в здании."/>
         <text name="fcs_pallet_pit_name" text="Яма для слива жидкостей (Палета)"/>
         <text name="fcs_pallet_pit_function" text="Сливная яма на уровне земли на палете. Доставьте её на место вилами, затем установите пешком. Она углубляется в грунт или вскрывает пол здания."/>
         <text name="fcs_pallet_row_name" text="Раздатчики жидкостей (Палета)"/>

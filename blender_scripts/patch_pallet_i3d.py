@@ -9,6 +9,7 @@ Finishes a pallet i3d after the GIANTS export:
   * only the default option is visible (the shop option switches it)
   * drainPitPallet: the cement bags use the game's own textures
   * dispenserRowPallet: puts the pallets with 3, 4 and 5 dispensers together from the parts in the file
+  * drainPlatformPallet: one group for each number of dispensers (platform_stack.py says where they lie)
   * prints the i3dMappings for pallets/<name>.xml
 """
 
@@ -18,12 +19,15 @@ import xml.etree.ElementTree as ET
 
 from PIL import Image
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import platform_stack as stack  # noqa: E402
+
 MOD_DIR, SOURCE_DIR = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
 LOD_DISTANCE = "0 24 70"          # twice the distances of the ADS service cart
 CLIP_DISTANCE = "200"
-DEFAULT_VISIBLE = {"dispenserPallet": "fluid_motorOil", "dispenserRowPallet": "set4"}
+DEFAULT_VISIBLE = {"dispenserPallet": "fluid_motorOil", "dispenserRowPallet": "set4", "drainPlatformPallet": "set0"}
 MAPPED = ("fluid_", "set", "dynamicMountTrigger", "beltPackage", "mountPoint")
-ROW_FLUIDS = ["motorOil", "uttoOil", "coolant", "hydraulicOil", "gearOil"]   # left to right
+OPTION_COLLISIONS = ("_3", "_4", "_5", "_plain", "_stacked")
 ROW_PITCH = 1.082
 CEMENT = "$data/objects/pallets/cementBagsPallet/cementBagsPallet_%s.png"
 
@@ -81,8 +85,35 @@ def build_rows(component, node_id):
             x = (i - (size - 1) / 2) * ROW_PITCH
             place = ET.SubElement(row, "TransformGroup", name="dispenser%d" % (i + 1), translation="%g 0 0" % x, nodeId=node_id())
             place.append(make_lod_group("body", [parts["dispenser_lod%d" % k] for k in range(3)], node_id))
-            fluid = "fluid_" + ROW_FLUIDS[i]
+            fluid = "fluid_" + stack.FLUIDS[i]
             place.append(make_lod_group(fluid, [parts[fluid + k] for k in ("", "_lod1", "_lod2")], node_id))
+
+
+def build_platform_loads(component, node_id):
+    """set0: sump and stairs as they are packed without dispensers. set3, set4 and set5: the stack."""
+    def lods(key):
+        first = component.find("Shape[@name='%s']" % key)
+        found = [first if first is not None else component.find("Shape[@name='%s_lod0']" % key)]
+        return found + [component.find("Shape[@name='%s_lod%d']" % (key, i)) for i in (1, 2)]
+
+    keys = ["kitPlain", "kitStacked", "dispenser"] + ["rack%d" % size for size in stack.SIZES] + ["fluid_" + f for f in stack.FLUIDS]
+    parts = {key: lods(key) for key in keys}
+    for shapes in parts.values():
+        for shape in shapes:
+            component.remove(shape)
+    row = ET.SubElement(component, "TransformGroup", name="set0", nodeId=node_id())
+    row.append(make_lod_group("kit", parts["kitPlain"], node_id))
+    for size in stack.SIZES:
+        row = ET.SubElement(component, "TransformGroup", name="set%d" % size, nodeId=node_id())
+        row.append(make_lod_group("kit", parts["kitStacked"], node_id))
+        row.append(make_lod_group("rack", parts["rack%d" % size], node_id))
+        for i, (fluid, x, y, z, facing) in enumerate(stack.get_stack(size)[0]):
+            # turned towards the end of the pallet, then laid on the right side: one axis for each node
+            place = ET.SubElement(row, "TransformGroup", name="dispenser%d" % (i + 1), translation="%g %g %g" % (x, z, -y),
+                                  rotation="0 %d 0" % (90 * facing), nodeId=node_id())
+            place = ET.SubElement(place, "TransformGroup", name="lying", rotation="0 0 -90", nodeId=node_id())
+            place.append(make_lod_group("body", parts["dispenser"], node_id))
+            place.append(make_lod_group("fluid_" + fluid, parts["fluid_" + fluid], node_id))
 
 
 def fix_cement(root):
@@ -125,6 +156,8 @@ def patch(name):
     if component.find("Shape[@name='pack3_lod0']") is not None:
         build_rows(component, node_id)
     else:
+        if component.find("Shape[@name='kitStacked_lod0']") is not None:
+            build_platform_loads(component, node_id)
         parts = [component.find("Shape[@name='visual_lod%d']" % i) for i in range(3)]
         index = list(component).index(parts[0])
         group = make_lod_group("visual", parts, node_id)
@@ -160,7 +193,7 @@ def patch(name):
     print("%s\n    <i3dMappings>" % name)
     for i, node in enumerate(component):
         key = node.get("name")
-        if key.startswith(MAPPED) or key.startswith("col_") and key[-1] in "345" and name == "dispenserRowPallet":
+        if key.startswith(MAPPED) or key.startswith("col_") and key.endswith(OPTION_COLLISIONS):
             print('        <i3dMapping id="%s" node="0&gt;%d"/>' % (key, i))
     print("    </i3dMappings>")
 

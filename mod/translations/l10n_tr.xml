@@ -8,6 +8,7 @@
         <text name="fcs_ramps_leftOnly" text="Yalnızca sol"/>
         <text name="fcs_ramps_rightOnly" text="Yalnızca sağ"/>
         <text name="fcs_config_dispenserSet" text="Dağıtıcılar"/>
+        <text name="fcs_dispensers_none" text="Yok"/>
         <text name="fcs_dispensers_3" text="Motor Yağı-UTTO-Soğutma Sıvısı"/>
         <text name="fcs_dispensers_4" text="Motor Yağı-UTTO-Soğutma Sıvısı-Hidrolik Yağ"/>
         <text name="fcs_dispensers_5" text="Motor Yağı-UTTO-Soğutma Sıvısı-Hidrolik Yağ-Dişli Yağı"/>
@@ -28,13 +29,13 @@
         <text name="fcs_dismantle_noRoom" text="İstasyonun yakınında palet için yer yok. Yakında yer aç."/>
         <text name="fcs_dismantle_notNow" text="İstasyon şu anda sökülemez."/>
         <text name="fcs_pallet_gunOut" text="Önce dağıtım tabancasını yerine koy."/>
-        <text name="fcs_platform_inUse" text="Önce dağıtıcıları platformdan kaldır."/>
+        <text name="fcs_platform_inUse" text="Satmak için önce dağıtıcıları platformdan kaldır."/>
         <text name="fcs_drainPlatform_name" text="Platformlu Sıvı Boşaltma İstasyonu"/>
         <text name="fcs_drainPlatform_function" text="Sıvı dağıtıcılar için arka platform. Paletten gelen dağıtıcı sırası üzerine hizalanır."/>
         <text name="fcs_pallet_drain_name" text="Sıvı Boşaltma İstasyonu (Palet)"/>
         <text name="fcs_pallet_drain_function" text="Palet üzerinde rampalı ve pompa üniteli, üzerinden geçilebilen boşaltma tavası. Çatalla yerine götür, sonra araçtan inip dışarıda veya bir binanın içinde monte et."/>
         <text name="fcs_pallet_platform_name" text="Platformlu Sıvı Boşaltma İstasyonu (Palet)"/>
-        <text name="fcs_pallet_platform_function" text="Palet üzerinde, dağıtıcılar için arka platformu olan, üzerinden geçilebilen boşaltma tavası. Dağıtıcılar dahil değildir. Çatalla yerine götür, sonra araçtan inip dışarıda veya bir binanın içinde monte et."/>
+        <text name="fcs_pallet_platform_function" text="Palet üzerinde, dağıtıcılar için arka platformu olan, üzerinden geçilebilen boşaltma tavası. Dağıtıcısız ya da üç, dört veya beş dağıtıcıyla gelir. Çatalla yerine götür, sonra araçtan inip dışarıda veya bir binanın içinde monte et."/>
         <text name="fcs_pallet_pit_name" text="Sıvı Boşaltma Çukuru (Palet)"/>
         <text name="fcs_pallet_pit_function" text="Palet üzerinde zemin seviyesinde boşaltma çukuru. Çatalla yerine götür, sonra araçtan inip monte et. Toprağa gömülür veya bir binanın zeminini açar."/>
         <text name="fcs_pallet_row_name" text="Sıvı Dağıtıcılar (Palet)"/>

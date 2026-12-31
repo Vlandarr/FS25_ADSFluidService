@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <modDesc descVersion="114">
     <author>Vlandarr</author>
-    <version>0.1.0.8</version>
+    <version>0.1.0.9</version>
     <title>
         <en>Fluid Service Stations (ADS)</en>
     </title>
@@ -24,6 +24,10 @@ Ramp Placement (Fluid Service Station and Fluid Drain Station): Both, Left Only 
 Requires FS25_AdvancedDamageSystem.
 
 Changelog
+0.1.0.9
+- New: Dispensers option for the Fluid Drain Station with Platform (Pallet): none, three, four or five. The dispensers come stacked on the same pallet (85,000 to 95,000) and stand on the platform once it is installed.
+- New: taken down at the sump unit, a drain station with platform and the row of dispensers on it come back together on one pallet. The Fluid Service Station comes on one pallet as well, no longer on two. The marker at the dispensers still packs only them.
+- Change: the drain pans hold 1,500 l (was 500 l).
 0.1.0.8
 - New: with ADS 0.13.6.0 or newer, hold the impact wrench at an installed station to take it down and pack it back onto its pallet, as for the wall heaters. It needs free, level space nearby and an empty pan.
 - New: the four dispensers of the Fluid Service Station can be packed or sold on their own, with the impact wrench in front of them or on their own line in the ADS Inventory. The pan, platform and waste stay, and another row of dispensers can be installed on the platform.

@@ -8,6 +8,7 @@
         <text name="fcs_ramps_leftOnly" text="Somente à esquerda"/>
         <text name="fcs_ramps_rightOnly" text="Somente à direita"/>
         <text name="fcs_config_dispenserSet" text="Distribuidores"/>
+        <text name="fcs_dispensers_none" text="Nenhum"/>
         <text name="fcs_dispensers_3" text="Óleo do motor-UTTO-Refrigerante"/>
         <text name="fcs_dispensers_4" text="Óleo do motor-UTTO-Refrigerante-Óleo hidráulico"/>
         <text name="fcs_dispensers_5" text="Óleo do motor-UTTO-Refrigerante-Óleo hidráulico-Óleo das engrenagens"/>
@@ -28,13 +29,13 @@
         <text name="fcs_dismantle_noRoom" text="Não há espaço para o palete perto da estação. Libere um espaço por perto."/>
         <text name="fcs_dismantle_notNow" text="A estação não pode ser removida agora."/>
         <text name="fcs_pallet_gunOut" text="Guarde primeiro a pistola de abastecimento."/>
-        <text name="fcs_platform_inUse" text="Remova primeiro os distribuidores da plataforma."/>
+        <text name="fcs_platform_inUse" text="Para vender, remova primeiro os distribuidores da plataforma."/>
         <text name="fcs_drainPlatform_name" text="Estação de drenagem de fluidos com plataforma"/>
         <text name="fcs_drainPlatform_function" text="Plataforma traseira para distribuidores de fluidos. Uma fileira de distribuidores vinda de um palete se encaixa nela."/>
         <text name="fcs_pallet_drain_name" text="Estação de drenagem de fluidos (Palete)"/>
         <text name="fcs_pallet_drain_function" text="Bandeja de drenagem transitável com rampas e unidade de bombeamento em um palete. Leve-a até o local com garfos e instale-a a pé, ao ar livre ou dentro de um prédio."/>
         <text name="fcs_pallet_platform_name" text="Estação de drenagem de fluidos com plataforma (Palete)"/>
-        <text name="fcs_pallet_platform_function" text="Bandeja de drenagem transitável com plataforma traseira para distribuidores em um palete. Os distribuidores não estão incluídos. Leve-a até o local com garfos e instale-a a pé, ao ar livre ou dentro de um prédio."/>
+        <text name="fcs_pallet_platform_function" text="Bandeja de drenagem transitável com plataforma traseira para distribuidores em um palete. Sem distribuidores ou com três, quatro ou cinco. Leve-a até o local com garfos e instale-a a pé, ao ar livre ou dentro de um prédio."/>
         <text name="fcs_pallet_pit_name" text="Fosso de drenagem de fluidos (Palete)"/>
         <text name="fcs_pallet_pit_function" text="Fosso de drenagem ao nível do solo em um palete. Leve-o até o local com garfos e instale-o a pé. Ele é enterrado no solo ou abre o piso de um prédio."/>
         <text name="fcs_pallet_row_name" text="Distribuidores de fluidos (Palete)"/>

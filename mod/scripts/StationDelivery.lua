@@ -13,6 +13,9 @@
 --    .option(?)#config     saveId of the placeable's option (optional)
 --    .option(?)#beltMesh   mesh for tension belts with this option (optional)
 --    #platformPlaceable    placeable XML instead, when it snaps to a platform (optional)
+--    .dispensers#design    pallet configuration that says which dispensers are packed with a station with platform.
+--                          They are put on its platform. #placeable, #placeableConfig and .option as above; an
+--                          option without #config has none
 --  XML (placeable): placeable.stationDelivery.box(?)
 --    #min #max         solid parts, local to the root. Only these have to be free,
 --                      so a station fits next to a wall.
@@ -139,23 +142,34 @@ local function getMayBuild(player, connection)
     return g_currentMission:getHasPlayerPermission(Farm.PERMISSION.BUY_PLACEABLE or "buyPlaceable", connection, player.farmId)
 end
 
---- Chosen option of the pallet: saveId, and what the XML says about it.
-local function getOption(pallet)
+--- Chosen option of the pallet, as the XML describes it. source: the pallet's spec, or its dispensers
+local function getOption(pallet, source)
     local saveId
-    local configId = pallet.configurations ~= nil and pallet.configurations.design or nil
+    local configId = pallet.configurations ~= nil and pallet.configurations[source.design] or nil
     if configId ~= nil then
-        local item = ConfigurationUtil.getConfigItemByConfigId(pallet.configFileName, "design", configId)
+        local item = ConfigurationUtil.getConfigItemByConfigId(pallet.configFileName, source.design, configId)
         saveId = item ~= nil and item.saveId or nil
     end
-    return saveId ~= nil and pallet[SPEC].options[saveId] or nil
+    return saveId ~= nil and source.options[saveId] or nil
+end
+
+--- Whether dispensers for the station's platform are on the pallet as well.
+local function getHasDispensers(pallet)
+    local dispensers = pallet[SPEC].dispensers
+    local option = dispensers ~= nil and getOption(pallet, dispensers) or nil
+    return option ~= nil and option.config ~= nil
 end
 
 --- Placeable this pallet becomes, and its configurations.
-local function getProduct(pallet, isOnPlatform)
+--- name: "onGround", "onPlatform" (a row that snaps to a platform) or "dispensers" (those packed with a station)
+local function getProduct(pallet, name)
     local spec = pallet[SPEC]
-    local option = getOption(pallet)
+    if name == "dispensers" then
+        spec = spec.dispensers
+    end
+    local option = getOption(pallet, spec)
     local filename = option ~= nil and option.placeable or spec.placeable
-    if isOnPlatform then
+    if name == "onPlatform" then
         filename = spec.platformPlaceable
     end
     local storeItem = filename ~= nil and g_storeManager:getItemByXMLFilename(filename) or nil
@@ -170,8 +184,8 @@ local function getProduct(pallet, isOnPlatform)
     return storeItem, configurations
 end
 
-local function loadProduct(pallet, isOnPlatform, propertyState, x, y, z, yaw, callback, args)
-    local storeItem, configurations = getProduct(pallet, isOnPlatform)
+local function loadProduct(pallet, name, propertyState, x, y, z, yaw, callback, args)
+    local storeItem, configurations = getProduct(pallet, name)
     if storeItem == nil then
         Logging.error("StationDelivery: no station for pallet '%s'", tostring(pallet.configFileName))
         return false
@@ -187,6 +201,13 @@ local function loadProduct(pallet, isOnPlatform, propertyState, x, y, z, yaw, ca
     data:setIsRegistered(false)
     data:load(callback, StationDelivery, args)
     return true
+end
+
+--- What the dispensers are worth of the pallet's price.
+local function getDispensersPrice(pallet)
+    local price = pallet:getPrice()
+    local station, dispensers = StoreItemUtil.getDefaultPrice(getProduct(pallet, "onGround")), StoreItemUtil.getDefaultPrice(getProduct(pallet, "dispensers"))
+    return math.floor(price * dispensers / math.max(station + dispensers, 1) + 0.5)
 end
 
 -- ----------------------------------------------------------
@@ -279,9 +300,17 @@ local function getPitFit(placeable, pallet, farmId, x, floorY, z, yaw)
     return not hasOverlap and not getIsInForbiddenPlace(placeable, x, floorY, z, yaw)
 end
 
+--- Where the dispensers go when their station stands here.
+local function getDispensersPose(station, x, y, z, yaw)
+    local t = station.fcsPlatform.translation
+    local wx, wz = toWorld(x, z, yaw, t[1], t[3])
+    return wx, y + t[2], wz, yaw
+end
+
 --- Checks everything but the leveling. Returns whether the station fits, its height, and
 --- whether the ground has to be leveled ("must" when it is too uneven to stand on as it is).
-local function getFit(placeable, pallet, farmId, x, y, z, yaw)
+--- dispensers: placeable that goes on the station's platform, or nil
+local function getFit(placeable, dispensers, pallet, farmId, x, y, z, yaw)
     local boxes = placeable.fcsDeliveryBoxes
     if boxes == nil or #boxes == 0 then
         return false, y, nil
@@ -326,7 +355,8 @@ local function getFit(placeable, pallet, farmId, x, y, z, yaw)
     end
 
     -- Uneven ground is cut or filled up to the station's height, so it is not in the way.
-    if getIsBlocked(placeable, pallet, nil, x, y, z, yaw) or getIsInForbiddenPlace(placeable, x, y, z, yaw) then
+    if getIsBlocked(placeable, pallet, nil, x, y, z, yaw) or getIsInForbiddenPlace(placeable, x, y, z, yaw)
+        or dispensers ~= nil and getIsBlocked(dispensers, pallet, nil, getDispensersPose(placeable, x, y, z, yaw)) then
         return false, y, leveling
     end
     for _, area in ipairs(placeable.spec_placement.testAreas) do
@@ -411,8 +441,10 @@ local function finishOrder(order, isInstalled)
     if isInstalled then
         return
     end
-    if order.placeable ~= nil and isLive(order.placeable) then
-        order.placeable:delete()
+    for _, placeable in pairs({order.placeable, order.dispensers}) do
+        if isLive(placeable) then
+            placeable:delete()
+        end
     end
     if g_currentMission == nil or g_currentMission.isExitingGame then
         return
@@ -424,9 +456,16 @@ local function finishOrder(order, isInstalled)
     end
 end
 
+local function putUp(placeable, price, x, y, z, yaw)
+    placeable:setPose(x, y, z, 0, yaw, 0)
+    placeable.price = price
+    placeable:finalizePlacement()
+    placeable:register()
+end
+
 local function commit(order)
-    local pallet, placeable = order.pallet, order.placeable
-    if not isLive(placeable) or not getCanInstall(order) then
+    local pallet, placeable, dispensers = order.pallet, order.placeable, order.dispensers
+    if not isLive(placeable) or (dispensers ~= nil and not isLive(dispensers)) or not getCanInstall(order) then
         return finishOrder(order, false)
     end
     local px, py, pz = getWorldTranslation(pallet.rootNode)
@@ -436,27 +475,25 @@ local function commit(order)
     if order.platform ~= nil and not getPlatformFit(placeable, pallet, order.platform, order.farmId) then
         return finishOrder(order, false)
     end
-    placeable:setPose(order.x, order.y, order.z, 0, order.yaw, 0)
-    placeable.price = pallet:getPrice()
+    local dispensersPrice = dispensers ~= nil and getDispensersPrice(pallet) or 0
     -- The pallet may stand where the station goes: out of the physics before the station is in.
     pallet:removeFromPhysics()
-    placeable:finalizePlacement()
-    placeable:register()
+    putUp(placeable, pallet:getPrice() - dispensersPrice, order.x, order.y, order.z, order.yaw)
+    if dispensers ~= nil then
+        putUp(dispensers, dispensersPrice, PlaceableFluidChangeStation.getPlatformPose(placeable))
+    end
     finishOrder(order, true)
     -- delete() is carried out later. A save until then must not hold both.
     pallet.isVehicleSaved = false
     pallet:delete()
 end
 
-function StationDelivery:onStationLoaded(placeable, loadingState, order)
-    order.placeable = placeable
-    if loadingState ~= PlaceableLoadingState.OK or not isLive(placeable) or not getCanInstall(order) then
-        return finishOrder(order, false)
-    end
+local function installLoaded(order)
+    local placeable = order.placeable
     if order.platform ~= nil then
         return commit(order)
     end
-    local fits, y, leveling = getFit(placeable, order.pallet, order.farmId, order.x, order.y, order.z, order.yaw)
+    local fits, y, leveling = getFit(placeable, order.dispensers, order.pallet, order.farmId, order.x, order.y, order.z, order.yaw)
     if not fits then
         return finishOrder(order, false)
     end
@@ -472,6 +509,28 @@ function StationDelivery:onStationLoaded(placeable, loadingState, order)
         end
         commit(order)
     end)
+end
+
+function StationDelivery:onDispensersLoaded(placeable, loadingState, order)
+    order.dispensers = placeable
+    if loadingState ~= PlaceableLoadingState.OK or not isLive(placeable) or not isLive(order.placeable) or not getCanInstall(order) then
+        return finishOrder(order, false)
+    end
+    installLoaded(order)
+end
+
+function StationDelivery:onStationLoaded(placeable, loadingState, order)
+    order.placeable = placeable
+    if loadingState ~= PlaceableLoadingState.OK or not isLive(placeable) or not getCanInstall(order) then
+        return finishOrder(order, false)
+    end
+    if not getHasDispensers(order.pallet) then
+        return installLoaded(order)
+    end
+    if not loadProduct(order.pallet, "dispensers", PlaceablePropertyState.OWNED, order.x, order.y, order.z, order.yaw,
+        StationDelivery.onDispensersLoaded, order) then
+        finishOrder(order, false)
+    end
 end
 
 function StationDelivery.installServer(pallet, player, x, y, z, yaw, connection)
@@ -490,7 +549,7 @@ function StationDelivery.installServer(pallet, player, x, y, z, yaw, connection)
         order.x, order.y, order.z, order.yaw = PlaceableFluidChangeStation.getPlatformPose(order.platform)
     end
     pallet[SPEC].order = order
-    if not loadProduct(pallet, order.platform ~= nil, PlaceablePropertyState.OWNED, x, y, z, yaw, StationDelivery.onStationLoaded, order) then
+    if not loadProduct(pallet, order.platform ~= nil and "onPlatform" or "onGround", PlaceablePropertyState.OWNED, x, y, z, yaw, StationDelivery.onStationLoaded, order) then
         pallet[SPEC].order = nil
         return false
     end
@@ -532,9 +591,10 @@ end
 --- The sump and dispensers of a preview are loaded later than the station itself.
 local function updateGhost()
     local root = active.placeable.rootNode
-    if active.shownAllowed ~= active.isAllowed or active.numShapes ~= countShapes(root) then
-        local shape = getChildAt(active.materialRoot, active.isAllowed and 0 or 1)
-        active.numShapes = setGhostMaterial(root, getMaterial(shape, 0))
+    local dispensers = active.dispensers ~= nil and active.dispensers.rootNode or nil
+    if active.shownAllowed ~= active.isAllowed or active.numShapes ~= countShapes(root) + (dispensers ~= nil and countShapes(dispensers) or 0) then
+        local material = getMaterial(getChildAt(active.materialRoot, active.isAllowed and 0 or 1), 0)
+        active.numShapes = setGhostMaterial(root, material) + (dispensers ~= nil and setGhostMaterial(dispensers, material) or 0)
         active.shownAllowed = active.isAllowed
     end
 end
@@ -659,9 +719,13 @@ local function updatePose(player)
     active.platformYaw = nil
     active.x, active.y, active.z = x, y, z
     active.shownYaw = getSnappedYaw()
-    local fits, fitY, leveling = getFit(active.placeable, active.pallet, player.farmId, x, y, z, active.shownYaw)
+    local fits, fitY, leveling = getFit(active.placeable, active.dispensers, active.pallet, player.farmId, x, y, z, active.shownYaw)
     active.y = fitY
     active.placeable:setPreviewPosition(x, fitY, z, 0, active.shownYaw, 0)
+    if active.dispensers ~= nil then
+        local dx, dy, dz, yaw = getDispensersPose(active.placeable, x, fitY, z, active.shownYaw)
+        active.dispensers:setPreviewPosition(dx, dy, dz, 0, yaw, 0)
+    end
     fits = fits and getIsInReach(active.pallet, player, x, fitY, z)
     active.isAllowed = fits and updateLeveling(leveling)
     updateGhost()
@@ -688,7 +752,7 @@ function StationDelivery.deletePreview(preview)
     if preview.isLevelTestRunning then
         return
     end
-    for _, name in ipairs({"onGround", "onPlatform"}) do
+    for _, name in ipairs({"onGround", "onPlatform", "dispensers"}) do
         if preview[name] ~= nil and isLive(preview[name]) then
             preview[name]:delete()
         end
@@ -730,7 +794,7 @@ function StationDelivery.cancel()
     preview.isCanceled = true
     setPromptKeys(false)
     setTurnKeysActive(false)
-    for _, placeable in pairs({preview.onGround, preview.onPlatform}) do
+    for _, placeable in pairs({preview.onGround, preview.onPlatform, preview.dispensers}) do
         if isLive(placeable) then
             setVisibility(placeable.rootNode, false)
         end
@@ -758,7 +822,7 @@ end
 
 local function loadPreview(pallet, name, x, y, z)
     active.numLoading = active.numLoading + 1
-    if not loadProduct(pallet, name == "onPlatform", PlaceablePropertyState.CONSTRUCTION_PREVIEW, x, y - 100, z, active.yaw,
+    if not loadProduct(pallet, name, PlaceablePropertyState.CONSTRUCTION_PREVIEW, x, y - 100, z, active.yaw,
         StationDelivery.onPreviewLoaded, {preview = active, name = name}) then
         active.numLoading = active.numLoading - 1
         return false
@@ -784,7 +848,8 @@ function StationDelivery.start(pallet)
     setTurnKeysActive(true)
     local preview = active
     if not loadPreview(pallet, "onGround", x, y, z)
-        or (active == preview and pallet[SPEC].platformPlaceable ~= nil and not loadPreview(pallet, "onPlatform", x, y, z)) then
+        or (active == preview and pallet[SPEC].platformPlaceable ~= nil and not loadPreview(pallet, "onPlatform", x, y, z))
+        or (active == preview and getHasDispensers(pallet) and not loadPreview(pallet, "dispensers", x, y, z)) then
         StationDelivery.cancel()
         return false
     end
@@ -1021,10 +1086,15 @@ function StationDelivery.initSpecialization()
     schema:register(XMLValueType.STRING, "vehicle.stationDelivery#placeable", "Placeable XML the pallet becomes")
     schema:register(XMLValueType.STRING, "vehicle.stationDelivery#platformPlaceable", "Placeable XML the pallet becomes on a platform")
     schema:register(XMLValueType.STRING, "vehicle.stationDelivery#placeableConfig", "Placeable configuration set by the pallet's option")
-    schema:register(XMLValueType.STRING, "vehicle.stationDelivery.option(?)#saveId", "Design option of the pallet")
-    schema:register(XMLValueType.STRING, "vehicle.stationDelivery.option(?)#placeable", "Placeable XML with this option")
-    schema:register(XMLValueType.STRING, "vehicle.stationDelivery.option(?)#config", "Option of the placeable configuration")
-    schema:register(XMLValueType.NODE_INDEX, "vehicle.stationDelivery.option(?)#beltMesh", "Mesh for tension belts with this option")
+    schema:register(XMLValueType.STRING, "vehicle.stationDelivery.dispensers#design", "Pallet configuration with the dispensers for the station's platform")
+    schema:register(XMLValueType.STRING, "vehicle.stationDelivery.dispensers#placeable", "Placeable XML of these dispensers")
+    schema:register(XMLValueType.STRING, "vehicle.stationDelivery.dispensers#placeableConfig", "Placeable configuration set by that option")
+    for _, key in ipairs({"vehicle.stationDelivery.option(?)", "vehicle.stationDelivery.dispensers.option(?)"}) do
+        schema:register(XMLValueType.STRING, key .. "#saveId", "Option of the pallet")
+        schema:register(XMLValueType.STRING, key .. "#placeable", "Placeable XML with this option")
+        schema:register(XMLValueType.STRING, key .. "#config", "Option of the placeable configuration")
+        schema:register(XMLValueType.NODE_INDEX, key .. "#beltMesh", "Mesh for tension belts with this option")
+    end
     schema:setXMLSpecializationType()
 end
 
@@ -1053,17 +1123,30 @@ function StationDelivery:onLoad(savegame)
     spec.placeable = getPath("vehicle.stationDelivery#placeable")
     spec.platformPlaceable = getPath("vehicle.stationDelivery#platformPlaceable")
     spec.placeableConfig = xmlFile:getValue("vehicle.stationDelivery#placeableConfig")
-    spec.options = {}
-    xmlFile:iterate("vehicle.stationDelivery.option", function(_, key)
-        local saveId = xmlFile:getValue(key .. "#saveId")
-        if saveId ~= nil then
-            spec.options[saveId] = {
-                placeable = getPath(key .. "#placeable"),
-                config = xmlFile:getValue(key .. "#config"),
-                beltMesh = xmlFile:getValue(key .. "#beltMesh", nil, self.components, self.i3dMappings)
-            }
-        end
-    end)
+    spec.design = "design"
+    local function loadOptions(source, optionKey)
+        source.options = {}
+        xmlFile:iterate(optionKey, function(_, key)
+            local saveId = xmlFile:getValue(key .. "#saveId")
+            if saveId ~= nil then
+                source.options[saveId] = {
+                    placeable = getPath(key .. "#placeable"),
+                    config = xmlFile:getValue(key .. "#config"),
+                    beltMesh = xmlFile:getValue(key .. "#beltMesh", nil, self.components, self.i3dMappings)
+                }
+            end
+        end)
+    end
+    loadOptions(spec, "vehicle.stationDelivery.option")
+    local dispensersDesign = xmlFile:getValue("vehicle.stationDelivery.dispensers#design")
+    if dispensersDesign ~= nil then
+        spec.dispensers = {
+            design = dispensersDesign,
+            placeable = getPath("vehicle.stationDelivery.dispensers#placeable"),
+            placeableConfig = xmlFile:getValue("vehicle.stationDelivery.dispensers#placeableConfig")
+        }
+        loadOptions(spec.dispensers, "vehicle.stationDelivery.dispensers.option")
+    end
     StationInventory.installHooks()
     if spec.node == nil then
         Logging.xmlWarning(xmlFile, "vehicle.stationDelivery needs a #mountPoint")
@@ -1080,7 +1163,8 @@ end
 
 --- Belts go around the size that was bought, not around the largest one in the model.
 function StationDelivery:onPostLoad(savegame)
-    local option = getOption(self)
+    local spec = self[SPEC]
+    local option = getOption(self, spec.dispensers or spec)
     if option ~= nil and option.beltMesh ~= nil and self.spec_tensionBeltObject ~= nil then
         self.spec_tensionBeltObject.meshNodes = {option.beltMesh}
     end

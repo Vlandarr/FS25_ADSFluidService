@@ -8,6 +8,7 @@
         <text name="fcs_ramps_leftOnly" text="Alleen links"/>
         <text name="fcs_ramps_rightOnly" text="Alleen rechts"/>
         <text name="fcs_config_dispenserSet" text="Dispensers"/>
+        <text name="fcs_dispensers_none" text="Geen"/>
         <text name="fcs_dispensers_3" text="Motorolie-UTTO-Koelvloeistof"/>
         <text name="fcs_dispensers_4" text="Motorolie-UTTO-Koelvloeistof-Hydraulische olie"/>
         <text name="fcs_dispensers_5" text="Motorolie-UTTO-Koelvloeistof-Hydraulische olie-Tandwielkastolie"/>
@@ -28,13 +29,13 @@
         <text name="fcs_dismantle_noRoom" text="Geen plek voor de pallet bij het station. Maak in de buurt ruimte vrij."/>
         <text name="fcs_dismantle_notNow" text="Het station kan nu niet worden verwijderd."/>
         <text name="fcs_pallet_gunOut" text="Hang eerst het tappistool terug."/>
-        <text name="fcs_platform_inUse" text="Verwijder eerst de dispensers van het platform."/>
+        <text name="fcs_platform_inUse" text="Verwijder eerst de dispensers van het platform om hem te verkopen."/>
         <text name="fcs_drainPlatform_name" text="Vloeistofaftapstation met platform"/>
         <text name="fcs_drainPlatform_function" text="Achterplatform voor vloeistofdispensers. Een rij dispensers van een pallet klikt erop vast."/>
         <text name="fcs_pallet_drain_name" text="Vloeistofaftapstation (Pallet)"/>
         <text name="fcs_pallet_drain_function" text="Een overrijdbare aftapbak met oprijplaten en pompunit op een pallet. Breng hem met vorken naar de plek en installeer hem te voet, buiten of in een gebouw."/>
         <text name="fcs_pallet_platform_name" text="Vloeistofaftapstation met platform (Pallet)"/>
-        <text name="fcs_pallet_platform_function" text="Een overrijdbare aftapbak met achterplatform voor dispensers op een pallet. Dispensers zijn niet inbegrepen. Breng hem met vorken naar de plek en installeer hem te voet, buiten of in een gebouw."/>
+        <text name="fcs_pallet_platform_function" text="Een overrijdbare aftapbak met achterplatform voor dispensers op een pallet. Zonder dispensers, of met drie, vier of vijf. Breng hem met vorken naar de plek en installeer hem te voet, buiten of in een gebouw."/>
         <text name="fcs_pallet_pit_name" text="Vloeistofaftapput (Pallet)"/>
         <text name="fcs_pallet_pit_function" text="Een aftapput op grondniveau op een pallet. Breng hem met vorken naar de plek en installeer hem te voet. Hij wordt in de grond verzonken of opent de vloer van een gebouw."/>
         <text name="fcs_pallet_row_name" text="Vloeistofdispensers (Pallet)"/>

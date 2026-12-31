@@ -15,19 +15,22 @@
 --  * The dispensers of the Fluid Service Station have a line of their own. Sold or packed alone,
 --    they leave the drain station with platform, where another row can be installed.
 --    That is a different placeable: it takes the station's place and its sump unit.
---  * A pan with waste in it can't be packed, a platform with dispensers on it
---    neither packed nor sold. The entry says so.
+--  * A row of dispensers on a platform is a station of its own. When the drain station
+--    is packed, the row goes on the same pallet. Sold can only be one after the other.
+--  * A pan with waste in it can't be packed. The entry says so.
 --
 --  XML (placeable): placeable.stationDelivery
 --    #pallet         pallet XML the station can be packed in. Only then it is listed.
 --    #palletOption   saveId of the pallet's design option
---    .extraPallet(?)#filename, #option
---                    further pallets it is packed on (the Fluid Service Station: platform
---                    and dispensers). All of them come, or it stays where it is.
---    .extraPallet(?)#remainder, #placeable
---                    this part comes off alone too: placeable XML of what is left, and
---                    the one that has the part's name, image and price
 --    #config         or: placeable configuration whose chosen saveId is that option
+--    .dispensers     dispensers that belong to the station (the Fluid Service Station):
+--      #palletOption   packed with it, this option of the pallet's DISPENSERS_DESIGN
+--      #pallet         packed alone, on this pallet with the same option
+--      #remainder      then the station becomes this placeable
+--      #placeable      placeable XML with their name, image and price
+--    .platform#dispensers
+--                    placeable XML of the row that is packed with the station when it
+--                    stands on the platform. Its own option is the one of the pallet
 -- ==========================================================
 
 StationInventory = {}
@@ -37,6 +40,7 @@ local PALLET_SPEC = "spec_" .. g_currentModName .. ".stationDelivery"
 local ICON = "images/icons/inventory/oilDispenserTrolley.dds"
 
 local MAX_WASTE = 1     -- liters
+local DISPENSERS_DESIGN = "design2"     -- of the platform pallet: which dispensers are on top
 
 local hooksInstalled = false
 
@@ -84,7 +88,7 @@ local function getPartForQuote(station, part)
     local price, sellPrice = station:getPrice(), station:getSellPrice()
     local partPrice = getPartPrice(station, part)
     return {
-        fcsPallet = part.filename,
+        fcsPallet = part.pallet,
         getPrice = function()
             return partPrice
         end,
@@ -104,27 +108,47 @@ local function hasGunOut(vehicle)
     return false
 end
 
---- Why the station can't be packed or sold right now: text, and whether that is only true for packing.
-local function getObstacle(station, vehicle, part)
-    local canBeSold, text = station:canBeSold()
-    if not canBeSold then
-        return text or "", false
-    end
-    -- ADS looks at the listed vehicle only, a player may hold the gun of another one.
+--- ADS looks at the listed vehicle only, a player may hold the gun of another one.
+local function hasOtherGunOut(station, vehicle, part)
     for _, other in ipairs(PlaceableFluidChangeStation.getVehicles(station, part)) do
         if other ~= vehicle and hasGunOut(other) then
-            return g_i18n:getText("fcs_pallet_gunOut"), false
+            return true
         end
     end
+    return false
+end
+
+--- Text why the station can't be sold right now, or nil.
+local function getSaleObstacle(station, vehicle, part)
+    local canBeSold, text = station:canBeSold()
+    if not canBeSold then
+        return text or ""
+    end
+    return hasOtherGunOut(station, vehicle, part) and g_i18n:getText("fcs_pallet_gunOut") or nil
+end
+
+--- Text why the station can't be packed right now, or nil. The dispensers on its platform come along.
+local function getPackingObstacle(station, vehicle, part)
+    local canBePacked, text = PlaceableFluidChangeStation.getCanBePacked(station)
+    if not canBePacked then
+        return text or ""
+    end
+    local dispensers = PlaceableFluidChangeStation.getDispensersToPack(station)
+    if dispensers ~= nil and dispensers.fcsIsBeingPacked then
+        return g_i18n:getText("fcs_dismantle_notNow")
+    end
+    if hasOtherGunOut(station, vehicle, part) or dispensers ~= nil and hasOtherGunOut(dispensers) then
+        return g_i18n:getText("fcs_pallet_gunOut")
+    end
     if FluidChangeStationSump.isSump(vehicle) and (vehicle:getFillUnitFillLevel(1) or 0) > MAX_WASTE then
-        return g_i18n:getText("fcs_pallet_notEmpty"), true
+        return g_i18n:getText("fcs_pallet_notEmpty")
     end
     return nil
 end
 
---- Why the station can't be packed right now, without ADS's own checks of the listed vehicle.
+--- The same without ADS's own checks of the listed vehicle.
 function StationInventory.getPackingObstacle(station, vehicle, part)
-    return (getObstacle(station, vehicle, part)) or (hasGunOut(vehicle) and g_i18n:getText("fcs_pallet_gunOut") or nil)
+    return getPackingObstacle(station, vehicle, part) or (hasGunOut(vehicle) and g_i18n:getText("fcs_pallet_gunOut") or nil)
 end
 
 -- ----------------------------------------------------------
@@ -198,7 +222,7 @@ local function removeSoldPart(station, part)
     for _, vehicle in ipairs(PlaceableFluidChangeStation.getVehicles(station, part)) do
         vehicle:delete()
     end
-    station.price, station.fcsPart, station.fcsExtraPallets = price, nil, {}
+    station.price, station.fcsPart = price, nil
     station.fcsIsBeingPacked = true
     local isStarted = loadRemainder(station, part, function(remainder)
         station.fcsIsBeingPacked = nil
@@ -213,134 +237,130 @@ local function removeSoldPart(station, part)
     end
 end
 
-local function finishPacking(order)
-    local station = order.station
-    station.fcsIsBeingPacked = nil
-    local isComplete = not order.hasFailed and isLive(station)
-    local farmId = isComplete and station:getOwnerFarmId() or nil
-    for _, item in ipairs(order.items) do
-        isComplete = isComplete and isLive(item.pallet) and item.pallet:getOwnerFarmId() == farmId
-    end
-    if order.part ~= nil then
-        isComplete = isComplete and order.remainder ~= nil and order.remainder:getOwnerFarmId() == farmId
-    end
-    if not isComplete then
-        if order.remainder ~= nil then
-            order.remainder:delete()
-        end
-        for _, item in ipairs(order.items) do
-            if isLive(item.pallet) then
-                item.pallet:delete()
-            end
-        end
-        if order.onFinished ~= nil then
-            order.onFinished(false)
-        end
-        return
-    end
-    -- Packing it up does not make it any newer. All pallets together are worth what the station cost.
-    local price = station:getPrice()
-    if order.part ~= nil then
-        local pallet, partPrice = order.items[1].pallet, getPartPrice(station, order.part)
-        pallet.price, pallet.age = partPrice, station.age
-        replaceStation(station, order.remainder, price - partPrice)
-        if order.onFinished ~= nil then
-            order.onFinished(true)
-        end
-        return
-    end
-    for i = #order.items, 1, -1 do
-        local pallet = order.items[i].pallet
-        pallet.price = i == 1 and price or math.min(pallet:getPrice(), price)
-        pallet.age = station.age
-        price = price - pallet.price
-    end
-    removeStation(station)
-    if order.onFinished ~= nil then
-        order.onFinished(true)
+local function setIsBeingPacked(order, isBeingPacked)
+    order.station.fcsIsBeingPacked = isBeingPacked
+    if order.dispensers ~= nil then
+        order.dispensers.fcsIsBeingPacked = isBeingPacked
     end
 end
 
-function StationInventory:onPalletLoaded(vehicles, loadingState, args)
-    local order = args.order
-    args.item.pallet = vehicles ~= nil and vehicles[1] or nil
-    if loadingState ~= VehicleLoadingState.OK then
-        order.hasFailed = true
+local function getIsPacked(order)
+    local station, pallet = order.station, order.pallet
+    if order.hasFailed or not isLive(station) or not isLive(pallet) then
+        return false
     end
+    local farmId = station:getOwnerFarmId()
+    if order.part ~= nil then
+        return pallet:getOwnerFarmId() == farmId and order.remainder ~= nil and order.remainder:getOwnerFarmId() == farmId
+    end
+    -- The dispensers on the platform are still the ones that the pallet has on it.
+    return pallet:getOwnerFarmId() == farmId and PlaceableFluidChangeStation.getCanBePacked(station)
+        and PlaceableFluidChangeStation.getDispensersToPack(station) == order.dispensers
+end
+
+local function finishPacking(order)
+    local station, pallet, dispensers = order.station, order.pallet, order.dispensers
+    setIsBeingPacked(order, nil)
+    local isPacked = getIsPacked(order)
+    if not isPacked then
+        for _, object in pairs({order.remainder, pallet}) do
+            if isLive(object) then
+                object:delete()
+            end
+        end
+    elseif order.part ~= nil then
+        local price = station:getPrice()
+        pallet.price, pallet.age = getPartPrice(station, order.part), station.age
+        replaceStation(station, order.remainder, price - pallet.price)
+    else
+        -- Packing it up does not make it any newer, and the pallet is worth what is on it.
+        pallet.price, pallet.age = station:getPrice(), station.age
+        if dispensers ~= nil then
+            local price = pallet.price + dispensers:getPrice()
+            if price > 0 then
+                pallet.age = math.floor((pallet.price * station.age + dispensers:getPrice() * dispensers.age) / price + 0.5)
+            end
+            pallet.price = price
+            removeStation(dispensers)
+        end
+        removeStation(station)
+    end
+    if order.onFinished ~= nil then
+        order.onFinished(isPacked)
+    end
+end
+
+local function onPartLoaded(order)
     order.numLoading = order.numLoading - 1
     if order.numLoading == 0 then
         finishPacking(order)
     end
 end
 
---- Either every pallet of the station finds a place, or nothing happens. They come to the shop, or
---- where findPlaces(sizes) says: a list of {x, y, z, yaw}, or nil. onFinished(isPacked) is
---- called later, and only if this returns true. With part (station.fcsPart) only that is packed.
-function StationInventory.packStationServer(station, findPlaces, onFinished, part)
-    local order = {station = station, part = part, onFinished = onFinished, items = {}}
-    if part == nil then
-        table.insert(order.items, {filename = station.fcsPallet, option = station.fcsPalletOption})
+function StationInventory:onPalletLoaded(vehicles, loadingState, order)
+    order.pallet = vehicles ~= nil and vehicles[1] or nil
+    if loadingState ~= VehicleLoadingState.OK then
+        order.hasFailed = true
     end
-    for _, extra in ipairs(station.fcsExtraPallets or {}) do
-        if part == nil or extra == part then
-            table.insert(order.items, {filename = extra.filename, option = extra.option})
-        end
-    end
-    local usedPlaces, sizes = {}, {}
-    for _, item in ipairs(order.items) do
-        local storeItem = g_storeManager:getItemByXMLFilename(item.filename)
-        if storeItem == nil then
-            Logging.error("StationInventory: pallet '%s' not found", tostring(item.filename))
-            return false
-        end
-        local configurations = {}
-        if item.option ~= nil then
-            configurations.design = ConfigurationUtil.getConfigIdBySaveId(storeItem.xmlFilename, "design", item.option)
-        end
-        local data = VehicleLoadingData.new()
-        data:setStoreItem(storeItem)
-        data:setConfigurations(configurations)
-        data:setPropertyState(VehiclePropertyState.OWNED)
-        data:setOwnerFarmId(station:getOwnerFarmId())
-        if findPlaces ~= nil then
-            table.insert(sizes, StoreItemUtil.getSizeValues(storeItem.xmlFilename, "vehicle", 0, configurations))
-        elseif not data:setLoadingPlace(g_currentMission.storeSpawnPlaces, usedPlaces) then
-            g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_INFO, g_i18n:getText("fcs_pallet_shopFull"))
-            return false
-        end
-        item.data = data
-    end
-    if findPlaces ~= nil then
-        local places = findPlaces(sizes)
-        if places == nil then
-            return false
-        end
-        for i, item in ipairs(order.items) do
-            local place = places[i]
-            item.data:setPosition(place.x, place.y, place.z)
-            item.data:setRotation(0, place.yaw, 0)
-            item.data:setIgnoreShopOffset(true)
-        end
-    end
-    station.fcsIsBeingPacked = true
-    order.numLoading = #order.items
+    onPartLoaded(order)
+end
+
+--- Swaps the station for its pallet, or nothing happens. It comes to the shop, or where findPlace(size)
+--- says: {x, y, z, yaw}, or nil. onFinished(isPacked) is called later, and only if this returns true.
+--- With part (station.fcsPart) only that is packed. Without, a row on the platform is packed as well.
+function StationInventory.packStationServer(station, findPlace, onFinished, part)
+    local order = {station = station, part = part, onFinished = onFinished}
+    local filename, designs = station.fcsPallet, {design = station.fcsPalletOption}
     if part ~= nil then
-        order.numLoading = order.numLoading + 1
+        filename, designs = part.pallet, {design = part.option}
+    else
+        order.dispensers = PlaceableFluidChangeStation.getDispensersToPack(station)
+        if order.dispensers ~= nil then
+            designs[DISPENSERS_DESIGN] = order.dispensers.fcsPalletOption
+        elseif station.fcsPart ~= nil then
+            designs[DISPENSERS_DESIGN] = station.fcsPart.option
+        end
+    end
+    local storeItem = g_storeManager:getItemByXMLFilename(filename)
+    if storeItem == nil then
+        Logging.error("StationInventory: pallet '%s' not found", tostring(filename))
+        return false
+    end
+    local configurations = {}
+    for name, saveId in pairs(designs) do
+        configurations[name] = ConfigurationUtil.getConfigIdBySaveId(storeItem.xmlFilename, name, saveId)
+    end
+    local data = VehicleLoadingData.new()
+    data:setStoreItem(storeItem)
+    data:setConfigurations(configurations)
+    data:setPropertyState(VehiclePropertyState.OWNED)
+    data:setOwnerFarmId(station:getOwnerFarmId())
+    if findPlace ~= nil then
+        local place = findPlace(StoreItemUtil.getSizeValues(storeItem.xmlFilename, "vehicle", 0, configurations))
+        if place == nil then
+            return false
+        end
+        data:setPosition(place.x, place.y, place.z)
+        data:setRotation(0, place.yaw, 0)
+        data:setIgnoreShopOffset(true)
+    elseif not data:setLoadingPlace(g_currentMission.storeSpawnPlaces, {}) then
+        g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_INFO, g_i18n:getText("fcs_pallet_shopFull"))
+        return false
+    end
+    setIsBeingPacked(order, true)
+    order.numLoading = 1
+    if part ~= nil then
+        order.numLoading = 2
         local isStarted = loadRemainder(station, part, function(remainder)
             order.remainder = remainder
-            order.numLoading = order.numLoading - 1
-            if order.numLoading == 0 then
-                finishPacking(order)
-            end
+            onPartLoaded(order)
         end)
         if not isStarted then
-            station.fcsIsBeingPacked = nil
+            setIsBeingPacked(order, nil)
             return false
         end
     end
-    for _, item in ipairs(order.items) do
-        item.data:load(StationInventory.onPalletLoaded, StationInventory, {order = order, item = item})
-    end
+    data:load(StationInventory.onPalletLoaded, StationInventory, order)
     return true
 end
 
@@ -372,7 +392,7 @@ function StationInventory.installHooks()
     local origCanTeleport = inventory.canTeleport
     inventory.canTeleport = function(object, ...)
         local station, part = getStationOrNil(object)
-        if station ~= nil and getObstacle(station, object, part) ~= nil then
+        if station ~= nil and getPackingObstacle(station, object, part) ~= nil then
             return false
         end
         return origCanTeleport(object, ...)
@@ -380,11 +400,8 @@ function StationInventory.installHooks()
     local origCanSell = inventory.canSell
     inventory.canSell = function(object, ...)
         local station, part = getStationOrNil(object)
-        if station ~= nil then
-            local text, isOnlyForPacking = getObstacle(station, object, part)
-            if text ~= nil and not isOnlyForPacking then
-                return false
-            end
+        if station ~= nil and getSaleObstacle(station, object, part) ~= nil then
+            return false
         end
         return origCanSell(object, ...)
     end
@@ -419,11 +436,15 @@ function StationInventory.installHooks()
                 entry.name = part ~= nil and storeItem ~= nil and storeItem.name or station:getName()
                 entry.imageFilename = storeItem ~= nil and storeItem.imageFilename or entry.imageFilename
                 entry.functionText = storeItem ~= nil and storeItem.functions ~= nil and table.concat(storeItem.functions, " ") or ""
-                local obstacle, isOnlyForPacking = getObstacle(station, entry.object, part)
-                if obstacle ~= nil then
-                    -- from ADS 0.13.6.0 the list doesn't ask canSell any more
-                    entry.canTeleport, entry.canSell = false, entry.canSell and isOnlyForPacking
-                    entry.functionText = obstacle .. " " .. entry.functionText
+                local saleObstacle, packingObstacle = getSaleObstacle(station, entry.object, part), getPackingObstacle(station, entry.object, part)
+                -- from ADS 0.13.6.0 the list doesn't ask canSell any more
+                entry.canSell = entry.canSell and saleObstacle == nil
+                entry.canTeleport = entry.canTeleport and packingObstacle == nil
+                if packingObstacle ~= nil and packingObstacle ~= saleObstacle then
+                    entry.functionText = packingObstacle .. " " .. entry.functionText
+                end
+                if saleObstacle ~= nil then
+                    entry.functionText = saleObstacle .. " " .. entry.functionText
                 end
             end
             if station ~= nil or entry.object ~= nil and isPallet(entry.object) then
@@ -449,8 +470,7 @@ function StationInventory.installHooks()
         if station == nil then
             return origSell(object, ...)
         end
-        local obstacle, isOnlyForPacking = getObstacle(station, object, part)
-        if obstacle ~= nil and not isOnlyForPacking then
+        if getSaleObstacle(station, object, part) ~= nil then
             return false
         end
         local ownDelete = rawget(object, "delete")

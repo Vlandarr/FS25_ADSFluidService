@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<!-- Fluid Drain Station with the back platform, without dispensers, packed on a pallet.
-     Swapped for its placeable by scripts/StationDelivery.lua. The price has to match that placeable.
+<!-- Fluid Drain Station with the back platform, packed on a pallet, alone or with a row of dispensers on top.
+     Swapped for its placeables by scripts/StationDelivery.lua. The prices have to match those placeables.
      The i3d is made by blender_scripts/make_station_pallets.py and patch_pallet_i3d.py. -->
 <vehicle type="portableStationPallet">
     <storeData>
@@ -40,10 +40,71 @@
         <designConfiguration name="$l10n_fcs_ramps_rightOnly" saveId="rightOnly" price="0"/>
     </designConfigurations>
 
+    <!-- Dispensers on top, saveId = option in stationDelivery.dispensers below. The sump and the stairs make room for them,
+         so there are two layouts of the kit (*_plain and *_stacked). -->
+    <design2Configurations title="$l10n_fcs_config_dispenserSet">
+        <design2Configuration name="$l10n_fcs_dispensers_none" saveId="none" price="0" isDefault="true">
+            <objectChange node="set0" visibilityActive="true" visibilityInactive="false"/>
+            <objectChange node="0>" massActive="2000" centerOfMassActive="0 0.85 0"/>
+            <objectChange node="col_cabinet_plain" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_pipe_plain" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_reel_plain" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_stepLeft0_plain" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_stepLeft1_plain" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_stepRight0_plain" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_stepRight1_plain" compoundChildActive="true" compoundChildInactive="false"/>
+        </design2Configuration>
+        <design2Configuration name="$l10n_fcs_dispensers_3" saveId="motorUttoCoolant" price="15000">
+            <size height="3.1"/>
+            <objectChange node="set3" visibilityActive="true" visibilityInactive="false"/>
+            <objectChange node="0>" massActive="2660" centerOfMassActive="0 1.15 0"/>
+            <objectChange node="col_cabinet_stacked" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_pipe_stacked" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_reel_stacked" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_stepLeft0_stacked" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_stepLeft1_stacked" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_stepRight0_stacked" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_stepRight1_stacked" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_load_3" compoundChildActive="true" compoundChildInactive="false"/>
+        </design2Configuration>
+        <design2Configuration name="$l10n_fcs_dispensers_4" saveId="motorUttoCoolantHydraulic" price="20000">
+            <size height="3.1"/>
+            <objectChange node="set4" visibilityActive="true" visibilityInactive="false"/>
+            <objectChange node="0>" massActive="2880" centerOfMassActive="0 1.2 0"/>
+            <objectChange node="col_cabinet_stacked" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_pipe_stacked" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_reel_stacked" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_stepLeft0_stacked" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_stepLeft1_stacked" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_stepRight0_stacked" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_stepRight1_stacked" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_load_4" compoundChildActive="true" compoundChildInactive="false"/>
+        </design2Configuration>
+        <design2Configuration name="$l10n_fcs_dispensers_5" saveId="motorUttoCoolantHydraulicGear" price="25000">
+            <size height="3.1"/>
+            <objectChange node="set5" visibilityActive="true" visibilityInactive="false"/>
+            <objectChange node="0>" massActive="3100" centerOfMassActive="0 1.25 0"/>
+            <objectChange node="col_cabinet_stacked" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_pipe_stacked" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_reel_stacked" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_stepLeft0_stacked" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_stepLeft1_stacked" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_stepRight0_stacked" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_stepRight1_stacked" compoundChildActive="true" compoundChildInactive="false"/>
+            <objectChange node="col_load_5" compoundChildActive="true" compoundChildInactive="false"/>
+        </design2Configuration>
+    </design2Configurations>
+
     <stationDelivery mountPoint="mountPoint" placeable="fluidDrainStationPlatform.xml" placeableConfig="rampPlacement">
         <option saveId="both"      config="both"/>
         <option saveId="leftOnly"  config="leftOnly"/>
         <option saveId="rightOnly" config="rightOnly"/>
+        <dispensers design="design2" placeable="dispensers/fluidDispenserRowPlatform.xml" placeableConfig="dispenserSet">
+            <option saveId="none" beltMesh="beltPackage"/>
+            <option saveId="motorUttoCoolant" config="motorUttoCoolant" beltMesh="beltPackage3"/>
+            <option saveId="motorUttoCoolantHydraulic" config="motorUttoCoolantHydraulic" beltMesh="beltPackage4"/>
+            <option saveId="motorUttoCoolantHydraulicGear" config="motorUttoCoolantHydraulicGear" beltMesh="beltPackage5"/>
+        </dispensers>
     </stationDelivery>
 
     <!-- jointTransY: the forks lie against the underside of the deck (0.18 m) -->
@@ -51,12 +112,39 @@
     <tensionBeltObject>
         <meshNodes>
             <meshNode node="beltPackage"/>
+            <meshNode node="beltPackage3"/>
+            <meshNode node="beltPackage4"/>
+            <meshNode node="beltPackage5"/>
         </meshNodes>
     </tensionBeltObject>
 
     <i3dMappings>
         <i3dMapping id="beltPackage" node="0&gt;0"/>
-        <i3dMapping id="dynamicMountTrigger" node="0&gt;16"/>
-        <i3dMapping id="mountPoint" node="0&gt;19"/>
+        <i3dMapping id="beltPackage3" node="0&gt;1"/>
+        <i3dMapping id="beltPackage4" node="0&gt;2"/>
+        <i3dMapping id="beltPackage5" node="0&gt;3"/>
+        <i3dMapping id="col_cabinet_plain" node="0&gt;5"/>
+        <i3dMapping id="col_cabinet_stacked" node="0&gt;6"/>
+        <i3dMapping id="col_load_3" node="0&gt;10"/>
+        <i3dMapping id="col_load_4" node="0&gt;11"/>
+        <i3dMapping id="col_load_5" node="0&gt;12"/>
+        <i3dMapping id="col_pipe_plain" node="0&gt;14"/>
+        <i3dMapping id="col_pipe_stacked" node="0&gt;15"/>
+        <i3dMapping id="col_reel_plain" node="0&gt;18"/>
+        <i3dMapping id="col_reel_stacked" node="0&gt;19"/>
+        <i3dMapping id="col_stepLeft0_plain" node="0&gt;21"/>
+        <i3dMapping id="col_stepLeft0_stacked" node="0&gt;22"/>
+        <i3dMapping id="col_stepLeft1_plain" node="0&gt;23"/>
+        <i3dMapping id="col_stepLeft1_stacked" node="0&gt;24"/>
+        <i3dMapping id="col_stepRight0_plain" node="0&gt;25"/>
+        <i3dMapping id="col_stepRight0_stacked" node="0&gt;26"/>
+        <i3dMapping id="col_stepRight1_plain" node="0&gt;27"/>
+        <i3dMapping id="col_stepRight1_stacked" node="0&gt;28"/>
+        <i3dMapping id="dynamicMountTrigger" node="0&gt;29"/>
+        <i3dMapping id="mountPoint" node="0&gt;32"/>
+        <i3dMapping id="set0" node="0&gt;34"/>
+        <i3dMapping id="set3" node="0&gt;35"/>
+        <i3dMapping id="set4" node="0&gt;36"/>
+        <i3dMapping id="set5" node="0&gt;37"/>
     </i3dMappings>
 </vehicle>

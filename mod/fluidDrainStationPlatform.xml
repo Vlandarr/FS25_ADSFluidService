@@ -90,7 +90,8 @@
         <box min="-5.15 0 -4.05" max="-4.59 0.4 -2.05" options="both leftOnly"/>
         <box min="4.59 0 -4.05" max="5.15 0.4 -2.05" options="both rightOnly"/>
         <!-- a row of dispensers stands where the Fluid Service Station has its dispensers -->
-        <platform translation="0 0.5 -3.5" min="-4.55 0 -4.05" max="4.55 0.5 -2.05"/>
+        <platform translation="0 0.5 -3.5" min="-4.55 0 -4.05" max="4.55 0.5 -2.05"
+                  dispensers="dispensers/fluidDispenserRowPlatform.xml"/>
     </stationDelivery>
 
     <!-- Exporter writes children in alphabetical order. Re-check in Giants Editor after export. -->

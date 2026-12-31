@@ -8,6 +8,7 @@
         <text name="fcs_ramps_leftOnly" text="Nur links"/>
         <text name="fcs_ramps_rightOnly" text="Nur rechts"/>
         <text name="fcs_config_dispenserSet" text="Zapfstationen"/>
+        <text name="fcs_dispensers_none" text="Keine"/>
         <text name="fcs_dispensers_3" text="Motoröl-UTTO-Kühlmittel"/>
         <text name="fcs_dispensers_4" text="Motoröl-UTTO-Kühlmittel-Hydrauliköl"/>
         <text name="fcs_dispensers_5" text="Motoröl-UTTO-Kühlmittel-Hydrauliköl-Getriebeöl"/>
@@ -28,13 +29,13 @@
         <text name="fcs_dismantle_noRoom" text="In der Nähe der Station ist kein Platz für die Palette. Schaffe in der Nähe Platz."/>
         <text name="fcs_dismantle_notNow" text="Die Station kann gerade nicht abgebaut werden."/>
         <text name="fcs_pallet_gunOut" text="Zuerst die Ölpistole zurückhängen."/>
-        <text name="fcs_platform_inUse" text="Zuerst die Zapfstationen von der Plattform entfernen."/>
+        <text name="fcs_platform_inUse" text="Zum Verkaufen zuerst die Zapfstationen von der Plattform entfernen."/>
         <text name="fcs_drainPlatform_name" text="Ablassstation mit Plattform"/>
         <text name="fcs_drainPlatform_function" text="Hintere Plattform für Zapfstationen. Eine Zapfstationsreihe von der Palette rastet darauf ein."/>
         <text name="fcs_pallet_drain_name" text="Ablassstation (Palette)"/>
         <text name="fcs_pallet_drain_function" text="Eine überfahrbare Ablasswanne mit Rampen und Pumpeneinheit auf einer Palette. Mit der Gabel zum Platz bringen und zu Fuß aufstellen, im Freien oder in einem Gebäude."/>
         <text name="fcs_pallet_platform_name" text="Ablassstation mit Plattform (Palette)"/>
-        <text name="fcs_pallet_platform_function" text="Eine überfahrbare Ablasswanne mit hinterer Plattform für Zapfstationen auf einer Palette. Zapfstationen sind nicht enthalten. Mit der Gabel zum Platz bringen und zu Fuß aufstellen, im Freien oder in einem Gebäude."/>
+        <text name="fcs_pallet_platform_function" text="Eine überfahrbare Ablasswanne mit hinterer Plattform für Zapfstationen auf einer Palette. Ohne oder mit drei, vier oder fünf Zapfstationen. Mit der Gabel zum Platz bringen und zu Fuß aufstellen, im Freien oder in einem Gebäude."/>
         <text name="fcs_pallet_pit_name" text="Ablassgrube (Palette)"/>
         <text name="fcs_pallet_pit_function" text="Eine ebenerdige Ablassgrube auf einer Palette. Mit der Gabel zum Platz bringen und zu Fuß einbauen. Sie wird in den Boden eingelassen oder öffnet den Boden eines Gebäudes."/>
         <text name="fcs_pallet_row_name" text="Zapfstationsreihe (Palette)"/>

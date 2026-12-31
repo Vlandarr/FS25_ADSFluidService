@@ -8,6 +8,7 @@
         <text name="fcs_ramps_leftOnly" text="왼쪽만"/>
         <text name="fcs_ramps_rightOnly" text="오른쪽만"/>
         <text name="fcs_config_dispenserSet" text="분배기"/>
+        <text name="fcs_dispensers_none" text="없음"/>
         <text name="fcs_dispensers_3" text="엔진오일-UTTO-냉각수"/>
         <text name="fcs_dispensers_4" text="엔진오일-UTTO-냉각수-유압유"/>
         <text name="fcs_dispensers_5" text="엔진오일-UTTO-냉각수-유압유-기어 오일"/>
@@ -28,13 +29,13 @@
         <text name="fcs_dismantle_noRoom" text="스테이션 근처에 팔레트를 놓을 공간이 없습니다. 근처 공간을 비우세요."/>
         <text name="fcs_dismantle_notNow" text="지금은 스테이션을 철거할 수 없습니다."/>
         <text name="fcs_pallet_gunOut" text="먼저 분배건을 제자리에 거세요."/>
-        <text name="fcs_platform_inUse" text="먼저 플랫폼에서 분배기를 제거하세요."/>
+        <text name="fcs_platform_inUse" text="판매하려면 먼저 플랫폼에서 분배기를 제거하세요."/>
         <text name="fcs_drainPlatform_name" text="유체 배출 스테이션(플랫폼 포함)"/>
         <text name="fcs_drainPlatform_function" text="유체 분배기용 뒤쪽 플랫폼입니다. 팔레트의 분배기 세트가 이 위에 맞춰집니다."/>
         <text name="fcs_pallet_drain_name" text="유체 배출 스테이션 (팔레트)"/>
         <text name="fcs_pallet_drain_function" text="경사로와 펌프 장치가 있는 통과형 배출 받이가 팔레트에 실려 있습니다. 포크로 설치 장소까지 옮긴 뒤 내려서 실외나 건물 안에 설치하세요."/>
         <text name="fcs_pallet_platform_name" text="유체 배출 스테이션(플랫폼 포함) (팔레트)"/>
-        <text name="fcs_pallet_platform_function" text="분배기용 뒤쪽 플랫폼이 있는 통과형 배출 받이가 팔레트에 실려 있습니다. 분배기는 포함되지 않습니다. 포크로 설치 장소까지 옮긴 뒤 내려서 실외나 건물 안에 설치하세요."/>
+        <text name="fcs_pallet_platform_function" text="분배기용 뒤쪽 플랫폼이 있는 통과형 배출 받이가 팔레트에 실려 있습니다. 분배기 없이, 또는 분배기 3대, 4대, 5대와 함께 제공됩니다. 포크로 설치 장소까지 옮긴 뒤 내려서 실외나 건물 안에 설치하세요."/>
         <text name="fcs_pallet_pit_name" text="유체 배출 피트 (팔레트)"/>
         <text name="fcs_pallet_pit_function" text="지면 높이의 배출 피트가 팔레트에 실려 있습니다. 포크로 설치 장소까지 옮긴 뒤 내려서 설치하세요. 땅에 묻히거나 건물 바닥을 열고 설치됩니다."/>
         <text name="fcs_pallet_row_name" text="유체 분배기 세트 (팔레트)"/>

@@ -8,6 +8,7 @@
         <text name="fcs_ramps_leftOnly" text="Vain vasen"/>
         <text name="fcs_ramps_rightOnly" text="Vain oikea"/>
         <text name="fcs_config_dispenserSet" text="Jakelulaitteet"/>
+        <text name="fcs_dispensers_none" text="Ei mitään"/>
         <text name="fcs_dispensers_3" text="Moottoriöljy-UTTO-Jäähdytysneste"/>
         <text name="fcs_dispensers_4" text="Moottoriöljy-UTTO-Jäähdytysneste-Hydrauliöljy"/>
         <text name="fcs_dispensers_5" text="Moottoriöljy-UTTO-Jäähdytysneste-Hydrauliöljy-Vaihteistoöljy"/>
@@ -28,13 +29,13 @@
         <text name="fcs_dismantle_noRoom" text="Aseman lähellä ei ole tilaa lavalle. Raivaa tilaa läheltä."/>
         <text name="fcs_dismantle_notNow" text="Asemaa ei voi poistaa juuri nyt."/>
         <text name="fcs_pallet_gunOut" text="Laita jakelupistooli ensin takaisin."/>
-        <text name="fcs_platform_inUse" text="Poista ensin jakelulaitteet tasolta."/>
+        <text name="fcs_platform_inUse" text="Myydäksesi sen poista ensin jakelulaitteet tasolta."/>
         <text name="fcs_drainPlatform_name" text="Nesteiden tyhjennysasema ja taso"/>
         <text name="fcs_drainPlatform_function" text="Takataso nesteiden jakelulaitteille. Lavalta asennettava jakelulaiterivi kohdistuu siihen."/>
         <text name="fcs_pallet_drain_name" text="Nesteiden tyhjennysasema (Lava)"/>
         <text name="fcs_pallet_drain_function" text="Yliajettava tyhjennysallas ramppeineen ja pumppuyksikköineen lavalla. Vie se paikalleen haarukoilla ja asenna jalan, ulos tai rakennuksen sisälle."/>
         <text name="fcs_pallet_platform_name" text="Nesteiden tyhjennysasema ja taso (Lava)"/>
-        <text name="fcs_pallet_platform_function" text="Yliajettava tyhjennysallas ja takataso jakelulaitteille lavalla. Jakelulaitteet eivät sisälly. Vie se paikalleen haarukoilla ja asenna jalan, ulos tai rakennuksen sisälle."/>
+        <text name="fcs_pallet_platform_function" text="Yliajettava tyhjennysallas ja takataso jakelulaitteille lavalla. Ilman jakelulaitteita tai kolmen, neljän tai viiden jakelulaitteen kanssa. Vie se paikalleen haarukoilla ja asenna jalan, ulos tai rakennuksen sisälle."/>
         <text name="fcs_pallet_pit_name" text="Nesteiden tyhjennyskuoppa (Lava)"/>
         <text name="fcs_pallet_pit_function" text="Maan tasalla oleva tyhjennyskuoppa lavalla. Vie se paikalleen haarukoilla ja asenna jalan. Se upotetaan maahan tai avaa rakennuksen lattian."/>
         <text name="fcs_pallet_row_name" text="Nesteiden jakelulaitteet (Lava)"/>

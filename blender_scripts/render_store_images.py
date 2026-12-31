@@ -93,7 +93,7 @@ def build(name):
             bring(DISPENSER, keep_dispenser, PLATFORM)
         return
     for o in list(bpy.data.objects):
-        o.hide_render = not (o.name in ("visual_lod0", "fluid_motorOil") if details == 0 else o.name == "pack%d_lod0" % details)
+        o.hide_render = not (o.name in ("visual_lod0", "kitPlain_lod0", "fluid_motorOil") if details == 0 else o.name == "pack%d_lod0" % details)
     for i, fluid in enumerate(["motorOil", "uttoOil", "coolant", "hydraulicOil", "gearOil"][:details]):
         for source in ("dispenser_lod0", "fluid_" + fluid):
             copy = bpy.data.objects[source].copy()
