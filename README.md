@@ -29,7 +29,7 @@ Stations on pallets, in the shop with the ADS vehicle maintenance items (needs A
 - Sell the pallets and the installed stations, or reset them to the shop, in the ADS menu under Inventory, Tools & Equipment.
 - The pans catch oil and coolant drained with ADS. Empty the sump into an ADS waste drum with the oil gun on the sump unit.
 - The sump units are wired in. With ADS 0.13.6.0 or newer, pumping out the pan adds to the farm's electricity bill while "Equipment needs power" is on in the ADS settings.
-- Fill a dispenser by parking an ADS oil dispenser trolley carrying a 200 l drum next to it and using the trolley handle. Each dispenser has its own ADS oil gun with a 50 m hose.
+- Fill a dispenser by parking an ADS oil dispenser trolley carrying a 200 l drum next to it and using the trolley handle. It takes only its own fluid, in any quality. Take an empty drum off with free hands, or with a trolley that carries no drum. A full drum on the trolley is exchanged for the empty one. Each dispenser has its own ADS oil gun with a 50 m hose.
 - Sump units and dispensers are locked in place after placement.
 
 ## Repository layout

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <modDesc descVersion="114">
     <author>Vlandarr</author>
-    <version>0.1.0.9</version>
+    <version>0.1.0.10</version>
     <title>
         <en>Fluid Service Stations (ADS)</en>
     </title>
@@ -24,6 +24,9 @@ Ramp Placement (Fluid Service Station and Fluid Drain Station): Both, Left Only 
 Requires FS25_AdvancedDamageSystem.
 
 Changelog
+0.1.0.10
+- Fix: an empty drum can be taken off a dispenser. Take it with free hands, or push an ADS oil dispenser trolley without a drum next to it and use the trolley handle. Before, it only came off in exchange for a full drum.
+- Fix: a dispenser takes only drums of its own fluid. Used oil and used coolant are no longer accepted.
 0.1.0.9
 - New: Dispensers option for the Fluid Drain Station with Platform (Pallet): none, three, four or five. The dispensers come stacked on the same pallet (85,000 to 95,000) and stand on the platform once it is installed.
 - New: taken down at the sump unit, a drain station with platform and the row of dispensers on it come back together on one pallet. The Fluid Service Station comes on one pallet as well, no longer on two. The marker at the dispensers still packs only them.

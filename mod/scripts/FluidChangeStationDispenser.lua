@@ -9,8 +9,10 @@
 --
 --  * Drum transfer with a mobile ADS oil dispenser (push trolley) parked within
 --    3 m: "put drum on station" (trolley -> empty station, matching fluid only)
---    and "put drum on trolley" (station -> empty trolley). Press R at the
---    trolley handle while pushing it (no on-foot prompt).
+--    and "put drum on trolley" (station -> empty trolley, an emptied drum too).
+--    Press R at the trolley handle while pushing it.
+--  * An emptied drum can also be taken off by hand, as from the ADS trolley.
+--    That is the only prompt on foot.
 --  * ADS barrel pallets never pair with a station (James's choice: drums only
 --    come from the trolley). ADS_OilBarrels.getTransferMode is wrapped for that.
 --  * The sign above the drum shows the station's fluid (#fluid in the XML).
@@ -36,6 +38,8 @@ local ADS_DISPENSER_SPEC = "spec_" .. ADS_MOD .. ".adsOilDispenser"
 local LOAD_RANGE = 3.0          -- station root -> trolley root (horizontal), metres
 local SERVER_MARGIN = 1.5
 local EPSILON = 0.01
+local EMPTY_LITERS = 1.0        -- a drum with less counts as empty for the hands
+local DRUM_POINT = {0, 0.95, 0.15}  -- ADS's marker at the lid, from the drum's base
 
 FluidChangeStationDispenser.stations = {}
 
@@ -133,6 +137,35 @@ local function getDrum(vehicle)
     return vehicle:getFillUnitFillType(unit), vehicle:getFillUnitFillLevel(unit) or 0, unit
 end
 
+-- Fill types of the station's #fluid. ADS lets every drum place take used oil and
+-- coolant, those of our dispensers too, so its fill unit alone does not decide.
+local FLUID_FILL_TYPES = {
+    motor_oil = "ADS_MOTOR_OIL_",
+    transmission_oil = "ADS_UTTO_OIL_",
+    hydraulic_oil = "ADS_HYDRAULIC_OIL_",
+    coolant = "ADS_COOLANT_",
+    gear_oil = "ADS_GEAR_OIL_"
+}
+
+--- The fluid belongs on this station, in any quality.
+local function acceptsFluid(station, fillType)
+    local prefix = FLUID_FILL_TYPES[station[SPEC].fluid]
+    local name = g_fillTypeManager:getFillTypeNameByIndex(fillType)
+    return prefix ~= nil and name ~= nil and string.sub(name, 1, #prefix) == prefix
+        and station:getFillUnitSupportsFillType(getDrumUnit(station), fillType)
+end
+
+--- True while a drum stands there, an emptied one included. Before ADS 0.13.4.0
+--- a drum was gone once it was empty.
+local function hasDrum(vehicle)
+    local spec = vehicle[ADS_DISPENSER_SPEC]
+    if spec.drum == nil then
+        local _, liters = getDrum(vehicle)
+        return liters >= EPSILON
+    end
+    return spec.drum.present
+end
+
 -- ==========================================================
 --                     TRANSFER RULES
 -- ==========================================================
@@ -142,20 +175,28 @@ FluidChangeStationDispenser.MODE_TO_TROLLEY = 2
 local MODE_TO_STATION = FluidChangeStationDispenser.MODE_TO_STATION
 local MODE_TO_TROLLEY = FluidChangeStationDispenser.MODE_TO_TROLLEY
 
+--- A full drum is swapped with an emptied one on the other side. An emptied drum
+--- alone only leaves the station, and so does another fluid put there earlier.
 function FluidChangeStationDispenser.getTransferMode(station, trolley)
     if not isStation(station) or not isTrolley(trolley) then
         return nil
     end
-    local sType, sLiters, sUnit = getDrum(station)
+    -- the drum is on its way into the hands or onto the ground
+    if station[ADS_DISPENSER_SPEC].isUnloading or trolley[ADS_DISPENSER_SPEC].isUnloading then
+        return nil
+    end
+    local sType, sLiters = getDrum(station)
     local tType, tLiters, tUnit = getDrum(trolley)
-    if sLiters < EPSILON and tLiters >= 1 then
-        if station:getFillUnitSupportsFillType(sUnit, tType) then
+    if sLiters < EPSILON and tLiters >= EPSILON then
+        if acceptsFluid(station, tType) then
             return MODE_TO_STATION
         end
-    elseif sLiters >= 1 and tLiters < EPSILON then
+    elseif sLiters >= EPSILON and tLiters < EPSILON then
         if trolley:getFillUnitSupportsFillType(tUnit, sType) then
             return MODE_TO_TROLLEY
         end
+    elseif sLiters < EPSILON and hasDrum(station) and not hasDrum(trolley) then
+        return MODE_TO_TROLLEY
     end
     return nil
 end
@@ -213,6 +254,14 @@ function FluidChangeStationDispenser.transferServer(station, trolley, connection
     local fillType, liters, sourceUnit = getDrum(source)
     local targetUnit = getDrumUnit(target)
     local finishDrumSwap = swapDrums(source, target)
+    if liters < EPSILON then
+        -- an emptied drum: a trace in it must not mix with the next fluid
+        if liters > 0 then
+            source:addFillUnitFillLevel(source:getOwnerFarmId(), sourceUnit, -liters, fillType, ToolType.UNDEFINED, nil)
+        end
+        finishDrumSwap(true)
+        return true
+    end
     local added = target:addFillUnitFillLevel(target:getOwnerFarmId(), targetUnit, liters, fillType, ToolType.UNDEFINED, nil)
     if added ~= nil and added > 0 then
         local serviceMaterial = getAds("ADS_ServiceMaterial")
@@ -230,8 +279,9 @@ end
 -- ==========================================================
 --                 CLIENT HELPERS + STATION REGISTRY
 -- ==========================================================
--- Drum transfer is offered only at the trolley handle (ADS driver mode, see
--- the hooks below). There is no on-foot prompt (James's choice).
+-- Full drums move only at the trolley handle (ADS driver mode, see the hooks
+-- below), without a prompt on foot (James's choice). An emptied drum can also be
+-- taken off by hand.
 
 local function canAccess(vehicle)
     local workshop = getAds("ADS_Workshop")
@@ -287,8 +337,19 @@ local function installHooks()
         end
     end
 
-    -- ADS 0.13.4.0 also moves drums by hand and onto the ground. Not from a station.
-    for _, name in ipairs({"canTakeTrolleyDrum", "canPlaceOnTrolley", "canChooseGround"}) do
+    -- ADS 0.13.4.0 also moves drums by hand and onto the ground. At a station only
+    -- an emptied drum can be taken off by hand.
+    local origTake = barrels.canTakeTrolleyDrum
+    if origTake ~= nil then
+        barrels.canTakeTrolleyDrum = function(trolley, ...)
+            if isStation(trolley) then
+                local _, liters = getDrum(trolley)
+                if liters >= EMPTY_LITERS then return false end
+            end
+            return origTake(trolley, ...)
+        end
+    end
+    for _, name in ipairs({"canPlaceOnTrolley", "canChooseGround"}) do
         local orig = barrels[name]
         if orig ~= nil then
             barrels[name] = function(trolley, ...)
@@ -614,6 +675,17 @@ local function attachAdsDrum(self, spec)
     end
 end
 
+--- ADS puts its marker for the hands at the lid of its trolley's drum. The drum
+--- of a dispenser stands elsewhere.
+local function addDrumPoint(self)
+    local adsSpec = self[ADS_DISPENSER_SPEC]
+    if adsSpec == nil or adsSpec.barrelNode == nil or adsSpec.drumPointNode ~= nil then return end
+    local node = createTransformGroup("fcsDrumPoint")
+    link(adsSpec.barrelNode, node)
+    setTranslation(node, DRUM_POINT[1], DRUM_POINT[2], DRUM_POINT[3])
+    adsSpec.drumPointNode = node
+end
+
 function FluidChangeStationDispenser:onLoad(savegame)
     local spec = self[SPEC]
     FluidChangeStationSump.hideFromAutoload(self)
@@ -633,6 +705,7 @@ function FluidChangeStationDispenser:onLoad(savegame)
         Logging.xmlWarning(self.xmlFile, "FluidChangeStationDispenser: Advanced Damage System not found")
     end
     attachAdsDrum(self, spec)
+    addDrumPoint(self)
     StationInventory.installHooks()
 
     installHoseHook()
